@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a1034b7b640342c4911540fb9df6a8a3" Name="Diagram1">
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.attachment_master" Width="1.5" PointX="11.25" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.audit_log" Width="1.5" PointX="6" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.bill_item" Width="1.5" PointX="13.5" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.bill_master" Width="1.5" PointX="3" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.bill_package" Width="1.5" PointX="8.25" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.color_master" Width="1.5" PointX="11.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.customer_master" Width="1.5" PointX="0.75" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.defect_master" Width="1.5" PointX="10.5" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.fabric_master" Width="1.5" PointX="11.25" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.grn_master" Width="1.5" PointX="6" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.grn_package" Width="1.5" PointX="8.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.package_type_master" Width="1.5" PointX="6" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.role" Width="1.5" PointX="1.5" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.supplier_master" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.unit_master" Width="1.5" PointX="3.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.user" Width="1.5" PointX="3.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.verification_history" Width="1.5" PointX="15" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.verification_item" Width="1.5" PointX="12.75" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.verification_master" Width="1.5" PointX="8.25" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.verification_package" Width="1.5" PointX="10.5" PointY="11.75" IsExpanded="true" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_Attachment_GRN" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_Attachment_User" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_AuditLog_User" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_BillItem_BillPackage" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_BillItem_Color" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_BillItem_Fabric" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_BillMaster_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_BillMaster_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_BillPackage_Bill" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_BillPackage_PackageType" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationHistory_NewColor" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationHistory_OldColor" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationItem_Color" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_GRN_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationItem_Defect" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationHistory_NewFabric" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationHistory_OldFabric" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationItem_Fabric" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_GRN_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_GRN_Unit" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_GRN_User" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_GRNPackage_GRN" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_Verification_GRN" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_GRNPackage_PackageType" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationPackage_GRNPackage" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_Verification_User" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationHistory_User" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationHistory_Item" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationItem_Package" ManuallyRouted="false" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_VerificationPackage_Master" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.grn_item" Width="1.5" PointX="16.5" PointY="7.125" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_item_color" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_item_fabric" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_item_package" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_item_unit" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

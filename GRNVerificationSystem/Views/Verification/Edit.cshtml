@@ -1,0 +1,216 @@
+﻿@model GRNVerificationSystem.Models.VerificationMV
+
+@{
+    ViewBag.Title = "Edit Verification";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-warning">
+
+
+            <h4 class="mb-0">
+
+                Edit Verification
+
+            </h4>
+
+
+        </div>
+
+
+
+
+        <div class="card-body">
+
+
+            @using (Html.BeginForm())
+            {
+
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(x => x.VerificationId)
+
+
+
+
+                <div class="row">
+
+
+
+                    <div class="col-md-6 mb-3">
+
+
+                        @Html.LabelFor(x => x.GrnId)
+
+
+
+                        @Html.DropDownListFor(x => x.GrnId,
+                        Model.GRNList,
+                        "-- Select GRN --",
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <div class="col-md-6 mb-3">
+
+
+                        @Html.LabelFor(x => x.VerificationMode)
+
+
+
+                        @Html.DropDownListFor(x => x.VerificationMode,
+                        new List<SelectListItem>
+                        {
+
+                            new SelectListItem
+                            {
+                                Text="Quantity Verification",
+                                Value="Quantity"
+                            },
+
+
+                            new SelectListItem
+                            {
+                                Text="Quality Verification",
+                                Value="Quality"
+                            },
+
+
+                            new SelectListItem
+                            {
+                                Text="Final Verification",
+                                Value="Final"
+                            }
+
+
+                        },
+                        "-- Select Mode --",
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+
+                        @Html.LabelFor(x => x.Status)
+
+
+
+                        @Html.DropDownListFor(x => x.Status,
+                        new List<SelectListItem>
+                        {
+
+                            new SelectListItem
+                            {
+                                Text="Pending",
+                                Value="Pending"
+                            },
+
+
+                            new SelectListItem
+                            {
+                                Text="Approved",
+                                Value="Approved"
+                            },
+
+
+                            new SelectListItem
+                            {
+                                Text="Rejected",
+                                Value="Rejected"
+                            }
+
+
+                        },
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+
+                    <i class="fa fa-save"></i>
+
+                    Update Verification
+
+
+                </button>
+
+
+
+
+
+                <a href="@Url.Action("Index","Verification")"
+                   class="btn btn-secondary">
+
+
+                    Back
+
+
+                </a>
+
+
+
+            }
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

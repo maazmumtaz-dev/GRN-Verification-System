@@ -1,0 +1,72 @@
+﻿@model GRNVerificationSystem.Models.RoleMV
+
+@{
+    ViewBag.Title = "Create Role";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4>Create Role</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(m => m.RoleName)
+
+                    @Html.TextBoxFor(m => m.RoleName,
+                        new { @class = "form-control", placeholder = "Enter Role Name" })
+
+                    @Html.ValidationMessageFor(m => m.RoleName, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(m => m.Status)
+
+                    @Html.DropDownListFor(m => m.Status,
+                        new SelectList(new[]
+                        {
+                            new { Value = true, Text = "Active" },
+                            new { Value = false, Text = "Inactive" }
+
+                        }, "Value", "Text"),
+
+                        "-- Select Status --",
+
+                        new { @class = "form-control" })
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+
+                    Save
+
+                </button>
+
+                <a href="@Url.Action("Index","Role")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>
+

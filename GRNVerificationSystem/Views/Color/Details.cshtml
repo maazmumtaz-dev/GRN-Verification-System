@@ -1,0 +1,118 @@
+﻿@model GRNVerificationSystem.Models.ColorMV
+
+@{
+    ViewBag.Title = "Color Details";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4 class="mb-0">
+                Color Details
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+
+                    <th width="200">
+                        Color ID
+                    </th>
+
+                    <td>
+                        @Model.ColorId
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Color Name
+                    </th>
+
+                    <td>
+                        @Model.ColorName
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Status
+                    </th>
+
+
+                    <td>
+
+                        @if (Model.Status == true)
+                        {
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+                        }
+
+                    </td>
+
+
+                </tr>
+
+
+            </table>
+
+
+
+
+            <a href="@Url.Action("Edit","Color",
+            new { id = Model.ColorId })"
+               class="btn btn-warning">
+
+
+                <i class="fa fa-edit"></i>
+
+                Edit
+
+
+            </a>
+
+
+
+            <a href="@Url.Action("Index","Color")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

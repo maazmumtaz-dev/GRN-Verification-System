@@ -1,0 +1,128 @@
+﻿@model GRNVerificationSystem.Models.FabricMV
+
+@{
+    ViewBag.Title = "Fabric Details";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4 class="mb-0">
+                Fabric Details
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+
+                    <th width="200">
+                        Fabric ID
+                    </th>
+
+                    <td>
+                        @Model.FabricId
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Fabric Code
+                    </th>
+
+                    <td>
+                        @Model.FabricCode
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Fabric Name
+                    </th>
+
+                    <td>
+                        @Model.FabricName
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Status
+                    </th>
+
+
+                    <td>
+
+                        @if (Model.Status == true)
+                        {
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+                        }
+
+                    </td>
+
+
+                </tr>
+
+
+            </table>
+
+
+
+            <a href="@Url.Action("Edit","Fabric",
+            new { id = Model.FabricId })"
+               class="btn btn-warning">
+
+                <i class="fa fa-edit"></i>
+                Edit
+
+            </a>
+
+
+
+            <a href="@Url.Action("Index","Fabric")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

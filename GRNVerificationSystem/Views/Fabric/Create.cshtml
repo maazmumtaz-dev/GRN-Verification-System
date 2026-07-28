@@ -1,0 +1,122 @@
+﻿@model GRNVerificationSystem.Models.FabricMV
+
+@{
+    ViewBag.Title = "Create Fabric";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                Add New Fabric
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.FabricCode)
+
+                        @Html.TextBoxFor(x => x.FabricCode,
+                        new
+                        {
+                        @class = "form-control",
+                        placeholder = "Enter Fabric Code"
+                        })
+
+                        @Html.ValidationMessageFor(x => x.FabricCode, "",
+                        new { @class = "text-danger" })
+
+                    </div>
+
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.FabricName)
+
+                        @Html.TextBoxFor(x => x.FabricName,
+                        new
+                        {
+                        @class = "form-control",
+                        placeholder = "Enter Fabric Name"
+                        })
+
+                        @Html.ValidationMessageFor(x => x.FabricName, "",
+                        new { @class = "text-danger" })
+
+                    </div>
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.Status)
+
+                        @Html.DropDownListFor(x => x.Status,
+
+                        new List<SelectListItem>
+                        {
+                        new SelectListItem{Text="Active",Value="true"},
+                        new SelectListItem{Text="Inactive",Value="false"}
+
+                        },
+
+                        "Select Status",
+
+                        new
+                        {
+                        @class = "form-control"
+                        })
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button class="btn btn-success">
+
+                    <i class="fa fa-save"></i>
+                    Save Fabric
+
+                </button>
+
+
+                <a href="@Url.Action("Index","Fabric")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+</div>

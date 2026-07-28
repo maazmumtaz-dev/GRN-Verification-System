@@ -1,0 +1,85 @@
+﻿@model GRNVerificationSystem.Models.VerificationItemMV
+
+@{
+    ViewBag.Title = "Details";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4>Verification Item Details</h4>
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+                    <th>ID</th>
+                    <td>@Model.VerificationItemId</td>
+                </tr>
+
+
+                <tr>
+                    <th>Fabric</th>
+                    <td>@Model.FabricName</td>
+                </tr>
+
+
+                <tr>
+                    <th>Color</th>
+                    <td>@Model.ColorName</td>
+                </tr>
+
+
+                <tr>
+                    <th>Length</th>
+                    <td>@Model.Length</td>
+                </tr>
+
+
+                <tr>
+                    <th>Reject Length</th>
+                    <td>@Model.RejectLength</td>
+                </tr>
+
+
+                <tr>
+                    <th>Defect</th>
+                    <td>@Model.DefectName</td>
+                </tr>
+
+
+                <tr>
+                    <th>Status</th>
+                    <td>@Model.ItemStatus</td>
+                </tr>
+
+
+            </table>
+
+
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+</div>

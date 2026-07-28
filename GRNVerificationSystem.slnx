@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DatabaseLayer/DatabaseLayer.csproj" Id="9d34f15f-b868-41d1-a546-3974e2e1514d" />
+  <Project Path="GRNVerificationSystem/GRNVerificationSystem.csproj" Id="e7a3a28d-27d0-45f1-b769-40f4e82da09e" />
+</Solution>

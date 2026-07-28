@@ -1,0 +1,2008 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GRN_Verification_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="attachment_master">
+          <Key>
+            <PropertyRef Name="AttachmentId" />
+          </Key>
+          <Property Name="AttachmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GrnId" Type="int" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="255" />
+          <Property Name="FilePath" Type="nvarchar" MaxLength="500" />
+          <Property Name="FileType" Type="nvarchar" MaxLength="50" />
+          <Property Name="UploadedBy" Type="int" />
+          <Property Name="UploadedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="audit_log">
+          <Key>
+            <PropertyRef Name="AuditId" />
+          </Key>
+          <Property Name="AuditId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="ActionName" Type="nvarchar" MaxLength="100" />
+          <Property Name="TableName" Type="nvarchar" MaxLength="100" />
+          <Property Name="RecordId" Type="int" />
+          <Property Name="ActionDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="bill_item">
+          <Key>
+            <PropertyRef Name="BillItemId" />
+          </Key>
+          <Property Name="BillItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillPackageId" Type="int" Nullable="false" />
+          <Property Name="FabricId" Type="int" />
+          <Property Name="ColorId" Type="int" />
+          <Property Name="Length" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Quantity" Type="int" />
+        </EntityType>
+        <EntityType Name="bill_master">
+          <Key>
+            <PropertyRef Name="BillId" />
+          </Key>
+          <Property Name="BillId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CustomerId" Type="int" Nullable="false" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="BillDate" Type="date" />
+          <Property Name="TotalPackages" Type="int" />
+          <Property Name="TotalItems" Type="int" />
+          <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="bill_package">
+          <Key>
+            <PropertyRef Name="BillPackageId" />
+          </Key>
+          <Property Name="BillPackageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillId" Type="int" Nullable="false" />
+          <Property Name="PackageTypeId" Type="int" Nullable="false" />
+          <Property Name="PackageName" Type="nvarchar" MaxLength="50" />
+          <Property Name="TotalItems" Type="int" />
+          <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="color_master">
+          <Key>
+            <PropertyRef Name="ColorId" />
+          </Key>
+          <Property Name="ColorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ColorName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="customer_master">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Address" Type="nvarchar" MaxLength="250" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="defect_master">
+          <Key>
+            <PropertyRef Name="DefectId" />
+          </Key>
+          <Property Name="DefectId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DefectName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="fabric_master">
+          <Key>
+            <PropertyRef Name="FabricId" />
+          </Key>
+          <Property Name="FabricId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FabricCode" Type="nvarchar" MaxLength="30" />
+          <Property Name="FabricName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="grn_item">
+          <Key>
+            <PropertyRef Name="ItemId" />
+          </Key>
+          <Property Name="ItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PackageId" Type="int" Nullable="false" />
+          <Property Name="FabricId" Type="int" />
+          <Property Name="ColorId" Type="int" />
+          <Property Name="UnitId" Type="int" />
+          <Property Name="Quantity" Type="int" />
+          <Property Name="Length" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="grn_master">
+          <Key>
+            <PropertyRef Name="GrnId" />
+          </Key>
+          <Property Name="GrnId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GrnNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="BillNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GateNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerId" Type="int" Nullable="false" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="DriverName" Type="nvarchar" MaxLength="100" />
+          <Property Name="DriverPhone" Type="nvarchar" MaxLength="20" />
+          <Property Name="VehicleNo" Type="nvarchar" MaxLength="30" />
+          <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="UnitId" Type="int" />
+          <Property Name="EntryDate" Type="date" />
+          <Property Name="EntryTime" Type="time" Precision="7" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="grn_package">
+          <Key>
+            <PropertyRef Name="PackageId" />
+          </Key>
+          <Property Name="PackageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GrnId" Type="int" Nullable="false" />
+          <Property Name="PackageTypeId" Type="int" Nullable="false" />
+          <Property Name="PackageName" Type="nvarchar" MaxLength="50" />
+          <Property Name="TotalItems" Type="int" />
+          <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SequenceNo" Type="int" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="package_type_master">
+          <Key>
+            <PropertyRef Name="PackageTypeId" />
+          </Key>
+          <Property Name="PackageTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PackageTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="roles">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="supplier_master">
+          <Key>
+            <PropertyRef Name="SupplierId" />
+          </Key>
+          <Property Name="SupplierId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SupplierName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Address" Type="nvarchar" MaxLength="250" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="unit_master">
+          <Key>
+            <PropertyRef Name="UnitId" />
+          </Key>
+          <Property Name="UnitId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UnitName" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="RoleId" Type="int" Nullable="false" />
+          <Property Name="Status" Type="bit" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="verification_history">
+          <Key>
+            <PropertyRef Name="HistoryId" />
+          </Key>
+          <Property Name="HistoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VerificationItemId" Type="int" Nullable="false" />
+          <Property Name="OldLength" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="NewLength" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="OldFabric" Type="int" />
+          <Property Name="NewFabric" Type="int" />
+          <Property Name="OldColor" Type="int" />
+          <Property Name="NewColor" Type="int" />
+          <Property Name="EditedBy" Type="int" />
+          <Property Name="EditedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="verification_item">
+          <Key>
+            <PropertyRef Name="VerificationItemId" />
+          </Key>
+          <Property Name="VerificationItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VerificationPackageId" Type="int" />
+          <Property Name="FabricId" Type="int" />
+          <Property Name="ColorId" Type="int" />
+          <Property Name="Length" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="RejectLength" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DefectId" Type="int" />
+          <Property Name="ItemStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="verification_master">
+          <Key>
+            <PropertyRef Name="VerificationId" />
+          </Key>
+          <Property Name="VerificationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GrnId" Type="int" Nullable="false" />
+          <Property Name="VerificationMode" Type="nvarchar" MaxLength="20" />
+          <Property Name="VerifiedBy" Type="int" />
+          <Property Name="VerifiedDate" Type="datetime" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="verification_package">
+          <Key>
+            <PropertyRef Name="VerificationPackageId" />
+          </Key>
+          <Property Name="VerificationPackageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VerificationId" Type="int" />
+          <Property Name="PackageId" Type="int" />
+          <Property Name="VerifiedItems" Type="int" />
+          <Property Name="VerifiedMeters" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PackageStatus" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK_Attachment_GRN">
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
+          <End Role="attachment_master" Type="Self.attachment_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="attachment_master">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Attachment_User">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="attachment_master" Type="Self.attachment_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="attachment_master">
+              <PropertyRef Name="UploadedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AuditLog_User">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="audit_log" Type="Self.audit_log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="audit_log">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillItem_BillPackage">
+          <End Role="bill_package" Type="Self.bill_package" Multiplicity="1" />
+          <End Role="bill_item" Type="Self.bill_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="bill_package">
+              <PropertyRef Name="BillPackageId" />
+            </Principal>
+            <Dependent Role="bill_item">
+              <PropertyRef Name="BillPackageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillItem_Color">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="bill_item" Type="Self.bill_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="bill_item">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillItem_Fabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="bill_item" Type="Self.bill_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="bill_item">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillMaster_Customer">
+          <End Role="customer_master" Type="Self.customer_master" Multiplicity="1" />
+          <End Role="bill_master" Type="Self.bill_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customer_master">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="bill_master">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillMaster_Supplier">
+          <End Role="supplier_master" Type="Self.supplier_master" Multiplicity="0..1" />
+          <End Role="bill_master" Type="Self.bill_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_master">
+              <PropertyRef Name="SupplierId" />
+            </Principal>
+            <Dependent Role="bill_master">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillPackage_Bill">
+          <End Role="bill_master" Type="Self.bill_master" Multiplicity="1" />
+          <End Role="bill_package" Type="Self.bill_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="bill_master">
+              <PropertyRef Name="BillId" />
+            </Principal>
+            <Dependent Role="bill_package">
+              <PropertyRef Name="BillId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillPackage_PackageType">
+          <End Role="package_type_master" Type="Self.package_type_master" Multiplicity="1" />
+          <End Role="bill_package" Type="Self.bill_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="package_type_master">
+              <PropertyRef Name="PackageTypeId" />
+            </Principal>
+            <Dependent Role="bill_package">
+              <PropertyRef Name="PackageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_Customer">
+          <End Role="customer_master" Type="Self.customer_master" Multiplicity="1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customer_master">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_item_color">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="grn_item" Type="Self.grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_item_fabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="grn_item" Type="Self.grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_item_package">
+          <End Role="grn_package" Type="Self.grn_package" Multiplicity="1" />
+          <End Role="grn_item" Type="Self.grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_package">
+              <PropertyRef Name="PackageId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="PackageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_item_unit">
+          <End Role="unit_master" Type="Self.unit_master" Multiplicity="0..1" />
+          <End Role="grn_item" Type="Self.grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_master">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_Supplier">
+          <End Role="supplier_master" Type="Self.supplier_master" Multiplicity="0..1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_master">
+              <PropertyRef Name="SupplierId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_Unit">
+          <End Role="unit_master" Type="Self.unit_master" Multiplicity="0..1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_master">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_User">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRNPackage_GRN">
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
+          <End Role="grn_package" Type="Self.grn_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="grn_package">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRNPackage_PackageType">
+          <End Role="package_type_master" Type="Self.package_type_master" Multiplicity="1" />
+          <End Role="grn_package" Type="Self.grn_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="package_type_master">
+              <PropertyRef Name="PackageTypeId" />
+            </Principal>
+            <Dependent Role="grn_package">
+              <PropertyRef Name="PackageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="roles" Type="Self.roles" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Verification_GRN">
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
+          <End Role="verification_master" Type="Self.verification_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="verification_master">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Verification_User">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="verification_master" Type="Self.verification_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="verification_master">
+              <PropertyRef Name="VerifiedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_Item">
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="verification_item">
+              <PropertyRef Name="VerificationItemId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="VerificationItemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_NewColor">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="NewColor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_NewFabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="NewFabric" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_OldColor">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="OldColor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_OldFabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="OldFabric" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_User">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="EditedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Color">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Defect">
+          <End Role="defect_master" Type="Self.defect_master" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="defect_master">
+              <PropertyRef Name="DefectId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="DefectId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Fabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Package">
+          <End Role="verification_package" Type="Self.verification_package" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="verification_package">
+              <PropertyRef Name="VerificationPackageId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="VerificationPackageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationPackage_Master">
+          <End Role="verification_master" Type="Self.verification_master" Multiplicity="0..1" />
+          <End Role="verification_package" Type="Self.verification_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="verification_master">
+              <PropertyRef Name="VerificationId" />
+            </Principal>
+            <Dependent Role="verification_package">
+              <PropertyRef Name="VerificationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GRN_Verification_DBModelStoreContainer">
+          <EntitySet Name="attachment_master" EntityType="Self.attachment_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="audit_log" EntityType="Self.audit_log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="bill_item" EntityType="Self.bill_item" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="bill_master" EntityType="Self.bill_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="bill_package" EntityType="Self.bill_package" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="color_master" EntityType="Self.color_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="customer_master" EntityType="Self.customer_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="defect_master" EntityType="Self.defect_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="fabric_master" EntityType="Self.fabric_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="grn_item" EntityType="Self.grn_item" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="grn_master" EntityType="Self.grn_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="grn_package" EntityType="Self.grn_package" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="package_type_master" EntityType="Self.package_type_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="roles" EntityType="Self.roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="supplier_master" EntityType="Self.supplier_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="unit_master" EntityType="Self.unit_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="verification_history" EntityType="Self.verification_history" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="verification_item" EntityType="Self.verification_item" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="verification_master" EntityType="Self.verification_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="verification_package" EntityType="Self.verification_package" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Attachment_GRN" Association="Self.FK_Attachment_GRN">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="attachment_master" EntitySet="attachment_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Attachment_User" Association="Self.FK_Attachment_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="attachment_master" EntitySet="attachment_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AuditLog_User" Association="Self.FK_AuditLog_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="audit_log" EntitySet="audit_log" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillItem_BillPackage" Association="Self.FK_BillItem_BillPackage">
+            <End Role="bill_package" EntitySet="bill_package" />
+            <End Role="bill_item" EntitySet="bill_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillItem_Color" Association="Self.FK_BillItem_Color">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="bill_item" EntitySet="bill_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillItem_Fabric" Association="Self.FK_BillItem_Fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="bill_item" EntitySet="bill_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillMaster_Customer" Association="Self.FK_BillMaster_Customer">
+            <End Role="customer_master" EntitySet="customer_master" />
+            <End Role="bill_master" EntitySet="bill_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillMaster_Supplier" Association="Self.FK_BillMaster_Supplier">
+            <End Role="supplier_master" EntitySet="supplier_master" />
+            <End Role="bill_master" EntitySet="bill_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillPackage_Bill" Association="Self.FK_BillPackage_Bill">
+            <End Role="bill_master" EntitySet="bill_master" />
+            <End Role="bill_package" EntitySet="bill_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillPackage_PackageType" Association="Self.FK_BillPackage_PackageType">
+            <End Role="package_type_master" EntitySet="package_type_master" />
+            <End Role="bill_package" EntitySet="bill_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_Customer" Association="Self.FK_GRN_Customer">
+            <End Role="customer_master" EntitySet="customer_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_item_color" Association="Self.FK_grn_item_color">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_item_fabric" Association="Self.FK_grn_item_fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_item_package" Association="Self.FK_grn_item_package">
+            <End Role="grn_package" EntitySet="grn_package" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_item_unit" Association="Self.FK_grn_item_unit">
+            <End Role="unit_master" EntitySet="unit_master" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_Supplier" Association="Self.FK_GRN_Supplier">
+            <End Role="supplier_master" EntitySet="supplier_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_Unit" Association="Self.FK_GRN_Unit">
+            <End Role="unit_master" EntitySet="unit_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_User" Association="Self.FK_GRN_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRNPackage_GRN" Association="Self.FK_GRNPackage_GRN">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="grn_package" EntitySet="grn_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRNPackage_PackageType" Association="Self.FK_GRNPackage_PackageType">
+            <End Role="package_type_master" EntitySet="package_type_master" />
+            <End Role="grn_package" EntitySet="grn_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Verification_GRN" Association="Self.FK_Verification_GRN">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="verification_master" EntitySet="verification_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Verification_User" Association="Self.FK_Verification_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="verification_master" EntitySet="verification_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_Item" Association="Self.FK_VerificationHistory_Item">
+            <End Role="verification_item" EntitySet="verification_item" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_NewColor" Association="Self.FK_VerificationHistory_NewColor">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_NewFabric" Association="Self.FK_VerificationHistory_NewFabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_OldColor" Association="Self.FK_VerificationHistory_OldColor">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_OldFabric" Association="Self.FK_VerificationHistory_OldFabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_User" Association="Self.FK_VerificationHistory_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Color" Association="Self.FK_VerificationItem_Color">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Defect" Association="Self.FK_VerificationItem_Defect">
+            <End Role="defect_master" EntitySet="defect_master" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Fabric" Association="Self.FK_VerificationItem_Fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Package" Association="Self.FK_VerificationItem_Package">
+            <End Role="verification_package" EntitySet="verification_package" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationPackage_Master" Association="Self.FK_VerificationPackage_Master">
+            <End Role="verification_master" EntitySet="verification_master" />
+            <End Role="verification_package" EntitySet="verification_package" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GRN_Verification_DBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="attachment_master">
+          <Key>
+            <PropertyRef Name="AttachmentId" />
+          </Key>
+          <Property Name="AttachmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GrnId" Type="Int32" Nullable="false" />
+          <Property Name="FileName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FilePath" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="FileType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UploadedBy" Type="Int32" />
+          <Property Name="UploadedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="grn_master" Relationship="Self.FK_Attachment_GRN" FromRole="attachment_master" ToRole="grn_master" />
+          <NavigationProperty Name="user" Relationship="Self.FK_Attachment_User" FromRole="attachment_master" ToRole="users" />
+        </EntityType>
+        <EntityType Name="audit_log">
+          <Key>
+            <PropertyRef Name="AuditId" />
+          </Key>
+          <Property Name="AuditId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="ActionName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TableName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RecordId" Type="Int32" />
+          <Property Name="ActionDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="user" Relationship="Self.FK_AuditLog_User" FromRole="audit_log" ToRole="users" />
+        </EntityType>
+        <EntityType Name="bill_item">
+          <Key>
+            <PropertyRef Name="BillItemId" />
+          </Key>
+          <Property Name="BillItemId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillPackageId" Type="Int32" Nullable="false" />
+          <Property Name="FabricId" Type="Int32" />
+          <Property Name="ColorId" Type="Int32" />
+          <Property Name="Length" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Quantity" Type="Int32" />
+          <NavigationProperty Name="bill_package" Relationship="Self.FK_BillItem_BillPackage" FromRole="bill_item" ToRole="bill_package" />
+          <NavigationProperty Name="color_master" Relationship="Self.FK_BillItem_Color" FromRole="bill_item" ToRole="color_master" />
+          <NavigationProperty Name="fabric_master" Relationship="Self.FK_BillItem_Fabric" FromRole="bill_item" ToRole="fabric_master" />
+        </EntityType>
+        <EntityType Name="bill_master">
+          <Key>
+            <PropertyRef Name="BillId" />
+          </Key>
+          <Property Name="BillId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CustomerId" Type="Int32" Nullable="false" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="BillDate" Type="DateTime" Precision="0" />
+          <Property Name="TotalPackages" Type="Int32" />
+          <Property Name="TotalItems" Type="Int32" />
+          <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="customer_master" Relationship="Self.FK_BillMaster_Customer" FromRole="bill_master" ToRole="customer_master" />
+          <NavigationProperty Name="supplier_master" Relationship="Self.FK_BillMaster_Supplier" FromRole="bill_master" ToRole="supplier_master" />
+          <NavigationProperty Name="bill_package" Relationship="Self.FK_BillPackage_Bill" FromRole="bill_master" ToRole="bill_package" />
+        </EntityType>
+        <EntityType Name="bill_package">
+          <Key>
+            <PropertyRef Name="BillPackageId" />
+          </Key>
+          <Property Name="BillPackageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillId" Type="Int32" Nullable="false" />
+          <Property Name="PackageTypeId" Type="Int32" Nullable="false" />
+          <Property Name="PackageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TotalItems" Type="Int32" />
+          <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="bill_item" Relationship="Self.FK_BillItem_BillPackage" FromRole="bill_package" ToRole="bill_item" />
+          <NavigationProperty Name="bill_master" Relationship="Self.FK_BillPackage_Bill" FromRole="bill_package" ToRole="bill_master" />
+          <NavigationProperty Name="package_type_master" Relationship="Self.FK_BillPackage_PackageType" FromRole="bill_package" ToRole="package_type_master" />
+        </EntityType>
+        <EntityType Name="color_master">
+          <Key>
+            <PropertyRef Name="ColorId" />
+          </Key>
+          <Property Name="ColorId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ColorName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="bill_item" Relationship="Self.FK_BillItem_Color" FromRole="color_master" ToRole="bill_item" />
+          <NavigationProperty Name="verification_history" Relationship="Self.FK_VerificationHistory_NewColor" FromRole="color_master" ToRole="verification_history" />
+          <NavigationProperty Name="verification_history1" Relationship="Self.FK_VerificationHistory_OldColor" FromRole="color_master" ToRole="verification_history" />
+          <NavigationProperty Name="verification_item" Relationship="Self.FK_VerificationItem_Color" FromRole="color_master" ToRole="verification_item" />
+          <NavigationProperty Name="grn_item" Relationship="GRN_Verification_DBModel.FK_grn_item_color" FromRole="color_master" ToRole="grn_item" />
+        </EntityType>
+        <EntityType Name="customer_master">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="bill_master" Relationship="Self.FK_BillMaster_Customer" FromRole="customer_master" ToRole="bill_master" />
+          <NavigationProperty Name="grn_master" Relationship="Self.FK_GRN_Customer" FromRole="customer_master" ToRole="grn_master" />
+        </EntityType>
+        <EntityType Name="defect_master">
+          <Key>
+            <PropertyRef Name="DefectId" />
+          </Key>
+          <Property Name="DefectId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DefectName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="verification_item" Relationship="Self.FK_VerificationItem_Defect" FromRole="defect_master" ToRole="verification_item" />
+        </EntityType>
+        <EntityType Name="fabric_master">
+          <Key>
+            <PropertyRef Name="FabricId" />
+          </Key>
+          <Property Name="FabricId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FabricCode" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="FabricName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="bill_item" Relationship="Self.FK_BillItem_Fabric" FromRole="fabric_master" ToRole="bill_item" />
+          <NavigationProperty Name="verification_history" Relationship="Self.FK_VerificationHistory_NewFabric" FromRole="fabric_master" ToRole="verification_history" />
+          <NavigationProperty Name="verification_history1" Relationship="Self.FK_VerificationHistory_OldFabric" FromRole="fabric_master" ToRole="verification_history" />
+          <NavigationProperty Name="verification_item" Relationship="Self.FK_VerificationItem_Fabric" FromRole="fabric_master" ToRole="verification_item" />
+          <NavigationProperty Name="grn_item" Relationship="GRN_Verification_DBModel.FK_grn_item_fabric" FromRole="fabric_master" ToRole="grn_item" />
+        </EntityType>
+        <EntityType Name="grn_master">
+          <Key>
+            <PropertyRef Name="GrnId" />
+          </Key>
+          <Property Name="GrnId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GrnNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BillNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GateNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerId" Type="Int32" Nullable="false" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="DriverName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DriverPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="VehicleNo" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="UnitId" Type="Int32" />
+          <Property Name="EntryDate" Type="DateTime" Precision="0" />
+          <Property Name="EntryTime" Type="Time" Precision="7" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="attachment_master" Relationship="Self.FK_Attachment_GRN" FromRole="grn_master" ToRole="attachment_master" />
+          <NavigationProperty Name="customer_master" Relationship="Self.FK_GRN_Customer" FromRole="grn_master" ToRole="customer_master" />
+          <NavigationProperty Name="supplier_master" Relationship="Self.FK_GRN_Supplier" FromRole="grn_master" ToRole="supplier_master" />
+          <NavigationProperty Name="unit_master" Relationship="Self.FK_GRN_Unit" FromRole="grn_master" ToRole="unit_master" />
+          <NavigationProperty Name="user" Relationship="Self.FK_GRN_User" FromRole="grn_master" ToRole="users" />
+          <NavigationProperty Name="grn_package" Relationship="Self.FK_GRNPackage_GRN" FromRole="grn_master" ToRole="grn_package" />
+          <NavigationProperty Name="verification_master" Relationship="Self.FK_Verification_GRN" FromRole="grn_master" ToRole="verification_master" />
+        </EntityType>
+        <EntityType Name="grn_package">
+          <Key>
+            <PropertyRef Name="PackageId" />
+          </Key>
+          <Property Name="PackageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GrnId" Type="Int32" Nullable="false" />
+          <Property Name="PackageTypeId" Type="Int32" Nullable="false" />
+          <Property Name="PackageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TotalItems" Type="Int32" />
+          <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SequenceNo" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="grn_master" Relationship="Self.FK_GRNPackage_GRN" FromRole="grn_package" ToRole="grn_master" />
+          <NavigationProperty Name="package_type_master" Relationship="Self.FK_GRNPackage_PackageType" FromRole="grn_package" ToRole="package_type_master" />
+          <NavigationProperty Name="verification_package" Relationship="Self.FK_VerificationPackage_GRNPackage" FromRole="grn_package" ToRole="verification_package" />
+          <NavigationProperty Name="grn_item" Relationship="GRN_Verification_DBModel.FK_grn_item_package" FromRole="grn_package" ToRole="grn_item" />
+        </EntityType>
+        <EntityType Name="package_type_master">
+          <Key>
+            <PropertyRef Name="PackageTypeId" />
+          </Key>
+          <Property Name="PackageTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PackageTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="bill_package" Relationship="Self.FK_BillPackage_PackageType" FromRole="package_type_master" ToRole="bill_package" />
+          <NavigationProperty Name="grn_package" Relationship="Self.FK_GRNPackage_PackageType" FromRole="package_type_master" ToRole="grn_package" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="users" Relationship="Self.FK_Users_Roles" FromRole="roles" ToRole="users" />
+        </EntityType>
+        <EntityType Name="supplier_master">
+          <Key>
+            <PropertyRef Name="SupplierId" />
+          </Key>
+          <Property Name="SupplierId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SupplierName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="bill_master" Relationship="Self.FK_BillMaster_Supplier" FromRole="supplier_master" ToRole="bill_master" />
+          <NavigationProperty Name="grn_master" Relationship="Self.FK_GRN_Supplier" FromRole="supplier_master" ToRole="grn_master" />
+        </EntityType>
+        <EntityType Name="unit_master">
+          <Key>
+            <PropertyRef Name="UnitId" />
+          </Key>
+          <Property Name="UnitId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UnitName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="grn_master" Relationship="Self.FK_GRN_Unit" FromRole="unit_master" ToRole="grn_master" />
+          <NavigationProperty Name="grn_item" Relationship="GRN_Verification_DBModel.FK_grn_item_unit" FromRole="unit_master" ToRole="grn_item" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RoleId" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="Boolean" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="attachment_master" Relationship="Self.FK_Attachment_User" FromRole="users" ToRole="attachment_master" />
+          <NavigationProperty Name="audit_log" Relationship="Self.FK_AuditLog_User" FromRole="users" ToRole="audit_log" />
+          <NavigationProperty Name="grn_master" Relationship="Self.FK_GRN_User" FromRole="users" ToRole="grn_master" />
+          <NavigationProperty Name="role" Relationship="Self.FK_Users_Roles" FromRole="users" ToRole="roles" />
+          <NavigationProperty Name="verification_master" Relationship="Self.FK_Verification_User" FromRole="users" ToRole="verification_master" />
+          <NavigationProperty Name="verification_history" Relationship="Self.FK_VerificationHistory_User" FromRole="users" ToRole="verification_history" />
+        </EntityType>
+        <EntityType Name="verification_history">
+          <Key>
+            <PropertyRef Name="HistoryId" />
+          </Key>
+          <Property Name="HistoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VerificationItemId" Type="Int32" Nullable="false" />
+          <Property Name="OldLength" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="NewLength" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OldFabric" Type="Int32" />
+          <Property Name="NewFabric" Type="Int32" />
+          <Property Name="OldColor" Type="Int32" />
+          <Property Name="NewColor" Type="Int32" />
+          <Property Name="EditedBy" Type="Int32" />
+          <Property Name="EditedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="color_master" Relationship="Self.FK_VerificationHistory_NewColor" FromRole="verification_history" ToRole="color_master" />
+          <NavigationProperty Name="color_master1" Relationship="Self.FK_VerificationHistory_OldColor" FromRole="verification_history" ToRole="color_master" />
+          <NavigationProperty Name="fabric_master" Relationship="Self.FK_VerificationHistory_NewFabric" FromRole="verification_history" ToRole="fabric_master" />
+          <NavigationProperty Name="fabric_master1" Relationship="Self.FK_VerificationHistory_OldFabric" FromRole="verification_history" ToRole="fabric_master" />
+          <NavigationProperty Name="user" Relationship="Self.FK_VerificationHistory_User" FromRole="verification_history" ToRole="users" />
+          <NavigationProperty Name="verification_item" Relationship="Self.FK_VerificationHistory_Item" FromRole="verification_history" ToRole="verification_item" />
+        </EntityType>
+        <EntityType Name="verification_item">
+          <Key>
+            <PropertyRef Name="VerificationItemId" />
+          </Key>
+          <Property Name="VerificationItemId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VerificationPackageId" Type="Int32" />
+          <Property Name="FabricId" Type="Int32" />
+          <Property Name="ColorId" Type="Int32" />
+          <Property Name="Length" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="RejectLength" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DefectId" Type="Int32" />
+          <Property Name="ItemStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="color_master" Relationship="Self.FK_VerificationItem_Color" FromRole="verification_item" ToRole="color_master" />
+          <NavigationProperty Name="defect_master" Relationship="Self.FK_VerificationItem_Defect" FromRole="verification_item" ToRole="defect_master" />
+          <NavigationProperty Name="fabric_master" Relationship="Self.FK_VerificationItem_Fabric" FromRole="verification_item" ToRole="fabric_master" />
+          <NavigationProperty Name="verification_history" Relationship="Self.FK_VerificationHistory_Item" FromRole="verification_item" ToRole="verification_history" />
+          <NavigationProperty Name="verification_package" Relationship="Self.FK_VerificationItem_Package" FromRole="verification_item" ToRole="verification_package" />
+        </EntityType>
+        <EntityType Name="verification_master">
+          <Key>
+            <PropertyRef Name="VerificationId" />
+          </Key>
+          <Property Name="VerificationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GrnId" Type="Int32" Nullable="false" />
+          <Property Name="VerificationMode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="VerifiedBy" Type="Int32" />
+          <Property Name="VerifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="grn_master" Relationship="Self.FK_Verification_GRN" FromRole="verification_master" ToRole="grn_master" />
+          <NavigationProperty Name="user" Relationship="Self.FK_Verification_User" FromRole="verification_master" ToRole="users" />
+          <NavigationProperty Name="verification_package" Relationship="Self.FK_VerificationPackage_Master" FromRole="verification_master" ToRole="verification_package" />
+        </EntityType>
+        <EntityType Name="verification_package">
+          <Key>
+            <PropertyRef Name="VerificationPackageId" />
+          </Key>
+          <Property Name="VerificationPackageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VerificationId" Type="Int32" />
+          <Property Name="PackageId" Type="Int32" />
+          <Property Name="VerifiedItems" Type="Int32" />
+          <Property Name="VerifiedMeters" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PackageStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="grn_package" Relationship="Self.FK_VerificationPackage_GRNPackage" FromRole="verification_package" ToRole="grn_package" />
+          <NavigationProperty Name="verification_item" Relationship="Self.FK_VerificationItem_Package" FromRole="verification_package" ToRole="verification_item" />
+          <NavigationProperty Name="verification_master" Relationship="Self.FK_VerificationPackage_Master" FromRole="verification_package" ToRole="verification_master" />
+        </EntityType>
+        <Association Name="FK_Attachment_GRN">
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
+          <End Role="attachment_master" Type="Self.attachment_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="attachment_master">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Attachment_User">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="attachment_master" Type="Self.attachment_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="attachment_master">
+              <PropertyRef Name="UploadedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AuditLog_User">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="audit_log" Type="Self.audit_log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="audit_log">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillItem_BillPackage">
+          <End Role="bill_package" Type="Self.bill_package" Multiplicity="1" />
+          <End Role="bill_item" Type="Self.bill_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="bill_package">
+              <PropertyRef Name="BillPackageId" />
+            </Principal>
+            <Dependent Role="bill_item">
+              <PropertyRef Name="BillPackageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillItem_Color">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="bill_item" Type="Self.bill_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="bill_item">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillItem_Fabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="bill_item" Type="Self.bill_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="bill_item">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillMaster_Customer">
+          <End Role="customer_master" Type="Self.customer_master" Multiplicity="1" />
+          <End Role="bill_master" Type="Self.bill_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customer_master">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="bill_master">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillMaster_Supplier">
+          <End Role="supplier_master" Type="Self.supplier_master" Multiplicity="0..1" />
+          <End Role="bill_master" Type="Self.bill_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_master">
+              <PropertyRef Name="SupplierId" />
+            </Principal>
+            <Dependent Role="bill_master">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillPackage_Bill">
+          <End Role="bill_master" Type="Self.bill_master" Multiplicity="1" />
+          <End Role="bill_package" Type="Self.bill_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="bill_master">
+              <PropertyRef Name="BillId" />
+            </Principal>
+            <Dependent Role="bill_package">
+              <PropertyRef Name="BillId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BillPackage_PackageType">
+          <End Role="package_type_master" Type="Self.package_type_master" Multiplicity="1" />
+          <End Role="bill_package" Type="Self.bill_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="package_type_master">
+              <PropertyRef Name="PackageTypeId" />
+            </Principal>
+            <Dependent Role="bill_package">
+              <PropertyRef Name="PackageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_NewColor">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="NewColor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_OldColor">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="OldColor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Color">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_Customer">
+          <End Role="customer_master" Type="Self.customer_master" Multiplicity="1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customer_master">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Defect">
+          <End Role="defect_master" Type="Self.defect_master" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="defect_master">
+              <PropertyRef Name="DefectId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="DefectId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_NewFabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="NewFabric" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_OldFabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="OldFabric" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Fabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_Supplier">
+          <End Role="supplier_master" Type="Self.supplier_master" Multiplicity="0..1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_master">
+              <PropertyRef Name="SupplierId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_Unit">
+          <End Role="unit_master" Type="Self.unit_master" Multiplicity="0..1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_master">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRN_User">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRNPackage_GRN">
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
+          <End Role="grn_package" Type="Self.grn_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="grn_package">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Verification_GRN">
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
+          <End Role="verification_master" Type="Self.verification_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="verification_master">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRNPackage_PackageType">
+          <End Role="package_type_master" Type="Self.package_type_master" Multiplicity="1" />
+          <End Role="grn_package" Type="Self.grn_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="package_type_master">
+              <PropertyRef Name="PackageTypeId" />
+            </Principal>
+            <Dependent Role="grn_package">
+              <PropertyRef Name="PackageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationPackage_GRNPackage">
+          <End Role="grn_package" Type="Self.grn_package" Multiplicity="0..1" />
+          <End Role="verification_package" Type="Self.verification_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_package">
+              <PropertyRef Name="PackageId" />
+            </Principal>
+            <Dependent Role="verification_package">
+              <PropertyRef Name="PackageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="roles" Type="Self.role" Multiplicity="1" />
+          <End Role="users" Type="Self.user" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Verification_User">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="verification_master" Type="Self.verification_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="verification_master">
+              <PropertyRef Name="VerifiedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_User">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="EditedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationHistory_Item">
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="1" />
+          <End Role="verification_history" Type="Self.verification_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="verification_item">
+              <PropertyRef Name="VerificationItemId" />
+            </Principal>
+            <Dependent Role="verification_history">
+              <PropertyRef Name="VerificationItemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationItem_Package">
+          <End Role="verification_package" Type="Self.verification_package" Multiplicity="0..1" />
+          <End Role="verification_item" Type="Self.verification_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="verification_package">
+              <PropertyRef Name="VerificationPackageId" />
+            </Principal>
+            <Dependent Role="verification_item">
+              <PropertyRef Name="VerificationPackageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VerificationPackage_Master">
+          <End Role="verification_master" Type="Self.verification_master" Multiplicity="0..1" />
+          <End Role="verification_package" Type="Self.verification_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="verification_master">
+              <PropertyRef Name="VerificationId" />
+            </Principal>
+            <Dependent Role="verification_package">
+              <PropertyRef Name="VerificationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GRN_Verification_DBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="attachment_master" EntityType="Self.attachment_master" />
+          <EntitySet Name="audit_log" EntityType="Self.audit_log" />
+          <EntitySet Name="bill_item" EntityType="Self.bill_item" />
+          <EntitySet Name="bill_master" EntityType="Self.bill_master" />
+          <EntitySet Name="bill_package" EntityType="Self.bill_package" />
+          <EntitySet Name="color_master" EntityType="Self.color_master" />
+          <EntitySet Name="customer_master" EntityType="Self.customer_master" />
+          <EntitySet Name="defect_master" EntityType="Self.defect_master" />
+          <EntitySet Name="fabric_master" EntityType="Self.fabric_master" />
+          <EntitySet Name="grn_master" EntityType="Self.grn_master" />
+          <EntitySet Name="grn_package" EntityType="Self.grn_package" />
+          <EntitySet Name="package_type_master" EntityType="Self.package_type_master" />
+          <EntitySet Name="roles" EntityType="Self.role" />
+          <EntitySet Name="supplier_master" EntityType="Self.supplier_master" />
+          <EntitySet Name="unit_master" EntityType="Self.unit_master" />
+          <EntitySet Name="users" EntityType="Self.user" />
+          <EntitySet Name="verification_history" EntityType="Self.verification_history" />
+          <EntitySet Name="verification_item" EntityType="Self.verification_item" />
+          <EntitySet Name="verification_master" EntityType="Self.verification_master" />
+          <EntitySet Name="verification_package" EntityType="Self.verification_package" />
+          <AssociationSet Name="FK_Attachment_GRN" Association="Self.FK_Attachment_GRN">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="attachment_master" EntitySet="attachment_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Attachment_User" Association="Self.FK_Attachment_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="attachment_master" EntitySet="attachment_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AuditLog_User" Association="Self.FK_AuditLog_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="audit_log" EntitySet="audit_log" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillItem_BillPackage" Association="Self.FK_BillItem_BillPackage">
+            <End Role="bill_package" EntitySet="bill_package" />
+            <End Role="bill_item" EntitySet="bill_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillItem_Color" Association="Self.FK_BillItem_Color">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="bill_item" EntitySet="bill_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillItem_Fabric" Association="Self.FK_BillItem_Fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="bill_item" EntitySet="bill_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillMaster_Customer" Association="Self.FK_BillMaster_Customer">
+            <End Role="customer_master" EntitySet="customer_master" />
+            <End Role="bill_master" EntitySet="bill_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillMaster_Supplier" Association="Self.FK_BillMaster_Supplier">
+            <End Role="supplier_master" EntitySet="supplier_master" />
+            <End Role="bill_master" EntitySet="bill_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillPackage_Bill" Association="Self.FK_BillPackage_Bill">
+            <End Role="bill_master" EntitySet="bill_master" />
+            <End Role="bill_package" EntitySet="bill_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BillPackage_PackageType" Association="Self.FK_BillPackage_PackageType">
+            <End Role="package_type_master" EntitySet="package_type_master" />
+            <End Role="bill_package" EntitySet="bill_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_NewColor" Association="Self.FK_VerificationHistory_NewColor">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_OldColor" Association="Self.FK_VerificationHistory_OldColor">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Color" Association="Self.FK_VerificationItem_Color">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_Customer" Association="Self.FK_GRN_Customer">
+            <End Role="customer_master" EntitySet="customer_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Defect" Association="Self.FK_VerificationItem_Defect">
+            <End Role="defect_master" EntitySet="defect_master" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_NewFabric" Association="Self.FK_VerificationHistory_NewFabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_OldFabric" Association="Self.FK_VerificationHistory_OldFabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Fabric" Association="Self.FK_VerificationItem_Fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_Supplier" Association="Self.FK_GRN_Supplier">
+            <End Role="supplier_master" EntitySet="supplier_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_Unit" Association="Self.FK_GRN_Unit">
+            <End Role="unit_master" EntitySet="unit_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRN_User" Association="Self.FK_GRN_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRNPackage_GRN" Association="Self.FK_GRNPackage_GRN">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="grn_package" EntitySet="grn_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Verification_GRN" Association="Self.FK_Verification_GRN">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="verification_master" EntitySet="verification_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRNPackage_PackageType" Association="Self.FK_GRNPackage_PackageType">
+            <End Role="package_type_master" EntitySet="package_type_master" />
+            <End Role="grn_package" EntitySet="grn_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationPackage_GRNPackage" Association="Self.FK_VerificationPackage_GRNPackage">
+            <End Role="grn_package" EntitySet="grn_package" />
+            <End Role="verification_package" EntitySet="verification_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Verification_User" Association="Self.FK_Verification_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="verification_master" EntitySet="verification_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_User" Association="Self.FK_VerificationHistory_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationHistory_Item" Association="Self.FK_VerificationHistory_Item">
+            <End Role="verification_item" EntitySet="verification_item" />
+            <End Role="verification_history" EntitySet="verification_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationItem_Package" Association="Self.FK_VerificationItem_Package">
+            <End Role="verification_package" EntitySet="verification_package" />
+            <End Role="verification_item" EntitySet="verification_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VerificationPackage_Master" Association="Self.FK_VerificationPackage_Master">
+            <End Role="verification_master" EntitySet="verification_master" />
+            <End Role="verification_package" EntitySet="verification_package" />
+          </AssociationSet>
+          <EntitySet Name="grn_item" EntityType="GRN_Verification_DBModel.grn_item" />
+          <AssociationSet Name="FK_grn_item_color" Association="GRN_Verification_DBModel.FK_grn_item_color">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_item_fabric" Association="GRN_Verification_DBModel.FK_grn_item_fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_item_package" Association="GRN_Verification_DBModel.FK_grn_item_package">
+            <End Role="grn_package" EntitySet="grn_package" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_item_unit" Association="GRN_Verification_DBModel.FK_grn_item_unit">
+            <End Role="unit_master" EntitySet="unit_master" />
+            <End Role="grn_item" EntitySet="grn_item" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="grn_item">
+          <Key>
+            <PropertyRef Name="ItemId" />
+          </Key>
+          <Property Name="ItemId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PackageId" Type="Int32" Nullable="false" />
+          <Property Name="FabricId" Type="Int32" />
+          <Property Name="ColorId" Type="Int32" />
+          <Property Name="UnitId" Type="Int32" />
+          <Property Name="Quantity" Type="Int32" />
+          <Property Name="Length" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="color_master" Relationship="GRN_Verification_DBModel.FK_grn_item_color" FromRole="grn_item" ToRole="color_master" />
+          <NavigationProperty Name="fabric_master" Relationship="GRN_Verification_DBModel.FK_grn_item_fabric" FromRole="grn_item" ToRole="fabric_master" />
+          <NavigationProperty Name="grn_package" Relationship="GRN_Verification_DBModel.FK_grn_item_package" FromRole="grn_item" ToRole="grn_package" />
+          <NavigationProperty Name="unit_master" Relationship="GRN_Verification_DBModel.FK_grn_item_unit" FromRole="grn_item" ToRole="unit_master" />
+        </EntityType>
+        <Association Name="FK_grn_item_color">
+          <End Type="GRN_Verification_DBModel.color_master" Role="color_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.grn_item" Role="grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_item_fabric">
+          <End Type="GRN_Verification_DBModel.fabric_master" Role="fabric_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.grn_item" Role="grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_item_package">
+          <End Type="GRN_Verification_DBModel.grn_package" Role="grn_package" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.grn_item" Role="grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_package">
+              <PropertyRef Name="PackageId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="PackageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_item_unit">
+          <End Type="GRN_Verification_DBModel.unit_master" Role="unit_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.grn_item" Role="grn_item" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_master">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="grn_item">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GRN_Verification_DBModelStoreContainer" CdmEntityContainer="GRN_Verification_DBEntities">
+          <EntitySetMapping Name="attachment_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.attachment_master">
+              <MappingFragment StoreEntitySet="attachment_master">
+                <ScalarProperty Name="AttachmentId" ColumnName="AttachmentId" />
+                <ScalarProperty Name="GrnId" ColumnName="GrnId" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+                <ScalarProperty Name="FileType" ColumnName="FileType" />
+                <ScalarProperty Name="UploadedBy" ColumnName="UploadedBy" />
+                <ScalarProperty Name="UploadedDate" ColumnName="UploadedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="audit_log">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.audit_log">
+              <MappingFragment StoreEntitySet="audit_log">
+                <ScalarProperty Name="AuditId" ColumnName="AuditId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="ActionName" ColumnName="ActionName" />
+                <ScalarProperty Name="TableName" ColumnName="TableName" />
+                <ScalarProperty Name="RecordId" ColumnName="RecordId" />
+                <ScalarProperty Name="ActionDate" ColumnName="ActionDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="bill_item">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.bill_item">
+              <MappingFragment StoreEntitySet="bill_item">
+                <ScalarProperty Name="BillItemId" ColumnName="BillItemId" />
+                <ScalarProperty Name="BillPackageId" ColumnName="BillPackageId" />
+                <ScalarProperty Name="FabricId" ColumnName="FabricId" />
+                <ScalarProperty Name="ColorId" ColumnName="ColorId" />
+                <ScalarProperty Name="Length" ColumnName="Length" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="bill_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.bill_master">
+              <MappingFragment StoreEntitySet="bill_master">
+                <ScalarProperty Name="BillId" ColumnName="BillId" />
+                <ScalarProperty Name="BillNo" ColumnName="BillNo" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="BillDate" ColumnName="BillDate" />
+                <ScalarProperty Name="TotalPackages" ColumnName="TotalPackages" />
+                <ScalarProperty Name="TotalItems" ColumnName="TotalItems" />
+                <ScalarProperty Name="TotalMeters" ColumnName="TotalMeters" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="bill_package">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.bill_package">
+              <MappingFragment StoreEntitySet="bill_package">
+                <ScalarProperty Name="BillPackageId" ColumnName="BillPackageId" />
+                <ScalarProperty Name="BillId" ColumnName="BillId" />
+                <ScalarProperty Name="PackageTypeId" ColumnName="PackageTypeId" />
+                <ScalarProperty Name="PackageName" ColumnName="PackageName" />
+                <ScalarProperty Name="TotalItems" ColumnName="TotalItems" />
+                <ScalarProperty Name="TotalMeters" ColumnName="TotalMeters" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="color_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.color_master">
+              <MappingFragment StoreEntitySet="color_master">
+                <ScalarProperty Name="ColorId" ColumnName="ColorId" />
+                <ScalarProperty Name="ColorName" ColumnName="ColorName" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="customer_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.customer_master">
+              <MappingFragment StoreEntitySet="customer_master">
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="CustomerCode" ColumnName="CustomerCode" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="defect_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.defect_master">
+              <MappingFragment StoreEntitySet="defect_master">
+                <ScalarProperty Name="DefectId" ColumnName="DefectId" />
+                <ScalarProperty Name="DefectName" ColumnName="DefectName" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="fabric_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.fabric_master">
+              <MappingFragment StoreEntitySet="fabric_master">
+                <ScalarProperty Name="FabricId" ColumnName="FabricId" />
+                <ScalarProperty Name="FabricCode" ColumnName="FabricCode" />
+                <ScalarProperty Name="FabricName" ColumnName="FabricName" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="grn_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.grn_master">
+              <MappingFragment StoreEntitySet="grn_master">
+                <ScalarProperty Name="GrnId" ColumnName="GrnId" />
+                <ScalarProperty Name="GrnNo" ColumnName="GrnNo" />
+                <ScalarProperty Name="BillNo" ColumnName="BillNo" />
+                <ScalarProperty Name="GateNo" ColumnName="GateNo" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="DriverName" ColumnName="DriverName" />
+                <ScalarProperty Name="DriverPhone" ColumnName="DriverPhone" />
+                <ScalarProperty Name="VehicleNo" ColumnName="VehicleNo" />
+                <ScalarProperty Name="TotalMeters" ColumnName="TotalMeters" />
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+                <ScalarProperty Name="EntryTime" ColumnName="EntryTime" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="grn_package">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.grn_package">
+              <MappingFragment StoreEntitySet="grn_package">
+                <ScalarProperty Name="PackageId" ColumnName="PackageId" />
+                <ScalarProperty Name="GrnId" ColumnName="GrnId" />
+                <ScalarProperty Name="PackageTypeId" ColumnName="PackageTypeId" />
+                <ScalarProperty Name="PackageName" ColumnName="PackageName" />
+                <ScalarProperty Name="TotalItems" ColumnName="TotalItems" />
+                <ScalarProperty Name="TotalMeters" ColumnName="TotalMeters" />
+                <ScalarProperty Name="SequenceNo" ColumnName="SequenceNo" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="package_type_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.package_type_master">
+              <MappingFragment StoreEntitySet="package_type_master">
+                <ScalarProperty Name="PackageTypeId" ColumnName="PackageTypeId" />
+                <ScalarProperty Name="PackageTypeName" ColumnName="PackageTypeName" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="roles">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.role">
+              <MappingFragment StoreEntitySet="roles">
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="supplier_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.supplier_master">
+              <MappingFragment StoreEntitySet="supplier_master">
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="unit_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.unit_master">
+              <MappingFragment StoreEntitySet="unit_master">
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="UnitName" ColumnName="UnitName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.user">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="verification_history">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.verification_history">
+              <MappingFragment StoreEntitySet="verification_history">
+                <ScalarProperty Name="HistoryId" ColumnName="HistoryId" />
+                <ScalarProperty Name="VerificationItemId" ColumnName="VerificationItemId" />
+                <ScalarProperty Name="OldLength" ColumnName="OldLength" />
+                <ScalarProperty Name="NewLength" ColumnName="NewLength" />
+                <ScalarProperty Name="OldFabric" ColumnName="OldFabric" />
+                <ScalarProperty Name="NewFabric" ColumnName="NewFabric" />
+                <ScalarProperty Name="OldColor" ColumnName="OldColor" />
+                <ScalarProperty Name="NewColor" ColumnName="NewColor" />
+                <ScalarProperty Name="EditedBy" ColumnName="EditedBy" />
+                <ScalarProperty Name="EditedDate" ColumnName="EditedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="verification_item">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.verification_item">
+              <MappingFragment StoreEntitySet="verification_item">
+                <ScalarProperty Name="VerificationItemId" ColumnName="VerificationItemId" />
+                <ScalarProperty Name="VerificationPackageId" ColumnName="VerificationPackageId" />
+                <ScalarProperty Name="FabricId" ColumnName="FabricId" />
+                <ScalarProperty Name="ColorId" ColumnName="ColorId" />
+                <ScalarProperty Name="Length" ColumnName="Length" />
+                <ScalarProperty Name="RejectLength" ColumnName="RejectLength" />
+                <ScalarProperty Name="DefectId" ColumnName="DefectId" />
+                <ScalarProperty Name="ItemStatus" ColumnName="ItemStatus" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="verification_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.verification_master">
+              <MappingFragment StoreEntitySet="verification_master">
+                <ScalarProperty Name="VerificationId" ColumnName="VerificationId" />
+                <ScalarProperty Name="GrnId" ColumnName="GrnId" />
+                <ScalarProperty Name="VerificationMode" ColumnName="VerificationMode" />
+                <ScalarProperty Name="VerifiedBy" ColumnName="VerifiedBy" />
+                <ScalarProperty Name="VerifiedDate" ColumnName="VerifiedDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="verification_package">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.verification_package">
+              <MappingFragment StoreEntitySet="verification_package">
+                <ScalarProperty Name="VerificationPackageId" ColumnName="VerificationPackageId" />
+                <ScalarProperty Name="VerificationId" ColumnName="VerificationId" />
+                <ScalarProperty Name="PackageId" ColumnName="PackageId" />
+                <ScalarProperty Name="VerifiedItems" ColumnName="VerifiedItems" />
+                <ScalarProperty Name="VerifiedMeters" ColumnName="VerifiedMeters" />
+                <ScalarProperty Name="PackageStatus" ColumnName="PackageStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="grn_item">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.grn_item">
+              <MappingFragment StoreEntitySet="grn_item">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="TotalMeters" ColumnName="TotalMeters" />
+                <ScalarProperty Name="Length" ColumnName="Length" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="ColorId" ColumnName="ColorId" />
+                <ScalarProperty Name="FabricId" ColumnName="FabricId" />
+                <ScalarProperty Name="PackageId" ColumnName="PackageId" />
+                <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,244 @@
+﻿@model IEnumerable<GRNVerificationSystem.Models.FabricMV>
+
+@{
+    ViewBag.Title = "Fabric Management";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-success text-white">
+
+
+            <div class="d-flex justify-content-between align-items-center">
+
+
+                <h4 class="mb-0">
+                    Fabric Management
+                </h4>
+
+
+
+                <a href="@Url.Action("Create","Fabric")"
+                   class="btn btn-light">
+
+                    <i class="fa fa-plus"></i>
+                    Add New Fabric
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered table-hover table-striped">
+
+
+                <thead class="table-dark">
+
+
+                    <tr>
+
+
+                        <th>
+                            Fabric ID
+                        </th>
+
+
+                        <th>
+                            Fabric Code
+                        </th>
+
+
+                        <th>
+                            Fabric Name
+                        </th>
+
+
+                        <th>
+                            Status
+                        </th>
+
+
+                        <th width="250">
+                            Action
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+
+
+
+                <tbody>
+
+
+                    @if (Model != null && Model.Any())
+                    {
+
+
+                        foreach (var item in Model)
+                        {
+
+
+                            <tr>
+
+
+                                <td>
+                                    @item.FabricId
+                                </td>
+
+
+
+                                <td>
+                                    @item.FabricCode
+                                </td>
+
+
+
+                                <td>
+                                    @item.FabricName
+                                </td>
+
+
+
+
+
+                                <td>
+
+
+                                    @if (item.Status == true)
+                                    {
+
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                    }
+                                    else
+                                    {
+
+                                        <span class="badge bg-danger">
+                                            Inactive
+                                        </span>
+
+                                    }
+
+
+                                </td>
+
+
+
+
+
+                                <td>
+
+
+
+                                    <a href="@Url.Action("Edit","Fabric",
+                                            new { id = item.FabricId })"
+                                       class="btn btn-warning btn-sm">
+
+
+                                        <i class="fa fa-edit"></i>
+                                        Edit
+
+
+                                    </a>
+
+
+
+
+
+                                    <a href="@Url.Action("Details","Fabric",
+                                            new { id = item.FabricId })"
+                                       class="btn btn-info btn-sm text-white">
+
+
+                                        <i class="fa fa-eye"></i>
+                                        Details
+
+
+                                    </a>
+
+
+
+
+
+                                    <a href="@Url.Action("Delete","Fabric",
+                                            new { id = item.FabricId })"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this fabric?');">
+
+
+                                        <i class="fa fa-trash"></i>
+                                        Delete
+
+
+                                    </a>
+
+
+
+                                </td>
+
+
+                            </tr>
+
+
+                        }
+
+
+                    }
+                    else
+                    {
+
+
+                        <tr>
+
+
+                            <td colspan="5"
+                                class="text-center text-danger">
+
+
+                                No Record Found
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

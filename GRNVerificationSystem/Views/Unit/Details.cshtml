@@ -1,0 +1,86 @@
+﻿@model GRNVerificationSystem.Models.UnitMV
+
+@{
+    ViewBag.Title = "Unit Details";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4 class="mb-0">
+                Unit Details
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+
+                    <th width="200">
+                        Unit ID
+                    </th>
+
+                    <td>
+                        @Model.UnitId
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Unit Name
+                    </th>
+
+                    <td>
+                        @Model.UnitName
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+
+
+
+            <a href="@Url.Action("Edit","Unit",
+            new { id = Model.UnitId })"
+               class="btn btn-warning">
+
+                <i class="fa fa-edit"></i>
+                Edit
+
+            </a>
+
+
+
+            <a href="@Url.Action("Index","Unit")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

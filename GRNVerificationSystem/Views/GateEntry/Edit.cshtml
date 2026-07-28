@@ -1,0 +1,305 @@
+﻿@model GRNVerificationSystem.Models.GRNMV
+
+@{
+    ViewBag.Title = "Edit GRN";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-warning">
+
+
+            <h4 class="mb-0">
+                Edit Gate Entry / GRN
+            </h4>
+
+
+        </div>
+
+
+
+
+        <div class="card-body">
+
+
+
+            @using (Html.BeginForm())
+            {
+
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(x => x.GrnId)
+
+
+
+                <div class="row">
+
+
+                    <div class="col-md-4 mb-3">
+
+                        @Html.LabelFor(x => x.GrnNo)
+
+                        @Html.TextBoxFor(x => x.GrnNo,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        @Html.LabelFor(x => x.BillNo)
+
+                        @Html.TextBoxFor(x => x.BillNo,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+
+
+                    <div class="col-md-4 mb-3">
+
+                        @Html.LabelFor(x => x.GateNo)
+
+                        @Html.TextBoxFor(x => x.GateNo,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+
+                        @Html.LabelFor(x => x.CustomerId)
+
+
+                        @Html.DropDownListFor(x => x.CustomerId,
+                        Model.CustomerList,
+                        "-- Select Customer --",
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+
+
+
+                    <div class="col-md-6 mb-3">
+
+
+                        @Html.LabelFor(x => x.SupplierId)
+
+
+                        @Html.DropDownListFor(x => x.SupplierId,
+                        Model.SupplierList,
+                        "-- Select Supplier --",
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="row">
+
+
+                    <div class="col-md-4 mb-3">
+
+
+                        @Html.LabelFor(x => x.DriverName)
+
+
+                        @Html.TextBoxFor(x => x.DriverName,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+
+
+                    <div class="col-md-4 mb-3">
+
+
+                        @Html.LabelFor(x => x.DriverPhone)
+
+
+                        @Html.TextBoxFor(x => x.DriverPhone,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+
+
+                    <div class="col-md-4 mb-3">
+
+
+                        @Html.LabelFor(x => x.VehicleNo)
+
+
+                        @Html.TextBoxFor(x => x.VehicleNo,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="row">
+
+
+                    <div class="col-md-4 mb-3">
+
+
+                        @Html.LabelFor(x => x.TotalMeters)
+
+
+                        @Html.TextBoxFor(x => x.TotalMeters,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+
+
+
+                    <div class="col-md-4 mb-3">
+
+
+                        @Html.LabelFor(x => x.UnitId)
+
+
+                        @Html.DropDownListFor(x => x.UnitId,
+                        Model.UnitList,
+                        "-- Select Unit --",
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+
+
+
+                    <div class="col-md-4 mb-3">
+
+
+                        @Html.LabelFor(x => x.Status)
+
+
+                        @Html.TextBoxFor(x => x.Status,
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    <i class="fa fa-save"></i>
+
+                    Update GRN
+
+                </button>
+
+
+
+
+                <a href="@Url.Action("Index","GateEntry")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+
+
+            }
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

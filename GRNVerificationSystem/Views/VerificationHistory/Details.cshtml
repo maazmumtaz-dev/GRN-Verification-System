@@ -1,0 +1,200 @@
+﻿@model GRNVerificationSystem.Models.VerificationHistoryMV
+
+@{
+    ViewBag.Title = "History Details";
+}
+
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4>
+                Verification History Details
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+
+                    <th>
+                        History ID
+                    </th>
+
+                    <td>
+                        @Model.HistoryId
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Verification Item ID
+                    </th>
+
+                    <td>
+                        @Model.VerificationItemId
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Old Length
+                    </th>
+
+                    <td>
+                        @Model.OldLength
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        New Length
+                    </th>
+
+                    <td>
+                        @Model.NewLength
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Old Fabric
+                    </th>
+
+                    <td>
+                        @Model.OldFabricName
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        New Fabric
+                    </th>
+
+                    <td>
+                        @Model.NewFabricName
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Old Color
+                    </th>
+
+                    <td>
+                        @Model.OldColorName
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        New Color
+                    </th>
+
+                    <td>
+                        @Model.NewColorName
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Edited By
+                    </th>
+
+                    <td>
+                        @Model.EditedBy
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Edited Date
+                    </th>
+
+                    <td>
+                        @Model.EditedDate
+                    </td>
+
+                </tr>
+
+
+
+            </table>
+
+
+
+
+            <a href="@Url.Action("Index",
+"VerificationHistory")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

@@ -1,0 +1,62 @@
+﻿@model GRNVerificationSystem.Models.RoleMV
+
+@{
+    ViewBag.Title = "Role Details";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-info text-white">
+
+            <h4>Role Details</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+
+                    <th>Role ID</th>
+
+                    <td>@Model.RoleId</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Role Name</th>
+
+                    <td>@Model.RoleName</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Status</th>
+
+                    <td>
+
+                        @(Model.Status == true ? "Active" : "Inactive")
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

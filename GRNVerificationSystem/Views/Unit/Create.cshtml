@@ -1,0 +1,85 @@
+﻿@model GRNVerificationSystem.Models.UnitMV
+
+@{
+    ViewBag.Title = "Create Unit";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                Add New Unit
+            </h4>
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            @using (Html.BeginForm())
+            {
+
+                @Html.AntiForgeryToken()
+
+
+
+                <div class="mb-3">
+
+
+                    @Html.LabelFor(x => x.UnitName)
+
+
+                    @Html.TextBoxFor(x => x.UnitName,
+                    new
+                    {
+                        @class = "form-control",
+                        placeholder = "Enter Unit Name"
+                    })
+
+
+                    @Html.ValidationMessageFor(x => x.UnitName,
+                    "",
+                    new
+                    {
+                        @class = "text-danger"
+                    })
+
+
+                </div>
+
+
+
+
+                <button class="btn btn-success">
+
+                    <i class="fa fa-save"></i>
+
+                    Save
+
+                </button>
+
+
+
+                <a href="@Url.Action("Index","Unit")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+</div>

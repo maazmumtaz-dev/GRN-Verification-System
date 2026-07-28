@@ -1,0 +1,674 @@
+﻿@model GRNVerificationSystem.Models.DashboardMV
+
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    /* ===== RESET & BASE ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f1f5f9;
+    }
+
+    .dashboard-wrapper {
+        padding: 24px;
+        background: #f1f5f9;
+        min-height: 100vh;
+    }
+
+    .dashboard-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    /* ===== HIDE EXTRA ELEMENTS ===== */
+    .breadcrumb {
+        display: none !important;
+    }
+
+    .navbar-brand, .navbar-text, .page-heading {
+        display: none !important;
+    }
+
+    /* ===== DASHBOARD TITLE ===== */
+    .dashboard-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 24px;
+    }
+
+        .dashboard-title i {
+            color: #3b82f6;
+            margin-right: 10px;
+        }
+
+    /* ===== 4 STATS CARDS ===== */
+    .stats-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card-4 {
+        background: white !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        transition: all 0.3s ease !important;
+        border-top: 4px solid;
+    }
+
+        .stat-card-4:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        .stat-card-4 .stat-label {
+            font-size: 13px !important;
+            color: #6b7280 !important;
+            font-weight: 500 !important;
+        }
+
+        .stat-card-4 .stat-value {
+            font-size: 28px !important;
+            font-weight: 700 !important;
+            margin: 4px 0 !important;
+        }
+
+        .stat-card-4 .stat-sub {
+            font-size: 12px !important;
+            color: #6b7280 !important;
+        }
+
+            .stat-card-4 .stat-sub i {
+                margin-right: 4px;
+            }
+
+        .stat-card-4.blue {
+            border-top-color: #3b82f6 !important;
+        }
+
+            .stat-card-4.blue .stat-value {
+                color: #3b82f6 !important;
+            }
+
+        .stat-card-4.green {
+            border-top-color: #22c55e !important;
+        }
+
+            .stat-card-4.green .stat-value {
+                color: #22c55e !important;
+            }
+
+        .stat-card-4.orange {
+            border-top-color: #f59e0b !important;
+        }
+
+            .stat-card-4.orange .stat-value {
+                color: #f59e0b !important;
+            }
+
+        .stat-card-4.purple {
+            border-top-color: #8b5cf6 !important;
+        }
+
+            .stat-card-4.purple .stat-value {
+                color: #8b5cf6 !important;
+            }
+
+    /* ===== TWO COLUMN ROW ===== */
+    .two-col-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .action-box, .status-box {
+        background: white !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    }
+
+        .action-box h4, .status-box h4 {
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            color: #1e293b !important;
+            margin-bottom: 12px !important;
+        }
+
+            .action-box h4 i, .status-box h4 i {
+                margin-right: 8px;
+            }
+
+    .action-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .btn-sm {
+        padding: 8px 16px !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        border: none !important;
+        cursor: pointer !important;
+        transition: all 0.3s ease !important;
+        font-size: 13px !important;
+        color: white !important;
+    }
+
+        .btn-sm:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .btn-sm.blue {
+            background: #3b82f6 !important;
+        }
+
+            .btn-sm.blue:hover {
+                background: #1d4ed8 !important;
+            }
+
+        .btn-sm.green {
+            background: #22c55e !important;
+        }
+
+            .btn-sm.green:hover {
+                background: #15803d !important;
+            }
+
+    /* ===== VERIFICATION STATUS ===== */
+    .status-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .status-item {
+        flex: 1;
+        min-width: 80px;
+    }
+
+        .status-item .label {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .status-item .value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .status-item .percentage {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .status-item .value.green {
+            color: #22c55e;
+        }
+
+        .status-item .value.orange {
+            color: #f59e0b;
+        }
+
+        .status-item .value.blue {
+            color: #3b82f6;
+        }
+
+    /* Progress Bar */
+    .progress-bar-bg {
+        width: 100%;
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 9999px;
+        margin-top: 6px;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        border-radius: 9999px;
+        transition: width 0.5s ease;
+    }
+
+        .progress-bar-fill.green {
+            background: #22c55e;
+        }
+
+        .progress-bar-fill.orange {
+            background: #f59e0b;
+        }
+
+        .progress-bar-fill.blue {
+            background: #3b82f6;
+        }
+
+    /* ===== TABLE ===== */
+    .table-container {
+        background: white !important;
+        border-radius: 12px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        overflow: hidden !important;
+        margin-top: 20px !important;
+    }
+
+    .table-header {
+        padding: 16px 24px !important;
+        border-bottom: 1px solid #e5e7eb !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+        .table-header h3 {
+            font-size: 18px !important;
+            font-weight: 700 !important;
+            color: #1f2937 !important;
+            margin: 0 !important;
+        }
+
+            .table-header h3 i {
+                color: #3b82f6;
+                margin-right: 8px;
+            }
+
+        .table-header a {
+            color: #3b82f6 !important;
+            font-size: 14px !important;
+            text-decoration: none !important;
+            font-weight: 500 !important;
+        }
+
+            .table-header a:hover {
+                color: #1d4ed8 !important;
+                text-decoration: underline !important;
+            }
+
+    .table-wrap {
+        overflow-x: auto !important;
+        padding: 0 4px !important;
+    }
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 14px !important;
+    }
+
+    thead {
+        background: #f9fafb !important;
+    }
+
+    th {
+        padding: 12px 20px !important;
+        text-align: left !important;
+        font-weight: 600 !important;
+        color: #4b5563 !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+
+        th i {
+            margin-right: 4px;
+        }
+
+    td {
+        padding: 12px 20px !important;
+        border-bottom: 1px solid #f3f4f6 !important;
+        color: #1f2937 !important;
+    }
+
+    tbody tr:hover {
+        background: #f9fafb !important;
+    }
+
+    .status-badge {
+        padding: 4px 12px !important;
+        border-radius: 9999px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+    }
+
+        .status-badge.completed {
+            background: #dcfce7 !important;
+            color: #16a34a !important;
+        }
+
+        .status-badge.pending {
+            background: #fef3c7 !important;
+            color: #d97706 !important;
+        }
+
+    .action-btn {
+        color: #6b7280 !important;
+        margin: 0 4px !important;
+        padding: 6px 10px !important;
+        border-radius: 6px !important;
+        transition: all 0.2s ease !important;
+        text-decoration: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+        .action-btn:hover {
+            background: #f3f4f6 !important;
+            transform: scale(1.1) !important;
+        }
+
+        .action-btn.view {
+            color: #3b82f6 !important;
+        }
+
+            .action-btn.view:hover {
+                background: #dbeafe !important;
+            }
+
+        .action-btn.edit {
+            color: #22c55e !important;
+        }
+
+            .action-btn.edit:hover {
+                background: #dcfce7 !important;
+            }
+
+        .action-btn.delete {
+            color: #ef4444 !important;
+        }
+
+            .action-btn.delete:hover {
+                background: #fee2e2 !important;
+            }
+
+    .empty-state {
+        text-align: center !important;
+        padding: 40px !important;
+        color: #9ca3af !important;
+    }
+
+        .empty-state i {
+            font-size: 32px !important;
+            display: block !important;
+            margin-bottom: 8px !important;
+        }
+
+    .footer {
+        text-align: center !important;
+        color: #9ca3af !important;
+        font-size: 13px !important;
+        margin-top: 30px !important;
+        padding: 16px !important;
+        border-top: 1px solid #e5e7eb !important;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 768px) {
+        .two-col-row {
+            grid-template-columns: 1fr !important;
+        }
+
+        .stats-grid-4 {
+            grid-template-columns: 1fr 1fr !important;
+        }
+    }
+
+    @@media (max-width: 500px) {
+        .stats-grid-4 {
+            grid-template-columns: 1fr !important;
+        }
+
+        .dashboard-wrapper {
+            padding: 12px !important;
+        }
+
+        .action-btns {
+            flex-direction: column !important;
+        }
+
+            .action-btns a {
+                width: 100% !important;
+                justify-content: center !important;
+            }
+
+        .table-header {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+        }
+
+        th, td {
+            padding: 8px 12px !important;
+            font-size: 12px !important;
+        }
+    }
+</style>
+
+<!-- ============================================================ -->
+<!-- ====================== HTML CONTENT ========================= -->
+<!-- ============================================================ -->
+
+<div class="dashboard-wrapper">
+    <div class="dashboard-inner">
+
+        <!-- ===== DASHBOARD TITLE ===== -->
+        <h2 class="dashboard-title">
+            <i class="fas fa-chart-pie"></i> Dashboard
+        </h2>
+
+        <!-- ===== 4 STATS CARDS ===== -->
+        <div class="stats-grid-4">
+            <div class="stat-card-4 blue">
+                <div class="stat-label"><i class="fas fa-users"></i> TOTAL CUSTOMERS</div>
+                <div class="stat-value">@Model.TotalCustomers</div>
+                <div class="stat-sub"><i class="fas fa-arrow-up" style="color:#22c55e;"></i> +0 this month</div>
+            </div>
+            <div class="stat-card-4 green">
+                <div class="stat-label"><i class="fas fa-file-invoice"></i> TOTAL BILLS</div>
+                <div class="stat-value">@Model.TotalBills</div>
+                <div class="stat-sub"><i class="fas fa-arrow-down" style="color:#ef4444;"></i> Last month: 0</div>
+            </div>
+            <div class="stat-card-4 orange">
+                <div class="stat-label"><i class="fas fa-box"></i> TOTAL PACKAGES</div>
+                <div class="stat-value">@Model.TotalPackages</div>
+                <div class="stat-sub"><i class="fas fa-circle" style="color:#22c55e;"></i> Active: @Model.ActivePackages</div>
+            </div>
+            <div class="stat-card-4 purple">
+                <div class="stat-label"><i class="fas fa-user-cog"></i> TOTAL USERS</div>
+                <div class="stat-value">@Model.TotalUsers</div>
+                <div class="stat-sub"><i class="fas fa-circle" style="color:#22c55e;"></i> Active: @Model.ActiveUsers</div>
+            </div>
+        </div>
+
+        <!-- ===== QUICK ACTIONS + VERIFICATION STATUS ===== -->
+        <div class="two-col-row">
+
+            <!-- QUICK ACTIONS -->
+            <div class="action-box">
+                <h4><i class="fas fa-bolt" style="color:#f59e0b;"></i> Quick Actions</h4>
+                <div class="action-btns">
+                    <a href="@Url.Action("Create", "Customer")" class="btn-sm blue">
+                        <i class="fas fa-user-plus"></i> Add Customer
+                    </a>
+                    <a href="@Url.Action("Create", "Bill")" class="btn-sm green">
+                        <i class="fas fa-file-invoice"></i> Create Bill
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== VERIFICATION STATUS (FIXED) ===== -->
+            <div class="status-box">
+                <h4><i class="fas fa-check-circle" style="color:#22c55e;"></i> Verification Status</h4>
+                <div class="status-items">
+
+                    @{
+                        var total = Model.CompletedVerifications + Model.PendingVerifications;
+                        var completedPercent = total > 0 ? Math.Round((double)Model.CompletedVerifications / total * 100, 1) : 0;
+                        var pendingPercent = total > 0 ? Math.Round((double)Model.PendingVerifications / total * 100, 1) : 0;
+                    }
+
+                    <!-- COMPLETED -->
+                    <div class="status-item">
+                        <div class="label"><i class="fas fa-check-circle" style="color:#22c55e;"></i> COMPLETED</div>
+                        <div class="value green" id="completedCount">@Model.CompletedVerifications</div>
+                        <div class="percentage" id="completedPercent">@completedPercent%</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill green" id="completedBar" style="width: @completedPercent%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- PENDING -->
+                    <div class="status-item">
+                        <div class="label"><i class="fas fa-clock" style="color:#f59e0b;"></i> PENDING</div>
+                        <div class="value orange" id="pendingCount">@Model.PendingVerifications</div>
+                        <div class="percentage" id="pendingPercent">@pendingPercent%</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill orange" id="pendingBar" style="width: @pendingPercent%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div class="status-item">
+                        <div class="label"><i class="fas fa-chart-bar" style="color:#3b82f6;"></i> TOTAL</div>
+                        <div class="value blue" id="totalCount">@total</div>
+                        <div class="percentage">100%</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill blue" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LATEST BILLS TABLE ===== -->
+        <div class="table-container">
+            <div class="table-header">
+                <h3><i class="fas fa-list-alt"></i> Latest Bills</h3>
+                <a href="@Url.Action("Index", "Bill")">View All <i class="fas fa-arrow-right" style="margin-left:4px;"></i></a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> BILL NO.</th>
+                            <th><i class="fas fa-user"></i> CUSTOMER</th>
+                            <th><i class="fas fa-calendar"></i> DATE</th>
+                            <th><i class="fas fa-dollar-sign"></i> AMOUNT</th>
+                            <th><i class="fas fa-info-circle"></i> STATUS</th>
+                            <th><i class="fas fa-cog"></i> ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.LatestBills != null && Model.LatestBills.Any())
+                        {
+                            foreach (var bill in Model.LatestBills)
+                            {
+                                <tr>
+                                    <td><strong>@bill.BillNo</strong></td>
+                                    <td>@bill.CustomerName</td>
+                                    <td>@bill.Date.ToString("dd-MMM-yyyy")</td>
+                                    <td><strong>@bill.Amount.ToString("N0")</strong></td>
+                                    <td>
+                                        @if (bill.Status == "Completed")
+                                        {
+                                            <span class="status-badge completed"><i class="fas fa-check-circle"></i> Completed</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge pending"><i class="fas fa-clock"></i> Pending</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("Details", "Bill", new { id = bill.Id })" class="action-btn view" title="View"><i class="fas fa-eye"></i></a>
+                                        <a href="@Url.Action("Edit", "Bill", new { id = bill.Id })" class="action-btn edit" title="Edit"><i class="fas fa-edit"></i></a>
+                                        <a href="@Url.Action("Delete", "Bill", new { id = bill.Id })" class="action-btn delete" title="Delete" onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    <i class="fas fa-inbox"></i> No bills found
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            <i class="far fa-copyright"></i> Developed By Maaz Mumtaz &nbsp;|&nbsp;
+            <i class="far fa-copyright"></i> 2026 Textile ERP Management System. All rights reserved.
+        </div>
+
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ====================== JAVASCRIPT =========================== -->
+<!-- ============================================================ -->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Pehli baar update
+        updateVerificationStatus();
+
+        // Har 30 seconds mein automatic update
+        setInterval(updateVerificationStatus, 30000);
+    });
+
+    function updateVerificationStatus() {
+        $.ajax({
+            url: '@Url.Action("GetVerificationData", "Dashboard")',
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                // Update numbers
+                $('#completedCount').text(data.completed);
+                $('#pendingCount').text(data.pending);
+                $('#totalCount').text(data.total);
+
+                // Update percentages
+                $('#completedPercent').text(data.completedPercent + '%');
+                $('#pendingPercent').text(data.pendingPercent + '%');
+
+                // Update progress bars
+                $('#completedBar').css('width', data.completedPercent + '%');
+                $('#pendingBar').css('width', data.pendingPercent + '%');
+
+                console.log('✅ Verification status updated:', data);
+            },
+            error: function(xhr, status, error) {
+                console.log('❌ Error updating verification status:', error);
+            }
+        });
+    }
+</script>

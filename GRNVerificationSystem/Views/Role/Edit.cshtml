@@ -1,0 +1,71 @@
+﻿@model GRNVerificationSystem.Models.RoleMV
+
+@{
+    ViewBag.Title = "Edit Role";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+
+            <h4>Edit Role</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(m => m.RoleId)
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(m => m.RoleName)
+
+                    @Html.TextBoxFor(m => m.RoleName,
+                        new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(m => m.RoleName)
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(m => m.Status)
+
+                    @Html.DropDownListFor(m => m.Status,
+                        new SelectList(new[]
+                        {
+                            new { Value = true, Text = "Active" },
+                            new { Value = false, Text = "Inactive" }
+
+                        }, "Value", "Text"),
+
+                        new { @class = "form-control" })
+
+                </div>
+
+                <button class="btn btn-warning">
+
+                    Update
+
+                </button>
+
+                <a href="@Url.Action("Index")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,344 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E7A3A28D-27D0-45F1-B769-40F4E82DA09E}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GRNVerificationSystem</RootNamespace>
+    <AssemblyName>GRNVerificationSystem</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="wwwroot\VueApp\assets\img\angular.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\bootstrap.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\component-btn-pink.png" />
+    <Content Include="wwwroot\VueApp\assets\img\component-btn.png" />
+    <Content Include="wwwroot\VueApp\assets\img\component-info-2.png" />
+    <Content Include="wwwroot\VueApp\assets\img\component-info-card.png" />
+    <Content Include="wwwroot\VueApp\assets\img\component-menu.png" />
+    <Content Include="wwwroot\VueApp\assets\img\component-profile-card.png" />
+    <Content Include="wwwroot\VueApp\assets\img\documentation.png" />
+    <Content Include="wwwroot\VueApp\assets\img\github.svg" />
+    <Content Include="wwwroot\VueApp\assets\img\google.svg" />
+    <Content Include="wwwroot\VueApp\assets\img\ill_header.png" />
+    <Content Include="wwwroot\VueApp\assets\img\landing.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\login.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\pattern_vue.png" />
+    <Content Include="wwwroot\VueApp\assets\img\profile.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\react.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\register_bg_2.png" />
+    <Content Include="wwwroot\VueApp\assets\img\sketch.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\team-1-800x800.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\team-1-800x8000.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\team-2-800x800.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\team-3-800x800.jpg" />
+    <Content Include="wwwroot\VueApp\assets\img\team-4-470x470.png" />
+    <Content Include="wwwroot\VueApp\assets\img\vue.jpg" />
+    <Content Include="wwwroot\VueApp\assets\styles\index.css" />
+    <Content Include="wwwroot\VueApp\assets\styles\tailwind.css" />
+    <Content Include="wwwroot\VueApp\main.js" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\BillController.cs" />
+    <Compile Include="Controllers\ColorController.cs" />
+    <Compile Include="Controllers\CustomerController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\FabricController.cs" />
+    <Compile Include="Controllers\GateEntryController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\PackageTypeController.cs" />
+    <Compile Include="Controllers\ReportController.cs" />
+    <Compile Include="Controllers\RoleController.cs" />
+    <Compile Include="Controllers\SupplierController.cs" />
+    <Compile Include="Controllers\UnitController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Controllers\VerificationController.cs" />
+    <Compile Include="Controllers\VerificationHistoryController.cs" />
+    <Compile Include="Controllers\VerificationItemController.cs" />
+    <Compile Include="Controllers\VerificationPackageController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BillMV.cs" />
+    <Compile Include="Models\ColorMV.cs" />
+    <Compile Include="Models\CustomerMV.cs" />
+    <Compile Include="Models\DashboardMV.cs" />
+    <Compile Include="Models\FabricMV.cs" />
+    <Compile Include="Models\ForgotPasswordMV.cs" />
+    <Compile Include="Models\GRNItemMV.cs" />
+    <Compile Include="Models\GRNMV.cs" />
+    <Compile Include="Models\GRNPackageMV.cs" />
+    <Compile Include="Models\LoginMV.cs" />
+    <Compile Include="Models\PackageTypeMV.cs" />
+    <Compile Include="Models\ReportMV.cs" />
+    <Compile Include="Models\RoleMV.cs" />
+    <Compile Include="Models\SupplierMV.cs" />
+    <Compile Include="Models\UnitMV.cs" />
+    <Compile Include="Models\UserMV.cs" />
+    <Compile Include="Models\VerificationHistoryMV.cs" />
+    <Compile Include="Models\VerificationItemMV.cs" />
+    <Compile Include="Models\VerificationMV.cs" />
+    <Compile Include="Models\VerificationPackageMV.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <None Include="packages.config" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Role\Index.cshtml" />
+    <Content Include="Views\Role\Create.cshtml" />
+    <Content Include="Views\Role\Edit.cshtml" />
+    <Content Include="Views\Role\Details.cshtml" />
+    <Content Include="Views\Role\Delete.cshtml" />
+    <Content Include="Views\User\Index.cshtml" />
+    <Content Include="Views\User\Create.cshtml" />
+    <Content Include="Views\User\Edit.cshtml" />
+    <Content Include="Views\User\Details.cshtml" />
+    <Content Include="Views\User\Delete.cshtml" />
+    <Content Include="Views\Customer\Index.cshtml" />
+    <Content Include="Views\Customer\Create.cshtml" />
+    <Content Include="Views\Customer\Edit.cshtml" />
+    <Content Include="Views\Customer\Delete.cshtml" />
+    <Content Include="Views\Customer\Details.cshtml" />
+    <Content Include="Views\Dashboard\Index.cshtml" />
+    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Login\ForgotPassword.cshtml" />
+    <Content Include="Views\Supplier\Index.cshtml" />
+    <Content Include="Views\Supplier\Create.cshtml" />
+    <Content Include="Views\Supplier\Edit.cshtml" />
+    <Content Include="Views\Supplier\Details.cshtml" />
+    <Content Include="Views\Supplier\Delete.cshtml" />
+    <Content Include="Views\Fabric\Index.cshtml" />
+    <Content Include="Views\Fabric\Create.cshtml" />
+    <Content Include="Views\Fabric\Edit.cshtml" />
+    <Content Include="Views\Fabric\Details.cshtml" />
+    <Content Include="Views\Fabric\Delete.cshtml" />
+    <Content Include="Views\Color\Index.cshtml" />
+    <Content Include="Views\Color\Create.cshtml" />
+    <Content Include="Views\Color\Edit.cshtml" />
+    <Content Include="Views\Color\Details.cshtml" />
+    <Content Include="Views\Color\Delete.cshtml" />
+    <Content Include="Views\PackageType\Index.cshtml" />
+    <Content Include="Views\PackageType\Create.cshtml" />
+    <Content Include="Views\PackageType\Edit.cshtml" />
+    <Content Include="Views\PackageType\Details.cshtml" />
+    <Content Include="Views\PackageType\Delete.cshtml" />
+    <Content Include="Views\Unit\Index.cshtml" />
+    <Content Include="Views\Unit\Create.cshtml" />
+    <Content Include="Views\Unit\Edit.cshtml" />
+    <Content Include="Views\Unit\Details.cshtml" />
+    <Content Include="Views\Unit\Delete.cshtml" />
+    <Content Include="Views\GateEntry\Index.cshtml" />
+    <Content Include="Views\GateEntry\Create.cshtml" />
+    <Content Include="Views\GateEntry\Edit.cshtml" />
+    <Content Include="Views\GateEntry\Delete.cshtml" />
+    <Content Include="Views\GateEntry\Details.cshtml" />
+    <Content Include="Views\Verification\Index.cshtml" />
+    <Content Include="Views\Verification\Create.cshtml" />
+    <Content Include="Views\Verification\Edit.cshtml" />
+    <Content Include="Views\Verification\Details.cshtml" />
+    <Content Include="Views\Verification\Delete.cshtml" />
+    <Content Include="Views\VerificationPackage\Index.cshtml" />
+    <Content Include="Views\VerificationPackage\Create.cshtml" />
+    <Content Include="Views\VerificationPackage\Edit.cshtml" />
+    <Content Include="Views\VerificationPackage\Details.cshtml" />
+    <Content Include="Views\VerificationPackage\Delete.cshtml" />
+    <Content Include="Views\VerificationItem\Index.cshtml" />
+    <Content Include="Views\VerificationItem\Create.cshtml" />
+    <Content Include="Views\VerificationItem\Edit.cshtml" />
+    <Content Include="Views\VerificationItem\Details.cshtml" />
+    <Content Include="Views\VerificationItem\Delete.cshtml" />
+    <Content Include="Views\VerificationHistory\Index.cshtml" />
+    <Content Include="Views\VerificationHistory\Details.cshtml" />
+    <Content Include="Views\VerificationHistory\Delete.cshtml" />
+    <Content Include="Views\User\UserProfile.cshtml" />
+    <Content Include="Views\User\ChangePassword.cshtml" />
+    <Content Include="Views\Report\Index.cshtml" />
+    <Content Include="Views\Report\UserReport.cshtml" />
+    <Content Include="Views\Bill\Index.cshtml" />
+    <Content Include="Views\Bill\Create.cshtml" />
+    <Content Include="Views\Bill\Edit.cshtml" />
+    <Content Include="Views\Bill\Details.cshtml" />
+    <Content Include="Views\Bill\Delete.cshtml" />
+    <Content Include="wwwroot\VueApp\App.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardBarChart.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardLineChart.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardPageVisits.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardProfile.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardSettings.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardSocialTraffic.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardStats.vue" />
+    <Content Include="wwwroot\VueApp\components\Cards\CardTable.vue" />
+    <Content Include="wwwroot\VueApp\components\Dropdowns\IndexDropdown.vue" />
+    <Content Include="wwwroot\VueApp\components\Dropdowns\NotificationDropdown.vue" />
+    <Content Include="wwwroot\VueApp\components\Dropdowns\PagesDropdown.vue" />
+    <Content Include="wwwroot\VueApp\components\Dropdowns\TableDropdown.vue" />
+    <Content Include="wwwroot\VueApp\components\Dropdowns\UserDropdown.vue" />
+    <Content Include="wwwroot\VueApp\components\Footers\Footer.vue" />
+    <Content Include="wwwroot\VueApp\components\Footers\FooterAdmin.vue" />
+    <Content Include="wwwroot\VueApp\components\Footers\FooterSmall.vue" />
+    <Content Include="wwwroot\VueApp\components\Headers\HeaderStats.vue" />
+    <Content Include="wwwroot\VueApp\components\Maps\MapExample.vue" />
+    <Content Include="wwwroot\VueApp\components\Navbars\AdminNavbar.vue" />
+    <Content Include="wwwroot\VueApp\components\Navbars\AuthNavbar.vue" />
+    <Content Include="wwwroot\VueApp\components\Navbars\IndexNavbar.vue" />
+    <Content Include="wwwroot\VueApp\components\Sidebar\Sidebar.vue" />
+    <Content Include="wwwroot\VueApp\layouts\Admin.vue" />
+    <Content Include="wwwroot\VueApp\layouts\Auth.vue" />
+    <Content Include="wwwroot\VueApp\views\admin\Dashboard.vue" />
+    <Content Include="wwwroot\VueApp\views\admin\Maps.vue" />
+    <Content Include="wwwroot\VueApp\views\admin\Settings.vue" />
+    <Content Include="wwwroot\VueApp\views\admin\Tables.vue" />
+    <Content Include="wwwroot\VueApp\views\auth\Login.vue" />
+    <Content Include="wwwroot\VueApp\views\auth\Register.vue" />
+    <Content Include="wwwroot\VueApp\views\Index.vue" />
+    <Content Include="wwwroot\VueApp\views\Landing.vue" />
+    <Content Include="wwwroot\VueApp\views\Profile.vue" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DatabaseLayer\DatabaseLayer.csproj">
+      <Project>{9d34f15f-b868-41d1-a546-3974e2e1514d}</Project>
+      <Name>DatabaseLayer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>58828</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:58828/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
+</Project>
