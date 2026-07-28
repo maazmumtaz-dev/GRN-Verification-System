@@ -1,0 +1,49 @@
+﻿@model GRNVerificationSystem.Models.UserMV
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-info text-white">
+
+            <h4>User Details</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>User Name</th>
+                    <td>@Model.UserName</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>@Model.Email</td>
+                </tr>
+
+                <tr>
+                    <th>Role</th>
+                    <td>@Model.RoleName</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>@(Model.Status==true?"Active":"Inactive")</td>
+                </tr>
+
+            </table>
+
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,233 @@
+﻿@model GRNVerificationSystem.Models.GRNMV
+
+@{
+    ViewBag.Title = "GRN Details";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4 class="mb-0">
+                Gate Entry / GRN Details
+            </h4>
+
+        </div>
+
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+
+                    <th width="200">
+                        GRN No
+                    </th>
+
+                    <td>
+                        @Model.GrnNo
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Bill No
+                    </th>
+
+                    <td>
+                        @Model.BillNo
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Gate No
+                    </th>
+
+                    <td>
+                        @Model.GateNo
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Customer
+                    </th>
+
+                    <td>
+                        @Model.CustomerId
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Supplier
+                    </th>
+
+                    <td>
+                        @Model.SupplierId
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Driver Name
+                    </th>
+
+                    <td>
+                        @Model.DriverName
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Driver Phone
+                    </th>
+
+                    <td>
+                        @Model.DriverPhone
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Vehicle No
+                    </th>
+
+                    <td>
+                        @Model.VehicleNo
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Total Meters
+                    </th>
+
+                    <td>
+                        @Model.TotalMeters
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Entry Date
+                    </th>
+
+                    <td>
+                        @Model.EntryDate
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <td>
+
+                        @if (Model.Status == "Pending")
+                        {
+                            <span class="badge bg-warning">
+                                Pending
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                @Model.Status
+                            </span>
+                        }
+
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+
+
+
+
+            <a href="@Url.Action("Edit","GateEntry",
+            new { id = Model.GrnId })"
+               class="btn btn-warning">
+
+
+                <i class="fa fa-edit"></i>
+
+                Edit
+
+
+            </a>
+
+
+
+
+            <a href="@Url.Action("Index","GateEntry")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

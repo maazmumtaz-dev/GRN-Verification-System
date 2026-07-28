@@ -1,0 +1,90 @@
+﻿@model GRNVerificationSystem.Models.VerificationItemMV
+
+@{
+    ViewBag.Title = "Delete Item";
+}
+
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-danger text-white">
+
+            <h4>Delete Verification Item</h4>
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            <h5 class="text-danger">
+
+                Are you sure you want to delete?
+
+            </h5>
+
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+                    <th>Fabric</th>
+                    <td>@Model.FabricName</td>
+                </tr>
+
+
+                <tr>
+                    <th>Color</th>
+                    <td>@Model.ColorName</td>
+                </tr>
+
+
+                <tr>
+                    <th>Status</th>
+                    <td>@Model.ItemStatus</td>
+                </tr>
+
+
+            </table>
+
+
+
+            @using (Html.BeginForm())
+            {
+
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(x => x.VerificationItemId)
+
+
+                <button class="btn btn-danger">
+
+                    Delete
+
+                </button>
+
+
+                <a href="@Url.Action("Index")"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

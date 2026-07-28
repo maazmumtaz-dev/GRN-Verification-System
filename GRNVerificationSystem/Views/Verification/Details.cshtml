@@ -1,0 +1,183 @@
+﻿@model GRNVerificationSystem.Models.VerificationMV
+
+@{
+    ViewBag.Title = "Verification Details";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4 class="mb-0">
+                Verification Details
+            </h4>
+
+        </div>
+
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+
+                    <th width="200">
+                        Verification ID
+                    </th>
+
+                    <td>
+                        @Model.VerificationId
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        GRN ID
+                    </th>
+
+                    <td>
+                        @Model.GrnId
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Verification Mode
+                    </th>
+
+                    <td>
+                        @Model.VerificationMode
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Verified By
+                    </th>
+
+                    <td>
+                        @Model.VerifiedBy
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Verified Date
+                    </th>
+
+                    <td>
+                        @Model.VerifiedDate
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <td>
+
+
+                        @if (Model.Status == "Approved")
+                        {
+
+                            <span class="badge bg-success">
+                                Approved
+                            </span>
+
+                        }
+                        else if (Model.Status == "Rejected")
+                        {
+
+                            <span class="badge bg-danger">
+                                Rejected
+                            </span>
+
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-warning">
+                                Pending
+                            </span>
+
+                        }
+
+
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+
+
+
+            <a href="@Url.Action("Edit",
+            "Verification",
+            new { id = Model.VerificationId })"
+               class="btn btn-warning">
+
+
+                <i class="fa fa-edit"></i>
+
+                Edit
+
+
+            </a>
+
+
+
+
+
+            <a href="@Url.Action("Index","Verification")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

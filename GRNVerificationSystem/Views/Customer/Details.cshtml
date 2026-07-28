@@ -1,0 +1,54 @@
+﻿@model GRNVerificationSystem.Models.CustomerMV
+
+@{
+    ViewBag.Title = "Customer Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-info text-white">
+
+            <h4>Customer Details</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Customer Code</th>
+                    <td>@Model.CustomerCode</td>
+                </tr>
+
+                <tr>
+                    <th>Customer Name</th>
+                    <td>@Model.CustomerName</td>
+                </tr>
+
+                <tr>
+                    <th>Phone</th>
+                    <td>@Model.Phone</td>
+                </tr>
+
+                <tr>
+                    <th>Address</th>
+                    <td>@Model.Address</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>@(Model.Status == true ? "Active" : "Inactive")</td>
+                </tr>
+
+            </table>
+
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Back</a>
+
+        </div>
+
+    </div>
+
+</div>

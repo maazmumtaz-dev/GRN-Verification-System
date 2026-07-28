@@ -1,0 +1,73 @@
+﻿@model GRNVerificationSystem.Models.CustomerMV
+
+@{
+    ViewBag.Title = "Create Customer";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4>Create Customer</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    @Html.LabelFor(x => x.CustomerCode)
+                    @Html.TextBoxFor(x => x.CustomerCode, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(x => x.CustomerCode, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(x => x.CustomerName)
+                    @Html.TextBoxFor(x => x.CustomerName, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(x => x.CustomerName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(x => x.Phone)
+                    @Html.TextBoxFor(x => x.Phone, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(x => x.Address)
+                    @Html.TextAreaFor(x => x.Address, new { @class = "form-control", rows = 3 })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(x => x.Status)
+
+                    @Html.DropDownListFor(x => x.Status,
+                        new SelectList(new[]
+                        {
+                            new {Value=true,Text="Active"},
+                            new {Value=false,Text="Inactive"}
+                        },
+                        "Value",
+                        "Text"),
+                        "--Select Status--",
+                        new { @class = "form-control" })
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="fa fa-save"></i> Save
+                </button>
+
+                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                    Back
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</div>

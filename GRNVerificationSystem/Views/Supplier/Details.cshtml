@@ -1,0 +1,133 @@
+﻿@model GRNVerificationSystem.Models.SupplierMV
+
+@{
+    ViewBag.Title = "Supplier Details";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-info text-white">
+
+            <h4 class="mb-0">
+                Supplier Details
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered">
+
+
+                <tr>
+                    <th width="200">
+                        Supplier ID
+                    </th>
+
+                    <td>
+                        @Model.SupplierId
+                    </td>
+                </tr>
+
+
+
+                <tr>
+                    <th>
+                        Supplier Name
+                    </th>
+
+                    <td>
+                        @Model.SupplierName
+                    </td>
+                </tr>
+
+
+
+                <tr>
+                    <th>
+                        Phone
+                    </th>
+
+                    <td>
+                        @Model.Phone
+                    </td>
+                </tr>
+
+
+
+                <tr>
+                    <th>
+                        Address
+                    </th>
+
+                    <td>
+                        @Model.Address
+                    </td>
+                </tr>
+
+
+
+                <tr>
+                    <th>
+                        Status
+                    </th>
+
+                    <td>
+
+                        @if (Model.Status == true)
+                        {
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+                        }
+
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+
+
+            <a href="@Url.Action("Edit","Supplier",
+                new { id = Model.SupplierId })"
+               class="btn btn-warning">
+
+                <i class="fa fa-edit"></i>
+
+                Edit
+
+            </a>
+
+
+
+            <a href="@Url.Action("Index","Supplier")"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

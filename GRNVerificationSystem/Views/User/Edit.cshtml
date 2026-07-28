@@ -1,0 +1,105 @@
+﻿@model GRNVerificationSystem.Models.UserMV
+
+@{
+    ViewBag.Title = "Edit User";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+
+            <h4>Edit User</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(x => x.UserId)
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.UserName)
+
+                    @Html.TextBoxFor(x => x.UserName, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(x => x.UserName, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.Email)
+
+                    @Html.TextBoxFor(x => x.Email, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(x => x.Email, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.PasswordHash)
+
+                    @Html.PasswordFor(x => x.PasswordHash, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(x => x.PasswordHash, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.RoleId)
+
+                    @Html.DropDownListFor(x => x.RoleId,
+                        Model.RoleList,
+                        "-- Select Role --",
+                        new { @class = "form-control" })
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.Status)
+
+                    @Html.DropDownListFor(x => x.Status,
+                        new SelectList(new[]
+                        {
+                            new { Value = true, Text = "Active" },
+                            new { Value = false, Text = "Inactive" }
+                        },
+                        "Value",
+                        "Text",
+                        Model.Status),
+                        "-- Select Status --",
+                        new { @class = "form-control" })
+
+                </div>
+
+                <button type="submit" class="btn btn-warning">
+
+                    <i class="fa fa-save"></i>
+
+                    Update
+
+                </button>
+
+                <a href="@Url.Action("Index","User")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,290 @@
+﻿@model IEnumerable<GRNVerificationSystem.Models.VerificationItemMV>
+
+@{
+    ViewBag.Title = "Verification Item Management";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-success text-white">
+
+
+            <div class="d-flex justify-content-between align-items-center">
+
+
+                <h4 class="mb-0">
+                    Verification Item Management
+                </h4>
+
+
+
+                <a href="@Url.Action("Create","VerificationItem")"
+                   class="btn btn-light">
+
+
+                    <i class="fa fa-plus"></i>
+                    Add New Item
+
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered table-hover table-striped">
+
+
+                <thead class="table-dark">
+
+
+                    <tr>
+
+
+                        <th>
+                            ID
+                        </th>
+
+
+                        <th>
+                            Fabric
+                        </th>
+
+
+                        <th>
+                            Color
+                        </th>
+
+
+                        <th>
+                            Length
+                        </th>
+
+
+                        <th>
+                            Reject Length
+                        </th>
+
+
+                        <th>
+                            Defect
+                        </th>
+
+
+                        <th>
+                            Status
+                        </th>
+
+
+                        <th width="250">
+                            Action
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+
+
+
+                <tbody>
+
+
+                    @if (Model != null && Model.Any())
+                    {
+
+
+                        foreach (var item in Model)
+                        {
+
+
+                            <tr>
+
+
+                                <td>
+                                    @item.VerificationItemId
+                                </td>
+
+
+
+                                <td>
+                                    @item.FabricName
+                                </td>
+
+
+
+                                <td>
+                                    @item.ColorName
+                                </td>
+
+
+
+                                <td>
+                                    @item.Length
+                                </td>
+
+
+
+                                <td>
+                                    @item.RejectLength
+                                </td>
+
+
+
+                                <td>
+                                    @item.DefectName
+                                </td>
+
+
+
+
+
+                                <td>
+
+
+                                    @if (item.ItemStatus == "Approved" || item.ItemStatus == "Verified")
+                                    {
+
+                                        <span class="badge bg-success">
+                                            @item.ItemStatus
+                                        </span>
+
+                                    }
+                                    else if (item.ItemStatus == "Rejected")
+                                    {
+
+                                        <span class="badge bg-danger">
+                                            @item.ItemStatus
+                                        </span>
+
+                                    }
+                                    else
+                                    {
+
+                                        <span class="badge bg-warning">
+                                            @item.ItemStatus
+                                        </span>
+
+                                    }
+
+
+                                </td>
+
+
+
+
+
+                                <td>
+
+
+
+                                    <a href="@Url.Action("Edit",
+                                            "VerificationItem",
+                                            new { id = item.VerificationItemId })"
+                                       class="btn btn-warning btn-sm">
+
+
+                                        <i class="fa fa-edit"></i>
+                                        Edit
+
+
+                                    </a>
+
+
+
+
+
+                                    <a href="@Url.Action("Details",
+                                            "VerificationItem",
+                                            new { id = item.VerificationItemId })"
+                                       class="btn btn-info btn-sm text-white">
+
+
+                                        <i class="fa fa-eye"></i>
+                                        Details
+
+
+                                    </a>
+
+
+
+
+
+                                    <a href="@Url.Action("Delete",
+                                            "VerificationItem",
+                                            new { id = item.VerificationItemId })"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this verification item?');">
+
+
+                                        <i class="fa fa-trash"></i>
+                                        Delete
+
+
+                                    </a>
+
+
+
+                                </td>
+
+
+                            </tr>
+
+
+                        }
+
+
+                    }
+                    else
+                    {
+
+
+                        <tr>
+
+
+                            <td colspan="8"
+                                class="text-center text-danger">
+
+
+                                No Record Found
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

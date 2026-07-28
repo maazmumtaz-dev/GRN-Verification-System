@@ -1,0 +1,279 @@
+﻿@model IEnumerable<GRNVerificationSystem.Models.VerificationPackageMV>
+
+@{
+    ViewBag.Title = "Verification Package Management";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-success text-white">
+
+
+            <div class="d-flex justify-content-between align-items-center">
+
+
+                <h4 class="mb-0">
+                    Verification Package Management
+                </h4>
+
+
+
+                <a href="@Url.Action("Create","VerificationPackage")"
+                   class="btn btn-light">
+
+
+                    <i class="fa fa-plus"></i>
+                    Add New Package
+
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered table-hover table-striped">
+
+
+                <thead class="table-dark">
+
+
+                    <tr>
+
+
+                        <th>
+                            ID
+                        </th>
+
+
+                        <th>
+                            Verification ID
+                        </th>
+
+
+                        <th>
+                            Package ID
+                        </th>
+
+
+                        <th>
+                            Verified Items
+                        </th>
+
+
+                        <th>
+                            Verified Meters
+                        </th>
+
+
+                        <th>
+                            Status
+                        </th>
+
+
+                        <th width="250">
+                            Action
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+
+
+
+                <tbody>
+
+
+                    @if (Model != null && Model.Any())
+                    {
+
+
+                        foreach (var item in Model)
+                        {
+
+
+                            <tr>
+
+
+                                <td>
+                                    @item.VerificationPackageId
+                                </td>
+
+
+
+                                <td>
+                                    @item.VerificationId
+                                </td>
+
+
+
+                                <td>
+                                    @item.PackageId
+                                </td>
+
+
+
+                                <td>
+                                    @item.VerifiedItems
+                                </td>
+
+
+
+                                <td>
+                                    @item.VerifiedMeters
+                                </td>
+
+
+
+
+
+                                <td>
+
+
+                                    @if (item.PackageStatus == "Completed")
+                                    {
+
+                                        <span class="badge bg-success">
+                                            Completed
+                                        </span>
+
+                                    }
+                                    else if (item.PackageStatus == "Rejected")
+                                    {
+
+                                        <span class="badge bg-danger">
+                                            Rejected
+                                        </span>
+
+                                    }
+                                    else
+                                    {
+
+                                        <span class="badge bg-warning">
+                                            Pending
+                                        </span>
+
+                                    }
+
+
+                                </td>
+
+
+
+
+
+                                <td>
+
+
+
+                                    <a href="@Url.Action("Edit",
+                                            "VerificationPackage",
+                                            new { id = item.VerificationPackageId })"
+                                       class="btn btn-warning btn-sm">
+
+
+                                        <i class="fa fa-edit"></i>
+                                        Edit
+
+
+                                    </a>
+
+
+
+
+
+                                    <a href="@Url.Action("Details",
+                                            "VerificationPackage",
+                                            new { id = item.VerificationPackageId })"
+                                       class="btn btn-info btn-sm text-white">
+
+
+                                        <i class="fa fa-eye"></i>
+                                        Details
+
+
+                                    </a>
+
+
+
+
+
+                                    <a href="@Url.Action("Delete",
+                                            "VerificationPackage",
+                                            new { id = item.VerificationPackageId })"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this package?');">
+
+
+                                        <i class="fa fa-trash"></i>
+                                        Delete
+
+
+                                    </a>
+
+
+
+                                </td>
+
+
+                            </tr>
+
+
+                        }
+
+
+                    }
+                    else
+                    {
+
+
+                        <tr>
+
+
+                            <td colspan="7"
+                                class="text-center text-danger">
+
+
+                                No Record Found
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

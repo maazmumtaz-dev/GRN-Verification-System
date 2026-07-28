@@ -1,0 +1,93 @@
+﻿@model GRNVerificationSystem.Models.UserMV
+
+@{
+    ViewBag.Title = "Create User";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4>Create User</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.UserName)
+
+                    @Html.TextBoxFor(x => x.UserName, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(x => x.UserName)
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.Email)
+
+                    @Html.TextBoxFor(x => x.Email, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(x => x.Email)
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.PasswordHash)
+
+                    @Html.PasswordFor(x => x.PasswordHash, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(x => x.PasswordHash)
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.RoleId)
+
+                    @Html.DropDownListFor(x => x.RoleId,
+                    Model.RoleList,
+                    "--Select Role--",
+                    new { @class = "form-control" })
+
+                </div>
+
+                <div class="mb-3">
+
+                    @Html.LabelFor(x => x.Status)
+
+                    @Html.DropDownListFor(x => x.Status,
+
+                    new SelectList(new[]
+                    {
+                        new{Value=true,Text="Active"},
+                        new{Value=false,Text="Inactive"}
+
+                    }, "Value", "Text"),
+
+                    "--Select Status--",
+
+                    new { @class = "form-control" })
+
+                </div>
+
+                <button class="btn btn-success">Save</button>
+
+                <a href="@Url.Action("Index")" class="btn btn-secondary">Back</a>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>

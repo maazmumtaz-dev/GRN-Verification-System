@@ -1,0 +1,157 @@
+﻿
+@model GRNVerificationSystem.Models.SupplierMV
+
+@{
+    ViewBag.Title = "Create Supplier";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                Add New Supplier
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.SupplierName)
+
+                        @Html.TextBoxFor(x => x.SupplierName,
+                        new
+                        {
+                            @class = "form-control",
+                            placeholder = "Enter Supplier Name"
+                        })
+
+                        @Html.ValidationMessageFor(x => x.SupplierName,
+                        "",
+                        new
+                        {
+                            @class = "text-danger"
+                        })
+
+                    </div>
+
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.Phone)
+
+                        @Html.TextBoxFor(x => x.Phone,
+                        new
+                        {
+                            @class = "form-control",
+                            placeholder = "Enter Phone"
+                        })
+
+                    </div>
+
+
+
+
+                    <div class="col-md-12 mb-3">
+
+                        @Html.LabelFor(x => x.Address)
+
+                        @Html.TextAreaFor(x => x.Address,
+                        new
+                        {
+                            @class = "form-control",
+                            rows = "3",
+                            placeholder = "Enter Address"
+                        })
+
+                    </div>
+
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.Status)
+
+
+                        @Html.DropDownListFor(x => x.Status,
+
+                        new List<SelectListItem>
+                        {
+                            new SelectListItem
+                            {
+                                Text="Active",
+                                Value="true"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Inactive",
+                                Value="false"
+                            }
+
+                        },
+
+                        "Select Status",
+
+                        new
+                        {
+                            @class = "form-control"
+                        })
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    <i class="fa fa-save"></i>
+
+                    Save Supplier
+
+                </button>
+
+
+
+                <a href="@Url.Action("Index","Supplier")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+

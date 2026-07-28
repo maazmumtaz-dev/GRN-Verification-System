@@ -1,0 +1,202 @@
+﻿@model IEnumerable<GRNVerificationSystem.Models.VerificationHistoryMV>
+
+@{
+    ViewBag.Title = "Verification History";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-dark text-white">
+
+            <h4 class="mb-0">
+                Verification History
+            </h4>
+
+        </div>
+
+
+
+
+        <div class="card-body">
+
+
+            <table class="table table-bordered table-hover table-striped">
+
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Verification Item
+                        </th>
+
+                        <th>
+                            Old Length
+                        </th>
+
+                        <th>
+                            New Length
+                        </th>
+
+                        <th>
+                            Old Fabric
+                        </th>
+
+                        <th>
+                            New Fabric
+                        </th>
+
+                        <th>
+                            Old Color
+                        </th>
+
+                        <th>
+                            New Color
+                        </th>
+
+                        <th>
+                            Edited Date
+                        </th>
+
+                        <th width="100">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+
+                <tbody>
+
+
+                    @if (Model != null && Model.Any())
+                    {
+
+                        foreach (var item in Model)
+                        {
+
+                            <tr>
+
+
+                                <td>
+                                    @item.HistoryId
+                                </td>
+
+
+
+                                <td>
+                                    @item.VerificationItemId
+                                </td>
+
+
+
+                                <td>
+                                    @item.OldLength
+                                </td>
+
+
+
+                                <td>
+                                    @item.NewLength
+                                </td>
+
+
+
+                                <td>
+                                    @item.OldFabricName
+                                </td>
+
+
+
+                                <td>
+                                    @item.NewFabricName
+                                </td>
+
+
+
+                                <td>
+                                    @item.OldColorName
+                                </td>
+
+
+
+                                <td>
+                                    @item.NewColorName
+                                </td>
+
+
+
+                                <td>
+                                    @item.EditedDate
+                                </td>
+
+
+
+                                <td>
+
+
+                                    <a href="@Url.Action("Details",
+                                "VerificationHistory",
+                                new {id=item.HistoryId})"
+                                       class="btn btn-info btn-sm text-white">
+
+                                        <i class="fa fa-eye"></i>
+
+                                        View
+
+                                    </a>
+
+
+                                </td>
+
+
+
+                            </tr>
+
+
+                        }
+
+
+                    }
+                    else
+                    {
+
+                        <tr>
+
+                            <td colspan="10"
+                                class="text-center text-danger">
+
+                                No Record Found
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

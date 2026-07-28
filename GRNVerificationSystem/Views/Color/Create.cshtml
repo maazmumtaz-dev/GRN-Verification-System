@@ -1,0 +1,115 @@
+﻿@model GRNVerificationSystem.Models.ColorMV
+
+@{
+    ViewBag.Title = "Create Color";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                Add New Color
+            </h4>
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.ColorName)
+
+                        @Html.TextBoxFor(x => x.ColorName,
+                        new
+                        {
+                        @class = "form-control",
+                        placeholder = "Enter Color Name"
+                        })
+
+
+                        @Html.ValidationMessageFor(x => x.ColorName, "",
+                        new { @class = "text-danger" })
+
+
+                    </div>
+
+
+
+                    <div class="col-md-6 mb-3">
+
+                        @Html.LabelFor(x => x.Status)
+
+
+                        @Html.DropDownListFor(x => x.Status,
+
+                        new List<SelectListItem>
+                        {
+                        new SelectListItem
+                        {
+                        Text="Active",
+                        Value="true"
+                        },
+
+                        new SelectListItem
+                        {
+                        Text="Inactive",
+                        Value="false"
+                        }
+
+                        },
+
+                        "Select Status",
+
+                        new
+                        {
+                        @class = "form-control"
+                        })
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button class="btn btn-success">
+
+                    <i class="fa fa-save"></i>
+                    Save Color
+
+                </button>
+
+
+                <a href="@Url.Action("Index","Color")"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+</div>

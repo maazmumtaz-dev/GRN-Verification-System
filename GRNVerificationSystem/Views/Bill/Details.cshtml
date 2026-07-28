@@ -1,0 +1,103 @@
+﻿@model DatabaseLayer.bill_master
+
+@{
+    ViewBag.Title = "Bill Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0">
+            <i class="fas fa-eye"></i> Bill Details
+        </h4>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+
+            <tr>
+                <th width="30%">Bill No</th>
+                <td>@Model.BillNo</td>
+            </tr>
+
+            <tr>
+                <th>Customer</th>
+                <td>
+                    @(Model.customer_master != null
+                        ? Model.customer_master.CustomerName
+                        : "-")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Supplier</th>
+                <td>
+                    @(Model.supplier_master != null
+                        ? Model.supplier_master.SupplierName
+                        : "-")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Bill Date</th>
+                <td>
+                    @(Model.BillDate.HasValue
+                        ? Model.BillDate.Value.ToString("dd-MMM-yyyy")
+                        : "-")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Total Packages</th>
+                <td>@(Model.TotalPackages ?? 0)</td>
+            </tr>
+
+            <tr>
+                <th>Total Items</th>
+                <td>@(Model.TotalItems ?? 0)</td>
+            </tr>
+
+            <tr>
+                <th>Total Meters</th>
+                <td>@(Model.TotalMeters ?? 0)</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td>
+                    <span class="badge bg-success">
+                        @Model.Status
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Created At</th>
+                <td>
+                    @(Model.CreatedAt.HasValue
+                        ? Model.CreatedAt.Value.ToString("dd-MMM-yyyy hh:mm tt")
+                        : "-")
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="mt-3">
+
+            <a href="@Url.Action("Edit", new { id = Model.BillId })"
+               class="btn btn-warning">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
