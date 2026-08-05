@@ -11,9 +11,7 @@ namespace GRNVerificationSystem.Models
 
 
 
-        [Required(ErrorMessage = "Email Required")]
-        [Display(Name = "Email")]
-        [EmailAddress(ErrorMessage = "Invalid Email Address")]
+       
         public string Email { get; set; }
 
 

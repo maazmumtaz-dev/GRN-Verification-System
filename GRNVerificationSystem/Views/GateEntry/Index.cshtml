@@ -1,183 +1,558 @@
-﻿@model IEnumerable<GRNVerificationSystem.Models.GRNMV>
+﻿@model IEnumerable<GRNVerificationSystem.Models.GateEntryListMV>
 
 @{
     ViewBag.Title = "Gate Entry Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<main>
-    <div class="container-fluid mt-4">
-
-        <div class="card shadow">
-
-            <!-- ========================= -->
-            <!-- HEADER -->
-            <!-- ========================= -->
-
-            <div class="card-header bg-success text-white">
-
-                <div class="d-flex justify-content-between align-items-center">
-
-                    <h4 class="mb-0">
-                        Gate Entry / GRN Management
-                    </h4>
-
-                    <a href="@Url.Action("Create", "GateEntry")"
-                       class="btn btn-light">
-
-                        <i class="fa fa-plus"></i>
-                        Add New GRN
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- ========================= -->
-            <!-- BODY -->
-            <!-- ========================= -->
-
-            <div class="card-body">
-
-                <div class="table-responsive">
-
-                    <table class="table table-bordered table-hover table-striped">
-
-                        <thead class="table-dark">
-
-                            <tr>
-
-                                <th>GRN No</th>
-                                <th>Bill No</th>
-                                <th>Gate No</th>
-                                <th>Customer</th>
-                                <th>Supplier</th>
-                                <th>Vehicle No</th>
-                                <th>Total Meters</th>
-                                <th>Date</th>
-                                <th width="350">Action</th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody>
-
-                            @if (Model != null && Model.Any())
-                            {
-
-                                foreach (var item in Model)
-                                {
-
-                                    <tr>
-
-                                        <!-- GRN NO -->
-                                        <td>
-                                            @item.GrnNo
-                                        </td>
-
-
-                                        <!-- BILL NO -->
-                                        <td>
-                                            @item.BillNo
-                                        </td>
-
-
-                                        <!-- GATE NO -->
-                                        <td>
-                                            @item.GateNo
-                                        </td>
-
-
-                                        <!-- CUSTOMER -->
-                                        <td>
-                                            @item.CustomerId
-                                        </td>
-
-
-                                        <!-- SUPPLIER -->
-                                        <td>
-                                            @item.SupplierId
-                                        </td>
-
-
-                                        <!-- VEHICLE -->
-                                        <td>
-                                            @item.VehicleNo
-                                        </td>
-
-
-                                        <!-- TOTAL METERS -->
-                                        <td>
-                                            @item.TotalMeters
-                                        </td>
-
-
-                                        <!-- DATE -->
-                                        <td>
-                                            @item.EntryDate
-                                        </td>
-
-
-                                        <!-- ACTION BUTTONS -->
-                                        <td>
-
-                                            <!-- VERIFY -->
-                                            <a href="@Url.Action("Create", "Verification",
-                                                    new { grnId = item.GrnId })"
-                                               class="btn btn-success btn-sm">
-
-                                                <i class="fa fa-check-circle"></i>
-                                                Verify
-
-                                            </a>
-
-
-                                            <!-- DELETE -->
-                                            <a href="@Url.Action("Delete", "GateEntry",
-                                                    new { id = item.GrnId })"
-                                               class="btn btn-danger btn-sm"
-                                               onclick="return confirm('Are you sure you want to delete this GRN?');">
-
-                                                <i class="fa fa-trash"></i>
-                                                Delete
-
-                                            </a>
-
-                                        </td>
-
-                                    </tr>
-
-                                }
-
-                            }
-                            else
-                            {
-
-                                <tr>
-
-                                    <td colspan="9"
-                                        class="text-center text-danger">
-
-                                        No Record Found
-
-                                    </td>
-
-                                </tr>
-
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </div>
-
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    /* ===== ERP LIGHT GREEN BACKGROUND ===== */
+    body, .content-wrapper, .page-content {
+        background: #f0f7f0 !important; /* light green ERP background */
+    }
+
+    /* ===== CARD DESIGN ===== */
+    .erp-card {
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.03);
+        padding: 1.75rem 1.5rem 1.5rem 1.5rem;
+        margin-bottom: 2rem;
+        transition: box-shadow 0.2s ease;
+        border: 1px solid #eaf3ea;
+    }
+
+    /* ===== PAGE HEADER (inside card) ===== */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px 20px;
+        margin-bottom: 1.75rem;
+        padding-bottom: 0.25rem;
+    }
+
+        .page-header h4 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.35rem;
+            color: #1e2b3c;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .page-header h4 i {
+                color: #146C43;
+                font-size: 1.4rem;
+            }
+
+    /* ===== ADD NEW BUTTON (ERP green) ===== */
+    .btn-erp-primary {
+        background: #146C43;
+        color: #fff;
+        border: none;
+        padding: 0.55rem 1.4rem;
+        border-radius: 30px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        box-shadow: 0 2px 6px rgba(20, 108, 67, 0.25);
+        letter-spacing: 0.2px;
+    }
+
+        .btn-erp-primary i {
+            font-size: 0.9rem;
+        }
+
+        .btn-erp-primary:hover {
+            background: #0e5a37;
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(20, 108, 67, 0.30);
+            text-decoration: none;
+        }
+
+        .btn-erp-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(20, 108, 67, 0.2);
+        }
+
+    /* ===== TABLE WRAPPER ===== */
+    .table-responsive {
+        overflow-x: auto;
+        border-radius: 12px;
+        margin-top: 0.25rem;
+    }
+
+    .table-erp {
+        width: 100%;
+        margin-bottom: 0;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        /* ===== HEADER ===== */
+        .table-erp thead th {
+            background: #146C43; /* ERP dark green */
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            padding: 14px 14px;
+            border-bottom: none;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        /* ===== ROWS ===== */
+        .table-erp tbody tr {
+            background: #ffffff;
+            transition: background 0.15s ease;
+            border-bottom: 1px solid #eaf1ea;
+        }
+
+            .table-erp tbody tr:nth-child(even) {
+                background: #f6fbf6; /* light green alternate */
+            }
+
+            .table-erp tbody tr:hover {
+                background: #e8f3e8; /* soft green hover */
+            }
+
+        .table-erp tbody td {
+            padding: 13px 14px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e3eee3;
+            color: #1f2a3a;
+        }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state td {
+        text-align: center;
+        padding: 3.5rem 1rem !important;
+        color: #7c8f8c;
+    }
+
+    .empty-state i {
+        font-size: 2.8rem;
+        color: #bcd0bc;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .empty-state p {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* ===== STATUS BADGE ===== */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 14px 4px 12px;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        text-transform: capitalize;
+        background: #f1f5f1;
+        color: #2a3e3a;
+        border: 1px solid transparent;
+        white-space: nowrap;
+    }
+
+        .status-badge i {
+            font-size: 7px;
+            opacity: 0.85;
+        }
+
+        .status-badge.draft {
+            background: #fef7e6;
+            color: #8d6b2b;
+            border-color: #f7e9c1;
+        }
+
+        .status-badge.submitted {
+            background: #e3edff;
+            color: #1e4b8a;
+            border-color: #c5d9fc;
+        }
+
+        .status-badge.verified {
+            background: #ddf0e4;
+            color: #0d5e3a;
+            border-color: #b6ddc6;
+        }
+
+        .status-badge.rejected {
+            background: #fce9e9;
+            color: #a13a3a;
+            border-color: #f7d0d0;
+        }
+
+    /* ===== ACTION BUTTONS ===== */
+    .action-btns {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+        .action-btns .btn {
+            border: none;
+            padding: 5px 14px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            text-decoration: none;
+            background: transparent;
+            color: #1f2a3a;
+            border: 1px solid #d4e0d4;
+            background: #f8fbf8;
+        }
+
+            .action-btns .btn i {
+                font-size: 0.75rem;
+            }
+
+        /* Verify */
+        .action-btns .btn-verify {
+            background: #e8f3ed;
+            border-color: #b6d9c4;
+            color: #146C43;
+        }
+
+            .action-btns .btn-verify:hover {
+                background: #146C43;
+                border-color: #146C43;
+                color: #fff;
+                box-shadow: 0 4px 10px rgba(20, 108, 67, 0.25);
+                transform: translateY(-1px);
+            }
+
+        /* Delete */
+        .action-btns .btn-delete {
+            background: #fdeeee;
+            border-color: #f8d0d0;
+            color: #b33636;
+        }
+
+            .action-btns .btn-delete:hover {
+                background: #b33636;
+                border-color: #b33636;
+                color: #fff;
+                box-shadow: 0 4px 10px rgba(179, 54, 54, 0.2);
+                transform: translateY(-1px);
+            }
+
+    /* ===== TOASTS ===== */
+    .toast-success, .toast-error {
+        padding: 12px 20px;
+        border-radius: 30px;
+        margin-bottom: 1.25rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.9rem;
+        border-left: 5px solid transparent;
+        background: #f8fbf8;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .toast-success {
+        background: #e3f3e9;
+        color: #0d5e3a;
+        border-left-color: #146C43;
+    }
+
+        .toast-success i {
+            color: #146C43;
+            font-size: 1.1rem;
+        }
+
+    .toast-error {
+        background: #fdeeee;
+        color: #a13a3a;
+        border-left-color: #b33636;
+    }
+
+        .toast-error i {
+            color: #b33636;
+            font-size: 1.1rem;
+        }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 992px) {
+        .erp-card {
+            padding: 1.25rem 1rem;
+        }
+
+        .table-erp thead th,
+        .table-erp tbody td {
+            padding: 10px 10px;
+            font-size: 0.78rem;
+        }
+
+        .page-header h4 {
+            font-size: 1.15rem;
+        }
+    }
+
+    @@media (max-width: 767px) {
+        .erp-card {
+            padding: 1rem 0.75rem;
+            border-radius: 12px;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+            .page-header h4 {
+                font-size: 1rem;
+            }
+
+        .btn-erp-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 0.6rem;
+        }
+
+        .table-erp thead th {
+            font-size: 0.6rem;
+            padding: 8px 6px;
+        }
+
+        .table-erp tbody td {
+            padding: 8px 6px;
+            font-size: 0.7rem;
+        }
+
+        .action-btns .btn {
+            padding: 4px 10px;
+            font-size: 0.6rem;
+            gap: 4px;
+        }
+
+        .action-btns {
+            gap: 4px;
+        }
+
+        .status-badge {
+            font-size: 0.6rem;
+            padding: 3px 10px 3px 8px;
+        }
+
+        .toast-success, .toast-error {
+            font-size: 0.8rem;
+            padding: 10px 14px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .table-erp thead th {
+            font-size: 0.55rem;
+            padding: 6px 4px;
+        }
+
+        .table-erp tbody td {
+            font-size: 0.65rem;
+            padding: 6px 4px;
+        }
+
+        .action-btns .btn {
+            padding: 3px 7px;
+            font-size: 0.55rem;
+        }
+
+            .action-btns .btn i {
+                font-size: 0.6rem;
+            }
+
+        .btn-erp-primary {
+            font-size: 0.8rem;
+            padding: 0.5rem;
+        }
+    }
+</style>
+
+<!-- ===== MAIN CARD ===== -->
+<div class="erp-card">
+    <!-- ===== HEADER ===== -->
+    <div class="page-header">
+        <h4>
+            <i class="fas fa-truck-loading"></i>
+            Gate Entry Management
+        </h4>
+        <a href="@Url.Action("Create", "GateEntry")" class="btn-erp-primary">
+            <i class="fas fa-plus-circle"></i> Add New
+        </a>
     </div>
-</main>
+
+    <!-- ===== ALERTS ===== -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="toast-success">
+            <i class="fas fa-check-circle"></i>
+            @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="toast-error">
+            <i class="fas fa-exclamation-circle"></i>
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- ===== TABLE ===== -->
+    <div class="table-responsive">
+        <table class="table-erp">
+            <thead>
+                <tr>
+                    <th>Gate Entry No</th>
+                    <th>Entry Date</th>
+                    <th>Customer</th>
+                    <th>Supplier</th>
+                    <th>Vehicle</th>
+                    <th>Driver</th>
+                    <th>Total Qty</th>
+                    <th>Status</th>
+                    <th style="text-align:center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        // ===== STATUS LOGIC (unchanged) =====
+                        string statusClass = "draft";
+                        if (!string.IsNullOrEmpty(item.Status))
+                        {
+                            switch (item.Status.ToLower())
+                            {
+                                case "submitted":
+                                    statusClass = "submitted";
+                                    break;
+                                case "verified":
+                                    statusClass = "verified";
+                                    break;
+                                case "rejected":
+                                    statusClass = "rejected";
+                                    break;
+                                default:
+                                    statusClass = "draft";
+                                    break;
+                            }
+                        }
+                        <tr>
+                            <td><strong>@item.GateEntryNo</strong></td>
+                            <td>@(item.EntryDate?.ToString("dd-MMM-yyyy HH:mm") ?? "-")</td>
+                            <td>@item.CustomerName</td>
+                            <td>@(item.SupplierName ?? "-")</td>
+                            <td>@(item.VehicleNo ?? "-")</td>
+                            <td>@(item.DriverName ?? "-")</td>
+                            <td>@item.TotalQuantity.ToString("N2")</td>
+                            <td>
+                                <span class="status-badge @statusClass">
+                                    <i class="fas fa-circle"></i>
+                                    @(item.Status ?? "Draft")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-btns">
+                                    <!-- Verify (unchanged Url.Action) -->
+                                    <a href="@Url.Action("Create", "Verification", new { gateEntryId = item.Id })"
+                                       class="btn btn-verify"
+                                       title="Start Verification">
+                                        <i class="fas fa-check-circle"></i>
+                                        Verify
+                                    </a>
+
+                                    <!-- Delete (unchanged onclick & AJAX) -->
+                                    <button type="button"
+                                            class="btn btn-delete"
+                                            title="Delete"
+                                            onclick="deleteGateEntry(@item.Id)">
+                                        <i class="fas fa-trash"></i>
+                                        Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr class="empty-state">
+                        <td colspan="9">
+                            <i class="fas fa-inbox"></i>
+                            <p>No Gate Entries found. Click <strong>"Add New"</strong> to create one.</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS (unchanged) -->
+<!-- ============================================================ -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        setTimeout(function () {
+            $('.toast-success, .toast-error').fadeOut(500);
+        }, 5000);
+    });
+
+    function deleteGateEntry(id) {
+        if (!confirm('Are you sure you want to delete this Gate Entry?')) {
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("Delete", "GateEntry")',
+            type: 'POST',
+            data: { id: id },
+            dataType: 'json',
+            success: function (response) {
+                if (response.success) {
+                    location.reload();
+                } else {
+                    alert('Error: ' + response.message);
+                }
+            },
+            error: function () {
+                alert('Server error while deleting. Please try again.');
+            }
+        });
+    }
+</script>

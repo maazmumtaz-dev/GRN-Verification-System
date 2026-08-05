@@ -7,12 +7,11 @@ namespace GRNVerificationSystem.Controllers
 {
     public class CustomerController : Controller
     {
-        GRN_Verification_DBEntities db = new GRN_Verification_DBEntities();
+        private GRN_Verification_DBEntities db = new GRN_Verification_DBEntities();
 
         //==========================
         // INDEX
         //==========================
-
         public ActionResult Index()
         {
             var data = db.customer_master.Select(x => new CustomerMV
@@ -31,17 +30,22 @@ namespace GRNVerificationSystem.Controllers
         //==========================
         // CREATE (GET)
         //==========================
-
         [HttpGet]
         public ActionResult Create()
         {
-            return View();
+            CustomerMV model = new CustomerMV();
+
+            if (Session["CustomerData"] != null)
+            {
+                model = (CustomerMV)Session["CustomerData"];
+            }
+
+            return View(model);
         }
 
         //==========================
         // CREATE (POST)
         //==========================
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(CustomerMV model)
@@ -59,6 +63,9 @@ namespace GRNVerificationSystem.Controllers
                 db.customer_master.Add(obj);
                 db.SaveChanges();
 
+                // Customer save hone ke baad session clear
+                Session.Remove("CustomerData");
+
                 return RedirectToAction("Index");
             }
 
@@ -68,7 +75,6 @@ namespace GRNVerificationSystem.Controllers
         //==========================
         // EDIT (GET)
         //==========================
-
         [HttpGet]
         public ActionResult Edit(int id)
         {
@@ -95,7 +101,6 @@ namespace GRNVerificationSystem.Controllers
         //==========================
         // EDIT (POST)
         //==========================
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(CustomerMV model)
@@ -126,7 +131,6 @@ namespace GRNVerificationSystem.Controllers
         //==========================
         // DETAILS
         //==========================
-
         public ActionResult Details(int id)
         {
             var data = db.customer_master.Find(id);
@@ -152,7 +156,6 @@ namespace GRNVerificationSystem.Controllers
         //==========================
         // DELETE (GET)
         //==========================
-
         [HttpGet]
         public ActionResult Delete(int id)
         {
@@ -179,7 +182,6 @@ namespace GRNVerificationSystem.Controllers
         //==========================
         // DELETE (POST)
         //==========================
-
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]

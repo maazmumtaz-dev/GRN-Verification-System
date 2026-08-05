@@ -1,183 +1,178 @@
-﻿@model GRNVerificationSystem.Models.VerificationMV
+﻿@model GRNVerificationSystem.Models.VerificationDetailMV
 
 @{
     ViewBag.Title = "Verification Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-
-<div class="container-fluid mt-4">
-
-
-    <div class="card shadow">
-
-
-        <div class="card-header bg-info text-white">
-
-            <h4 class="mb-0">
-                Verification Details
-            </h4>
-
-        </div>
-
-
-
-
-        <div class="card-body">
-
-
-            <table class="table table-bordered">
-
-
-                <tr>
-
-                    <th width="200">
-                        Verification ID
-                    </th>
-
-                    <td>
-                        @Model.VerificationId
-                    </td>
-
-                </tr>
-
-
-
-
-                <tr>
-
-                    <th>
-                        GRN ID
-                    </th>
-
-                    <td>
-                        @Model.GrnId
-                    </td>
-
-                </tr>
-
-
-
-
-                <tr>
-
-                    <th>
-                        Verification Mode
-                    </th>
-
-                    <td>
-                        @Model.VerificationMode
-                    </td>
-
-                </tr>
-
-
-
-
-                <tr>
-
-                    <th>
-                        Verified By
-                    </th>
-
-                    <td>
-                        @Model.VerifiedBy
-                    </td>
-
-                </tr>
-
-
-
-
-                <tr>
-
-                    <th>
-                        Verified Date
-                    </th>
-
-                    <td>
-                        @Model.VerifiedDate
-                    </td>
-
-                </tr>
-
-
-
-
-                <tr>
-
-                    <th>
-                        Status
-                    </th>
-
-                    <td>
-
-
-                        @if (Model.Status == "Approved")
-                        {
-
-                            <span class="badge bg-success">
-                                Approved
-                            </span>
-
-                        }
-                        else if (Model.Status == "Rejected")
-                        {
-
-                            <span class="badge bg-danger">
-                                Rejected
-                            </span>
-
-                        }
-                        else
-                        {
-
-                            <span class="badge bg-warning">
-                                Pending
-                            </span>
-
-                        }
-
-
-                    </td>
-
-                </tr>
-
-
-            </table>
-
-
-
-
-            <a href="@Url.Action("Edit",
-            "Verification",
-            new { id = Model.VerificationId })"
-               class="btn btn-warning">
-
-
-                <i class="fa fa-edit"></i>
-
-                Edit
-
-
-            </a>
-
-
-
-
-
-            <a href="@Url.Action("Index","Verification")"
-               class="btn btn-secondary">
-
-                Back
-
-            </a>
-
-
-
-        </div>
-
-
-    </div>
-
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        border: 1px solid #E2E8F0;
+        padding: 24px;
+        margin-bottom: 20px;
+    }
+
+        .card h5 {
+            color: #1E3A8A;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+    .detail-row {
+        display: flex;
+        padding: 6px 0;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .detail-label {
+        width: 180px;
+        font-weight: 600;
+        color: #475569;
+    }
+
+    .detail-value {
+        flex: 1;
+    }
+
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+        .status-badge.verified {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-badge.rejected {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .status-badge.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+</style>
+
+<div class="page-header">
+    <h4><i class="fas fa-file-alt"></i> Verification Details</h4>
+    <a href="@Url.Action("Index")" class="btn-secondary"><i class="fas fa-arrow-left"></i> Back to List</a>
 </div>
+
+<div class="card">
+    <h5><i class="fas fa-check-circle"></i> Verification Summary</h5>
+    <div class="detail-row">
+        <span class="detail-label">Verification ID</span>
+        <span class="detail-value">@Model.VerificationId</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">GRN No</span>
+        <span class="detail-value"><strong>@Model.GrnNo</strong></span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Bill No</span>
+        <span class="detail-value">@Model.BillNo</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Gate No</span>
+        <span class="detail-value">@Model.GateNo</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Customer</span>
+        <span class="detail-value">@Model.CustomerName</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Supplier</span>
+        <span class="detail-value">@Model.SupplierName</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Driver</span>
+        <span class="detail-value">@Model.DriverName</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Vehicle No</span>
+        <span class="detail-value">@Model.VehicleNo</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Total Packages</span>
+        <span class="detail-value">@Model.TotalPackages</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Total Length (m)</span>
+        <span class="detail-value">@Model.TotalLength.ToString("0.00")</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Entry Date</span>
+        <span class="detail-value">@Model.EntryDate.ToString("dd-MMM-yyyy HH:mm")</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Verified By</span>
+        <span class="detail-value">@Model.VerifiedBy</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Verified Date</span>
+        <span class="detail-value">@Model.VerifiedDate.ToString("dd-MMM-yyyy HH:mm")</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Verification Mode</span>
+        <span class="detail-value">@Model.VerificationMode</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Status</span>
+        <span class="detail-value">
+            <span class="status-badge @(Model.Status?.ToLower() == "verified" ? "verified" : (Model.Status?.ToLower() == "rejected" ? "rejected" : "pending"))">
+                <i class="fas fa-circle" style="font-size:6px;"></i> @Model.Status
+            </span>
+        </span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Remarks</span>
+        <span class="detail-value">@Model.Remarks</span>
+    </div>
+</div>
+
+@if (Model.Packages != null && Model.Packages.Any())
+{
+    <div class="card">
+        <h5><i class="fas fa-boxes"></i> Package & Item Details</h5>
+        @foreach (var pkg in Model.Packages)
+        {
+            <div style="background:#F8FAFC; padding:12px; border-radius:8px; margin-bottom:10px;">
+                <strong>@pkg.PackageName</strong> (Items: @pkg.ExpectedItems, Meters: @pkg.ExpectedMeters)
+                @if (pkg.Items != null && pkg.Items.Any())
+                {
+                    <table class="table table-sm" style="margin-top:6px;">
+                        <thead>
+                            <tr><th>Fabric</th><th>Color</th><th>Qty</th><th>Length</th><th>Total Meters</th><th>Unit</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in pkg.Items)
+                            {
+                                <tr>
+                                    <td>@item.FabricName</td>
+                                    <td>@item.ColorName</td>
+                                    <td>@item.ExpectedQuantity</td>
+                                    <td>@item.ExpectedLength</td>
+                                    <td>@item.ExpectedMeters</td>
+                                    <td>@item.UnitName</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,895 @@
+﻿@model IEnumerable<GRNVerificationSystem.Models.PurchaseOrderListVM>
+
+@{
+    ViewBag.Title = "Purchase Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    // ===== KPI CALCULATIONS =====
+    // Calculate all values safely before rendering
+    var totalOrders = Model?.Count() ?? 0;
+    var approvedOrders = Model?.Count(m => m.ApprovalStatus == "Approved") ?? 0;
+    var pendingOrders = Model?.Count(m => m.ApprovalStatus != "Approved" && m.POStatus == "Created") ?? 0;
+    var totalPackages = Model?.Sum(m => m.TotalPackages) ?? 0;
+    var totalLength = Model?.Sum(m => m.TotalLength) ?? 0;
+    var formattedTotalLength = totalLength.ToString("0.0");
+    var recordCount = Model?.Count() ?? 0;
+}
+
+<div class="container-fluid px-4 py-4">
+    <!-- ===== ENTERPRISE BREADCRUMB ===== -->
+    <nav aria-label="Breadcrumb" class="mb-3">
+        <ol class="breadcrumb bg-transparent p-0 m-0 small">
+            <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Procurement</a></li>
+            <li class="breadcrumb-item active text-secondary" aria-current="page">Purchase Orders</li>
+        </ol>
+    </nav>
+
+    <!-- ===== ENTERPRISE HEADER ===== -->
+    <div class="d-flex flex-wrap flex-md-nowrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <div class="header-icon">
+                <i class="fas fa-file-invoice fa-2x"></i>
+            </div>
+            <div>
+                <h1 class="h3 fw-bold mb-0">Purchase Order Management</h1>
+                <p class="text-muted small mb-0">Manage, Approve and Monitor Purchase Orders</p>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 w-100 w-md-auto">
+            <div class="position-relative search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" class="form-control form-control-lg ps-5"
+                       placeholder="Search Purchase Orders..."
+                       aria-label="Search purchase orders" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ALERTS ===== -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-premium alert-success d-flex align-items-center gap-3 p-3 mb-4" role="alert">
+            <i class="fas fa-check-circle fa-lg"></i>
+            <span class="flex-grow-1">@TempData["SuccessMessage"]</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-premium alert-danger d-flex align-items-center gap-3 p-3 mb-4" role="alert">
+            <i class="fas fa-exclamation-circle fa-lg"></i>
+            <span class="flex-grow-1">@TempData["ErrorMessage"]</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- ===== KPI CARDS ===== -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3 col-xl">
+            <div class="card kpi-card border-0 h-100" style="border-top-color: #0F766E;">
+                <div class="card-body d-flex align-items-center gap-3 p-3">
+                    <div class="kpi-icon" style="background: #e6f7f5; color: #0F766E;">
+                        <i class="fas fa-file-invoice fa-lg"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-number" style="color: #0F766E;">@totalOrders</div>
+                        <small class="text-muted">Total Purchase Orders</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-xl">
+            <div class="card kpi-card border-0 h-100" style="border-top-color: #1E3A8A;">
+                <div class="card-body d-flex align-items-center gap-3 p-3">
+                    <div class="kpi-icon" style="background: #eff6ff; color: #1E3A8A;">
+                        <i class="fas fa-check-circle fa-lg"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-number" style="color: #1E3A8A;">@approvedOrders</div>
+                        <small class="text-muted">Approved</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-xl">
+            <div class="card kpi-card border-0 h-100" style="border-top-color: #F59E0B;">
+                <div class="card-body d-flex align-items-center gap-3 p-3">
+                    <div class="kpi-icon" style="background: #fefce8; color: #F59E0B;">
+                        <i class="fas fa-hourglass-half fa-lg"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-number" style="color: #F59E0B;">@pendingOrders</div>
+                        <small class="text-muted">Pending Approval</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-xl">
+            <div class="card kpi-card border-0 h-100" style="border-top-color: #8B5CF6;">
+                <div class="card-body d-flex align-items-center gap-3 p-3">
+                    <div class="kpi-icon" style="background: #f5f3ff; color: #8B5CF6;">
+                        <i class="fas fa-boxes fa-lg"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-number" style="color: #8B5CF6;">@totalPackages</div>
+                        <small class="text-muted">Total Packages</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-xl">
+            <div class="card kpi-card border-0 h-100" style="border-top-color: #0F766E;">
+                <div class="card-body d-flex align-items-center gap-3 p-3">
+                    <div class="kpi-icon" style="background: #e6f7f5; color: #0F766E;">
+                        <i class="fas fa-ruler-combined fa-lg"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-number" style="color: #0F766E;">@formattedTotalLength</div>
+                        <small class="text-muted">Total Length (Meters)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TABLE CARD ===== -->
+    <div class="card table-card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between">
+                <div>
+                    <h5 class="fw-bold mb-0"><i class="fas fa-list-ul me-2"></i>Purchase Orders</h5>
+                    <p class="text-muted small mb-0">All purchase orders in system</p>
+                </div>
+                <span class="badge bg-light text-dark rounded-pill px-3 py-2 record-badge">@recordCount records</span>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="poTable">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Sr#</th>
+                            <th>Demand ID</th>
+                            <th>Demand Date</th>
+                            <th>GRN No</th>
+                            <th>Supplier</th>
+                            <th>Customer</th>
+                            <th class="text-center">Packages</th>
+                            <th class="text-end">Total Length</th>
+                            <th>PO Number</th>
+                            <th>Status</th>
+                            <th class="text-center pe-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int sr = 1;
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-medium text-secondary">@sr</td>
+                                    <td>@item.DemandId</td>
+                                    <td>@item.DemandDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>@item.GRNNo</td>
+                                    <td>@item.SupplierName</td>
+                                    <td>@item.CustomerName</td>
+                                    <td class="text-center">@item.TotalPackages</td>
+                                    <td class="text-end">@item.TotalLength.ToString("0.00")</td>
+                                    <td>@item.PONumber</td>
+                                    <td>
+                                        @if (item.POStatus == "Created")
+                                        {
+                                            <span class="badge badge-status badge-created">
+                                                <i class="fas fa-check-circle"></i> Created
+                                            </span>
+                                            if (item.ApprovalStatus == "Approved")
+                                            {
+                                                <span class="badge badge-status badge-approved">
+                                                    <i class="fas fa-check-double"></i> Approved
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-status badge-pending">
+                                                    <i class="fas fa-clock"></i> Pending Approval
+                                                </span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-status badge-not-created">
+                                                <i class="fas fa-minus-circle"></i> Not Created
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-center pe-4">
+                                        @if (item.POStatus != "Created")
+                                        {
+                                            <a href="@Url.Action("Create","PurchaseOrder", new { demandId = item.DemandId })"
+                                               class="btn btn-action btn-create-po"
+                                               aria-label="Create Purchase Order">
+                                                <i class="fas fa-file-invoice-dollar"></i> Create PO
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@Url.Action("Details","PurchaseOrder", new { id = item.PurchaseOrderId })"
+                                               class="btn btn-action btn-view-po"
+                                               aria-label="View Purchase Order">
+                                                <i class="fas fa-eye"></i> View PO
+                                            </a>
+
+                                            if (item.ApprovalStatus != "Approved")
+                                            {
+                                                <a href="@Url.Action("Approve", "PurchaseApproval", new { id = item.PurchaseOrderId })"
+                                                   class="btn btn-action btn-approve"
+                                                   onclick="return confirm('Approve this Purchase Order?');"
+                                                   aria-label="Approve Purchase Order">
+                                                    <i class="fas fa-check"></i> Approve
+                                                </a>
+                                            }
+                                            else if (!item.HasBill)
+                                            {
+                                                <a href="@Url.Action("Create", "Bill", new { purchaseOrderId = item.PurchaseOrderId })"
+                                                   class="btn btn-action btn-create-bill"
+                                                   aria-label="Create Bill">
+                                                    <i class="fas fa-file-invoice"></i> Create Bill
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("Details", "Bill", new { id = item.BillId })"
+                                                   class="btn btn-action btn-view-bill"
+                                                   aria-label="View Bill">
+                                                    <i class="fas fa-eye"></i> View Bill
+                                                </a>
+                                            }
+                                        }
+                                    </td>
+                                </tr>
+                                sr++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="11" class="text-center py-5">
+                                    <div class="empty-state">
+                                        <i class="fas fa-inbox empty-icon"></i>
+                                        <h5 class="fw-semibold text-secondary">No Purchase Orders Found</h5>
+                                        <p class="text-muted small mb-0">Please create a Purchase Order from Production Demand.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Live search filter
+            $("#searchInput").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("#poTable tbody tr").filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+        });
+    </script>
+}
+
+<style>
+    /* ===== CSS Variables ===== */
+    :root {
+        --primary: #0F766E;
+        --secondary: #1E3A8A;
+        --success: #16A34A;
+        --warning: #F59E0B;
+        --danger: #DC2626;
+        --bg-light: #F8FAFC;
+        --card-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.06);
+        --border-radius: 14px;
+        --transition: all 0.2s ease;
+        --font-size-sm: 0.7rem;
+        --font-size-base: 0.85rem;
+    }
+
+    /* ===== Breadcrumb ===== */
+    .breadcrumb {
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "›";
+        color: #94a3b8;
+        font-size: 1.1rem;
+        font-weight: 300;
+    }
+
+    .breadcrumb-item a {
+        color: var(--primary);
+    }
+
+        .breadcrumb-item a:hover {
+            text-decoration: underline !important;
+        }
+
+    /* ===== Header Icon ===== */
+    .header-icon {
+        background: var(--primary);
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 8px rgba(15,118,110,0.15);
+        color: white;
+        flex-shrink: 0;
+    }
+
+    /* ===== Search Box ===== */
+    .search-wrapper {
+        width: 100%;
+        max-width: 340px;
+    }
+
+        .search-wrapper .search-icon {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+    #searchInput {
+        border-radius: 50px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        background: #ffffff;
+        transition: var(--transition);
+        font-size: 0.95rem;
+        height: 48px;
+        padding-left: 44px;
+    }
+
+        #searchInput:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(15,118,110,0.08);
+            outline: none;
+        }
+
+        #searchInput::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+    /* ===== Alerts ===== */
+    .alert-premium {
+        border-radius: 12px;
+        border: 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        transition: var(--transition);
+    }
+
+        .alert-premium.alert-success {
+            background: #f0fdf4;
+            border-left: 6px solid var(--success);
+        }
+
+            .alert-premium.alert-success i {
+                color: var(--success);
+            }
+
+        .alert-premium.alert-danger {
+            background: #fef2f2;
+            border-left: 6px solid var(--danger);
+        }
+
+            .alert-premium.alert-danger i {
+                color: var(--danger);
+            }
+
+        .alert-premium .btn-close {
+            opacity: 0.5;
+            transition: opacity 0.15s ease;
+        }
+
+            .alert-premium .btn-close:hover {
+                opacity: 1;
+            }
+
+    /* ===== KPI Cards ===== */
+    .kpi-card {
+        background: #ffffff;
+        box-shadow: var(--card-shadow);
+        border-radius: 12px;
+        border-top: 4px solid var(--primary);
+        transition: var(--transition);
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+    .kpi-icon {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+    .kpi-number {
+        font-weight: 700;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        margin-bottom: 2px;
+    }
+
+    .kpi-card small {
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        font-size: var(--font-size-sm);
+        text-transform: uppercase;
+        color: #64748b;
+    }
+
+    /* ===== Table Card ===== */
+    .table-card {
+        border-radius: var(--border-radius) !important;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        overflow: hidden;
+    }
+
+        .table-card .card-header {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .table-card .card-header h5 {
+                color: var(--primary);
+                letter-spacing: -0.2px;
+            }
+
+    .record-badge {
+        font-weight: 500;
+        font-size: var(--font-size-sm);
+        letter-spacing: 0.3px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #1e293b;
+    }
+
+    /* ===== Table ===== */
+    .table {
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .table thead {
+            background: var(--primary);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+            .table thead th {
+                text-transform: uppercase;
+                font-weight: 600;
+                font-size: 0.65rem;
+                letter-spacing: 0.5px;
+                padding: 12px 16px;
+                height: 52px;
+                border: 0;
+                color: white;
+                background: var(--primary);
+            }
+
+                .table thead th:first-child {
+                    border-radius: 12px 0 0 0;
+                    padding-left: 24px;
+                }
+
+                .table thead th:last-child {
+                    border-radius: 0 12px 0 0;
+                    padding-right: 24px;
+                }
+
+                .table thead th.text-center {
+                    text-align: center;
+                }
+
+                .table thead th.text-end {
+                    text-align: right;
+                }
+
+        .table tbody tr {
+            transition: background 0.15s ease, border-color 0.15s ease;
+            border-left: 3px solid transparent;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .table tbody tr:last-child {
+                border-bottom: 0;
+            }
+
+            .table tbody tr:hover {
+                background: #f8fafc !important;
+                border-left-color: var(--primary);
+            }
+
+        .table tbody td {
+            padding: 14px 16px;
+            font-size: var(--font-size-base);
+            vertical-align: middle;
+            color: #1e293b;
+        }
+
+            .table tbody td:first-child {
+                padding-left: 24px;
+            }
+
+            .table tbody td:last-child {
+                padding-right: 24px;
+            }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background: #fafcfb;
+    }
+
+    .table-striped tbody tr:nth-of-type(even) {
+        background: #ffffff;
+    }
+
+    .table-striped tbody tr:hover {
+        background: #f1f5f9 !important;
+    }
+
+    /* ===== Status Badges ===== */
+    .badge-status {
+        font-weight: 500;
+        font-size: var(--font-size-sm);
+        letter-spacing: 0.3px;
+        padding: 5px 14px;
+        border-radius: 50px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        line-height: 1;
+        transition: var(--transition);
+    }
+
+        .badge-status i {
+            font-size: var(--font-size-sm);
+        }
+
+        .badge-status:hover {
+            opacity: 0.85;
+            transform: scale(0.97);
+        }
+
+    .badge-created {
+        background: var(--success);
+        color: white;
+    }
+
+    .badge-approved {
+        background: var(--primary);
+        color: white;
+    }
+
+    .badge-pending {
+        background: var(--warning);
+        color: #1e293b;
+    }
+
+    .badge-not-created {
+        background: #94a3b8;
+        color: white;
+    }
+
+    .badge-status + .badge-status {
+        margin-left: 4px;
+    }
+
+    /* ===== Action Buttons ===== */
+    .btn-action {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        padding: 5px 14px;
+        border-radius: 50px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 0;
+        transition: var(--transition);
+        text-decoration: none;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+        .btn-action i {
+            font-size: 0.8rem;
+        }
+
+        .btn-action + .btn-action {
+            margin-left: 4px;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+            opacity: 0.92;
+            text-decoration: none;
+            color: white;
+        }
+
+    .btn-create-po {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 2px 6px rgba(15,118,110,0.15);
+    }
+
+    .btn-view-po {
+        background: var(--secondary);
+        color: white;
+        box-shadow: 0 2px 6px rgba(30,58,138,0.15);
+    }
+
+    .btn-approve {
+        background: var(--success);
+        color: white;
+        box-shadow: 0 2px 6px rgba(22,163,74,0.15);
+    }
+
+    .btn-create-bill {
+        background: var(--warning);
+        color: #1e293b;
+        box-shadow: 0 2px 6px rgba(245,158,11,0.15);
+    }
+
+        .btn-create-bill:hover {
+            color: #1e293b;
+        }
+
+    .btn-view-bill {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 2px 6px rgba(15,118,110,0.15);
+    }
+
+    /* ===== Empty State ===== */
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 0;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: 16px;
+        opacity: 0.4;
+    }
+
+    .empty-state h5 {
+        color: #64748b;
+        letter-spacing: -0.2px;
+        margin-bottom: 4px;
+    }
+
+    .empty-state p {
+        font-size: var(--font-size-base);
+    }
+
+    /* ===== Accessibility ===== */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+
+    /* ===== Responsive ===== */
+    @@media (max-width: 992px) {
+        .col-xl {
+            flex: 0 0 auto;
+            width: 50%;
+        }
+
+            .col-xl:last-child {
+                width: 50%;
+            }
+    }
+
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .search-wrapper {
+            max-width: 100%;
+        }
+
+        .btn-action {
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            height: 28px;
+        }
+
+            .btn-action i {
+                font-size: 0.7rem;
+            }
+
+        .badge-status {
+            font-size: 0.6rem;
+            padding: 4px 10px;
+            height: 24px;
+        }
+
+            .badge-status i {
+                font-size: 0.6rem;
+            }
+
+        .table thead th {
+            font-size: 0.6rem;
+            padding: 8px 8px;
+            height: 44px;
+        }
+
+        .table tbody td {
+            font-size: 0.75rem;
+            padding: 10px 8px;
+        }
+
+            .table thead th:first-child,
+            .table tbody td:first-child {
+                padding-left: 12px;
+            }
+
+            .table thead th:last-child,
+            .table tbody td:last-child {
+                padding-right: 12px;
+            }
+
+        .kpi-number {
+            font-size: 1.1rem;
+        }
+
+        .kpi-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+            .kpi-icon i {
+                font-size: 0.9rem;
+            }
+
+        .kpi-card .card-body {
+            padding: 10px !important;
+        }
+
+        .kpi-card small {
+            font-size: 0.6rem;
+        }
+
+        .header-icon {
+            width: 44px;
+            height: 44px;
+        }
+
+            .header-icon i {
+                font-size: 1.3rem;
+            }
+
+        .empty-icon {
+            font-size: 3rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .col-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+
+        .btn-action {
+            font-size: 0.6rem;
+            padding: 3px 8px;
+            height: 24px;
+            gap: 3px;
+        }
+
+            .btn-action i {
+                font-size: 0.6rem;
+            }
+
+        .badge-status {
+            font-size: 0.55rem;
+            padding: 3px 8px;
+            height: 20px;
+            gap: 3px;
+        }
+
+            .badge-status i {
+                font-size: 0.55rem;
+            }
+
+        .table thead th {
+            font-size: 0.55rem;
+            padding: 6px 6px;
+            height: 38px;
+        }
+
+        .table tbody td {
+            font-size: 0.7rem;
+            padding: 8px 6px;
+        }
+
+        .kpi-number {
+            font-size: 1rem;
+        }
+
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+            .kpi-icon i {
+                font-size: 0.8rem;
+            }
+
+        .kpi-card .card-body {
+            padding: 8px !important;
+            gap: 8px !important;
+        }
+
+        .kpi-card small {
+            font-size: 0.55rem;
+        }
+
+        .header-icon {
+            width: 38px;
+            height: 38px;
+        }
+
+            .header-icon i {
+                font-size: 1.1rem;
+            }
+
+        .table-card .card-header {
+            padding: 12px 12px 0 12px !important;
+        }
+
+            .table-card .card-header h5 {
+                font-size: 0.9rem;
+            }
+
+        .record-badge {
+            font-size: 0.6rem;
+            padding: 3px 10px;
+        }
+    }
+</style>

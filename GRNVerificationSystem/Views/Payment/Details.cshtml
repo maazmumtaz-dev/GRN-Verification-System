@@ -1,0 +1,108 @@
+﻿@model DatabaseLayer.payment_master
+
+@{
+    ViewBag.Title = "Payment Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>
+                <i class="fas fa-money-check-alt"></i>
+                Payment Details
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="250">Payment No</th>
+                    <td>@Model.PaymentNo</td>
+                </tr>
+
+                <tr>
+                    <th>Bill No</th>
+                    <td>@Model.bill_master.BillNo</td>
+                </tr>
+
+                <tr>
+                    <th>Customer</th>
+                    <td>@Model.bill_master.customer_master.CustomerName</td>
+                </tr>
+
+                <tr>
+                    <th>Supplier</th>
+                    <td>
+                        @(Model.bill_master.supplier_master != null
+                            ? Model.bill_master.supplier_master.SupplierName
+                            : "N/A")
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Payment Date</th>
+                    <td>
+                        @(Model.PaymentDate.HasValue
+                            ? Model.PaymentDate.Value.ToString("dd-MMM-yyyy")
+                            : "")
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Payment Amount</th>
+                    <td>@Model.PaymentAmount.ToString("N2")</td>
+                </tr>
+
+                <tr>
+                    <th>Payment Mode</th>
+                    <td>@Model.PaymentMode</td>
+                </tr>
+
+                <tr>
+                    <th>Reference No</th>
+                    <td>@Model.ReferenceNo</td>
+                </tr>
+
+                <tr>
+                    <th>Remarks</th>
+                    <td>@Model.Remarks</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        @if (Model.Status == "Paid")
+                        {
+                            <span class="badge bg-success">Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        }
+                    </td>
+                </tr>
+
+            </table>
+
+            <a href="@Url.Action("Index")"
+               class="btn btn-secondary">
+
+                <i class="fas fa-arrow-left"></i>
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

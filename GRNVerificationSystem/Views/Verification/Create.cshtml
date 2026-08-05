@@ -1,530 +1,180 @@
 ﻿@model GRNVerificationSystem.Models.VerificationMV
 
 @{
-    ViewBag.Title = "Create Verification";
+    ViewBag.Title = "Verify Gate Entry";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-
-<div class="container-fluid mt-4">
-
-    <div class="card shadow border-0">
-
-        <div class="card-header bg-success text-white">
-
-            <h4 class="mb-0">
-                <i class="fa fa-check-circle me-2"></i>
-                Create Verification
-            </h4>
-
-        </div>
-
-
-        <div class="card-body">
-
-
-            @using (Html.BeginForm("Create", "Verification", FormMethod.Post))
-            {
-
-                @Html.AntiForgeryToken()
-
-
-                <h5 class="text-success mb-3">
-                    Gate Entry Information
-                </h5>
-
-
-                <div class="row">
-
-
-                    <div class="col-md-3 mb-3">
-
-                        <label class="fw-bold">
-                            GRN No
-                        </label>
-
-                        <input class="form-control"
-                               value="@Model.GrnNo"
-                               readonly />
-
-                    </div>
-
-
-                    <div class="col-md-3 mb-3">
-
-                        <label class="fw-bold">
-                            Bill No
-                        </label>
-
-                        <input class="form-control"
-                               value="@Model.BillNo"
-                               readonly />
-
-                    </div>
-
-
-                    <div class="col-md-3 mb-3">
-
-                        <label class="fw-bold">
-                            Gate No
-                        </label>
-
-                        <input class="form-control"
-                               value="@Model.GateNo"
-                               readonly />
-
-                    </div>
-
-
-                    <div class="col-md-3 mb-3">
-
-                        <label class="fw-bold">
-                            Total Meters
-                        </label>
-
-                        <input class="form-control"
-                               value="@Model.TotalMeters"
-                               readonly />
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="row">
-
-
-                    <div class="col-md-6 mb-3">
-
-                        <label class="fw-bold">
-                            Customer
-                        </label>
-
-                        <input class="form-control"
-                               value="@Model.CustomerName"
-                               readonly />
-
-                    </div>
-
-
-
-                    <div class="col-md-6 mb-3">
-
-                        <label class="fw-bold">
-                            Supplier
-                        </label>
-
-                        <input class="form-control"
-                               value="@Model.SupplierName"
-                               readonly />
-
-                    </div>
-
-
-                </div>
-
-
-                <hr />
-
-
-                <h5 class="text-success mb-3">
-                    Verification Information
-                </h5>
-
-
-
-                <div class="row">
-
-
-                    <div class="col-md-4 mb-3">
-
-
-                        <label>
-                            Select GRN
-                        </label>
-
-
-                        @Html.DropDownListFor(
-                            x => x.GrnId,
-                            Model.GRNList,
-                            "-- Select GRN --",
-                            new
-                            {
-                                @class = "form-select",
-                                id = "GrnId"
-                            })
-
-
-                    </div>
-
-
-
-
-                    <div class="col-md-4 mb-3">
-
-
-                        @Html.LabelFor(x => x.VerificationMode)
-
-
-                        @Html.DropDownListFor(
-                            x => x.VerificationMode,
-                            new List<SelectListItem>
-                            {
-
-                                new SelectListItem
-                                {
-                                    Text="Quantity Verification",
-                                    Value="Quantity"
-                                },
-
-
-                                new SelectListItem
-                                {
-                                    Text="Quality Verification",
-                                    Value="Quality"
-                                },
-
-
-                                new SelectListItem
-                                {
-                                    Text="Final Verification",
-                                    Value="Final"
-                                }
-
-                            },
-                            "-- Select Mode --",
-                            new
-                            {
-                                @class = "form-select"
-                            })
-
-
-                    </div>
-
-
-
-                    <div class="col-md-4 mb-3">
-
-
-                        @Html.LabelFor(x => x.Status)
-
-
-                        @Html.DropDownListFor(
-                            x => x.Status,
-                            new List<SelectListItem>
-                            {
-
-                                new SelectListItem
-                                {
-                                    Text="Pending",
-                                    Value="Pending"
-                                },
-
-
-                                new SelectListItem
-                                {
-                                    Text="Approved",
-                                    Value="Approved"
-                                },
-
-
-                                new SelectListItem
-                                {
-                                    Text="Rejected",
-                                    Value="Rejected"
-                                }
-
-                            },
-                            new
-                            {
-                                @class = "form-select"
-                            })
-
-                    </div>
-
-
-                </div>
-
-
-                <hr />
-
-
-
-                <h5 class="text-success mb-3">
-                    Package & Item Verification
-                </h5>
-
-
-
-                if (Model.Packages != null && Model.Packages.Any())
-                {
-
-                    for (int p = 0; p < Model.Packages.Count; p++)
-                    {
-
-                        var package = Model.Packages[p];
-
-
-                        <div class="card border-success mb-4">
-
-
-                            <div class="card-header bg-success text-white">
-
-
-                                <b>
-                                    Package :
-                                    @package.PackageName
-                                </b>
-
-
-                                <span class="float-end">
-
-                                    Expected Items:
-                                    @package.ExpectedItems
-
-                                    |
-
-                                    Expected Meters:
-                                    @package.ExpectedMeters
-
-                                </span>
-
-
-                            </div>
-
-
-                            <div class="card-body">
-
-
-                                @Html.HiddenFor(x => x.Packages[p].PackageId)
-
-
-
-                                <table class="table table-bordered">
-
-
-                                    <thead class="table-light">
-
-                                        <tr>
-
-                                            <th>Fabric</th>
-                                            <th>Color</th>
-                                            <th>Unit</th>
-                                            <th>Qty</th>
-                                            <th>Length</th>
-                                            <th>Meters</th>
-                                            <th>Verified</th>
-                                            <th>Reject</th>
-                                            <th>Status</th>
-
-                                        </tr>
-
-                                    </thead>
-
-
-
-                                    <tbody>
-
-
-                                        @if (package.Items != null && package.Items.Any())
-                                        {
-
-                                            for (int i = 0; i < package.Items.Count; i++)
-                                            {
-
-                                                var item = package.Items[i];
-
-
-                                                <tr>
-
-
-                                                    <td>
-                                                        @item.FabricName
-
-                                                        @Html.HiddenFor(
-                                                        x => x.Packages[p].Items[i].FabricId)
-
-                                                    </td>
-
-
-
-                                                    <td>
-                                                        @item.ColorName
-
-                                                        @Html.HiddenFor(
-                                                        x => x.Packages[p].Items[i].ColorId)
-
-                                                    </td>
-
-
-                                                    <td>
-                                                        @item.UnitName
-                                                    </td>
-
-
-                                                    <td>
-                                                        @item.ExpectedQuantity
-                                                    </td>
-
-
-                                                    <td>
-                                                        @item.ExpectedLength
-                                                    </td>
-
-
-                                                    <td>
-                                                        @item.ExpectedMeters
-                                                    </td>
-
-
-                                                    <td>
-
-                                                        <input type="number"
-                                                               step="0.01"
-                                                               class="form-control"
-                                                               name="Packages[@p].Items[@i].Length" />
-
-                                                    </td>
-
-
-                                                    <td>
-
-                                                        <input type="number"
-                                                               step="0.01"
-                                                               class="form-control"
-                                                               name="Packages[@p].Items[@i].RejectLength" />
-
-                                                    </td>
-
-
-                                                    <td>
-
-
-                                                        <select class="form-select"
-                                                                name="Packages[@p].Items[@i].ItemStatus">
-
-
-                                                            <option value="">
-                                                                Select
-                                                            </option>
-
-                                                            <option value="Approved">
-                                                                Approved
-                                                            </option>
-
-                                                            <option value="Rejected">
-                                                                Rejected
-                                                            </option>
-
-                                                            <option value="Pending">
-                                                                Pending
-                                                            </option>
-
-
-                                                        </select>
-
-
-                                                    </td>
-
-
-                                                </tr>
-
-                                            }
-
-                                        }
-
-
-                                    </tbody>
-
-
-                                </table>
-
-
-                            </div>
-
-
-                        </div>
-
-                    }
-
-                }
-                else
-                {
-
-                    <div class="alert alert-info">
-                        Select GRN to load package details.
-                    </div>
-
-                }
-
-
-
-
-                <div class="text-end mt-3">
-
-
-                    <button type="submit"
-                            class="btn btn-success">
-
-                        <i class="fa fa-save"></i>
-                        Save Verification
-
-                    </button>
-
-
-
-                    <a href="@Url.Action("Index","Verification")"
-                       class="btn btn-secondary">
-
-                        Back
-
-                    </a>
-
-
-                </div>
-
-
-
-            }
-
-
-        </div>
-
-
-    </div>
-
-
-</div>
-
-
-
-@section Scripts{
-
-
-    <script>
-
-$(document).ready(function(){
-
-    $("#GrnId").change(function(){
-
-        var id=$(this).val();
-
-
-        if(id!="")
-        {
-            window.location.href =
-            '@Url.Action("Create","Verification")?grnId=' + id;
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    /* (same styles as before, add card design) */
+    .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        border: 1px solid #E2E8F0;
+        padding: 24px;
+        margin-bottom: 20px;
+    }
+
+        .card h5 {
+            color: #1E3A8A;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 10px;
         }
 
-    });
+    .detail-row {
+        display: flex;
+        padding: 8px 0;
+        border-bottom: 1px solid #F1F5F9;
+    }
 
+    .detail-label {
+        width: 150px;
+        font-weight: 600;
+        color: #475569;
+    }
 
-});
+    .detail-value {
+        flex: 1;
+    }
 
+    .btn-primary {
+        background: #0F766E;
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
 
-    </script>
+        .btn-primary:hover {
+            background: #0D6D66;
+        }
 
+    .btn-secondary {
+        background: #E2E8F0;
+        color: #1E293B;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+</style>
 
+<div class="page-header">
+    <h4><i class="fas fa-check-double"></i> Verify Gate Entry</h4>
+    <a href="@Url.Action("Index")" class="btn-secondary"><i class="fas fa-arrow-left"></i> Back to List</a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="toast-error"><i class="fas fa-exclamation-circle"></i> @TempData["Error"]</div>
 }
+
+@using (Html.BeginForm("Verify", "Verification", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.GrnId)
+
+    <div class="card">
+        <h5><i class="fas fa-info-circle"></i> Gate Entry Details</h5>
+        <div class="detail-row">
+            <span class="detail-label">GRN No</span>
+            <span class="detail-value">@Model.GrnNo</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Bill No</span>
+            <span class="detail-value">@Model.BillNo</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Customer</span>
+            <span class="detail-value">@Model.CustomerName</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Supplier</span>
+            <span class="detail-value">@Model.SupplierName</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Gate No</span>
+            <span class="detail-value">@Model.GateNo</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Driver</span>
+            <span class="detail-value">@Model.DriverName</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Vehicle No</span>
+            <span class="detail-value">@Model.VehicleNo</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Total Length (m)</span>
+            <span class="detail-value">
+                @(Model.TotalMeters.HasValue ? Model.TotalMeters.Value.ToString("0.00") : "0.00")
+            </span>
+        </div>
+    </div>
+
+    if (Model.Packages != null && Model.Packages.Any())
+    {
+        <div class="card">
+            <h5><i class="fas fa-boxes"></i> Package & Item Details</h5>
+            @foreach (var pkg in Model.Packages)
+            {
+                <div style="background:#F8FAFC; padding:12px; border-radius:8px; margin-bottom:10px;">
+                    <strong>@pkg.PackageName</strong> (Items: @pkg.ExpectedItems, Meters: @pkg.ExpectedMeters)
+                    @if (pkg.Items != null && pkg.Items.Any())
+                    {
+                        <table class="table table-sm" style="margin-top:6px;">
+                            <thead>
+                                <tr>
+                                    <th>Fabric</th>
+                                    <th>Color</th>
+                                    <th>Qty</th>
+                                    <th>Length</th>
+                                    <th>Total Meters</th>
+                                    <th>Unit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in pkg.Items)
+                                {
+                                    <tr>
+                                        <td>@item.FabricName</td>
+                                        <td>@item.ColorName</td>
+                                        <td>@item.ExpectedQuantity</td>
+                                        <td>@item.ExpectedLength</td>
+                                        <td>@item.ExpectedMeters</td>
+                                        <td>@item.UnitName</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <div class="card">
+        <h5><i class="fas fa-clipboard-check"></i> Verification Decision</h5>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Status, new { @class = "control-label" })
+            @Html.DropDownListFor(m => m.Status, (SelectList)ViewBag.StatusList, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Status)
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Remarks, new { @class = "control-label" })
+            @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control", rows = 3, placeholder = "Optional remarks" })
+        </div>
+        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Submit Verification</button>
+    </div>
+}
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    // Auto-hide alerts
+    setTimeout(function () { $('.toast-success, .toast-error').fadeOut(500); }, 5000);
+</script>

@@ -1,0 +1,1006 @@
+﻿@model GRNVerificationSystem.Models.PurchaseOrderDetailsVM
+
+@{
+    ViewBag.Title = "Purchase Order Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* ============================================================
+       CSS VARIABLES (Enterprise ERP Palette)
+       ============================================================ */
+    :root {
+        --primary: #0F766E;
+        --primary-light: #ECFDF5;
+        --primary-dark: #0D6D66;
+        --secondary: #1E3A8A;
+        --success: #16A34A;
+        --success-light: #DCFCE7;
+        --warning: #F59E0B;
+        --warning-light: #FEF3C7;
+        --danger: #DC2626;
+        --danger-light: #FEE2E2;
+        --info: #2563EB;
+        --info-light: #DBEAFE;
+        --gray-50: #F8FAFC;
+        --gray-100: #F1F5F9;
+        --gray-200: #E2E8F0;
+        --gray-300: #CBD5E1;
+        --gray-400: #94A3B8;
+        --gray-500: #64748B;
+        --gray-600: #475569;
+        --gray-700: #334155;
+        --gray-800: #1E293B;
+        --gray-900: #0F172A;
+        --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        --card-shadow-hover: 0 8px 28px rgba(15, 23, 42, 0.09);
+        --radius-card: 14px;
+        --radius-sm: 8px;
+        --radius-pill: 999px;
+        --transition: 0.25s ease;
+    }
+
+    /* ============================================================
+       PAGE BACKGROUND
+       ============================================================ */
+    body {
+        background-color: var(--gray-50);
+        font-family: var(--font-family);
+        color: var(--gray-800);
+    }
+
+    .container-fluid {
+        padding: 1.25rem 2rem;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    /* ============================================================
+       BREADCRUMB
+       ============================================================ */
+    .breadcrumb-enterprise {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--gray-400);
+        margin-bottom: 0.5rem;
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        flex-wrap: wrap;
+    }
+
+        .breadcrumb-enterprise a {
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+            .breadcrumb-enterprise a:hover {
+                color: var(--primary);
+            }
+
+        .breadcrumb-enterprise .separator {
+            color: var(--gray-300);
+            font-size: 0.5rem;
+        }
+
+        .breadcrumb-enterprise .current {
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+    /* ============================================================
+       PAGE HEADER
+       ============================================================ */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 0;
+    }
+
+    .page-header-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+        .page-header-left .header-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.4rem;
+            transition: background var(--transition), transform var(--transition);
+        }
+
+            .page-header-left .header-icon:hover {
+                background: #D1FAE5;
+                transform: scale(1.02);
+            }
+
+        .page-header-left .title-group h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .page-header-left .title-group .subtitle {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            font-weight: 400;
+            margin: 0;
+            display: block;
+        }
+
+    .page-header-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       BUTTONS (Header & Footer)
+       ============================================================ */
+    .btn-enterprise {
+        padding: 0.5rem 1.2rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        font-size: 0.8rem;
+        border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all var(--transition);
+        text-decoration: none;
+        cursor: pointer;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+
+        .btn-enterprise i {
+            font-size: 0.85rem;
+        }
+
+    .btn-outline-secondary-enterprise {
+        background: #ffffff;
+        border-color: var(--gray-200);
+        color: var(--gray-600);
+    }
+
+        .btn-outline-secondary-enterprise:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-300);
+            color: var(--gray-800);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            text-decoration: none;
+        }
+
+    .btn-primary-enterprise {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(15, 118, 110, 0.2);
+    }
+
+        .btn-primary-enterprise:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.3);
+            text-decoration: none;
+        }
+
+    .btn-disabled-enterprise {
+        background: var(--gray-100);
+        border-color: var(--gray-200);
+        color: var(--gray-400);
+        cursor: not-allowed;
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    /* ============================================================
+       STATUS BADGE
+       ============================================================ */
+    .status-badge-premium {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.3rem 1rem;
+        border-radius: var(--radius-pill);
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: var(--gray-100);
+        color: var(--gray-600);
+        letter-spacing: 0.01em;
+        transition: opacity var(--transition), transform var(--transition);
+    }
+
+        .status-badge-premium i {
+            font-size: 0.65rem;
+        }
+
+        .status-badge-premium:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        .status-badge-premium.approved {
+            background: var(--success-light);
+            color: #166534;
+        }
+
+        .status-badge-premium.pending {
+            background: var(--warning-light);
+            color: #92400E;
+        }
+
+        .status-badge-premium.rejected {
+            background: var(--danger-light);
+            color: #B91C1C;
+        }
+
+        .status-badge-premium.verified {
+            background: var(--info-light);
+            color: #1D4ED8;
+        }
+
+        .status-badge-premium.completed {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-badge-premium.cancelled {
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+    /* ============================================================
+       TOP SUMMARY PANEL (Compact)
+       ============================================================ */
+    .summary-panel {
+        background: #ffffff;
+        border-radius: var(--radius-card);
+        border-left: 4px solid var(--primary);
+        border-right: 1px solid var(--gray-200);
+        border-top: 1px solid var(--gray-200);
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: var(--card-shadow);
+        padding: 0.7rem 1.5rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem 1.5rem;
+        transition: box-shadow var(--transition), transform var(--transition);
+        min-height: 52px;
+    }
+
+        .summary-panel:hover {
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-1px);
+        }
+
+    .summary-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.78rem;
+        white-space: nowrap;
+    }
+
+        .summary-item .summary-icon {
+            color: var(--gray-400);
+            font-size: 0.7rem;
+            width: 1rem;
+            text-align: center;
+        }
+
+        .summary-item .summary-label {
+            color: var(--gray-500);
+            font-weight: 400;
+        }
+
+        .summary-item .summary-value {
+            color: var(--gray-800);
+            font-weight: 600;
+        }
+
+            .summary-item .summary-value.highlight {
+                color: var(--primary);
+            }
+
+    /* ============================================================
+       SECTION CARDS (with left border accent)
+       ============================================================ */
+    .section-card {
+        background: #ffffff;
+        border-radius: var(--radius-card);
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--gray-200);
+        border-left: 4px solid var(--primary);
+        padding: 1rem 1.5rem;
+        margin-bottom: 1rem;
+        transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+        .section-card:hover {
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-1px);
+        }
+
+        .section-card .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .section-card .section-title i {
+                color: var(--primary);
+                font-size: 0.8rem;
+                width: 1.1rem;
+            }
+
+    /* ============================================================
+       FIELD DISPLAY (Read-only Information) - Compact
+       ============================================================ */
+    .info-group {
+        margin-bottom: 0.5rem;
+    }
+
+        .info-group .info-label {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--gray-400);
+            margin-bottom: 0.05rem;
+        }
+
+            .info-group .info-label i {
+                margin-right: 4px;
+                color: var(--gray-400);
+                font-size: 0.6rem;
+                width: 0.9rem;
+                text-align: center;
+            }
+
+        .info-group .info-value {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            padding: 0.05rem 0;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+            .info-group .info-value .text-muted-light {
+                color: var(--gray-400);
+                font-weight: 400;
+            }
+
+            .info-group .info-value .highlight-value {
+                color: var(--primary);
+            }
+
+    /* ============================================================
+       REMARKS CARD (Full-width, light background)
+       ============================================================ */
+    .remarks-card {
+        background: #FAFCFE;
+        border-radius: var(--radius-card);
+        border: 1px solid var(--gray-200);
+        border-left: 4px solid var(--primary);
+        box-shadow: var(--card-shadow);
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.25rem;
+        min-height: 90px;
+        transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+        .remarks-card:hover {
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-1px);
+        }
+
+        .remarks-card .remarks-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .remarks-card .remarks-title i {
+                color: var(--primary);
+                font-size: 0.8rem;
+                width: 1.1rem;
+            }
+
+        .remarks-card .remarks-text {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            line-height: 1.5;
+            padding: 0.2rem 0;
+        }
+
+            .remarks-card .remarks-text .text-muted-light {
+                color: var(--gray-400);
+                font-weight: 400;
+            }
+
+    /* ============================================================
+       FOOTER ACTIONS
+       ============================================================ */
+    .footer-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 0.25rem;
+        padding-top: 0.25rem;
+    }
+
+    /* ============================================================
+       PRINT OPTIMIZATION
+       ============================================================ */
+    @@media print {
+        body {
+            background: #ffffff !important;
+            padding: 0.5in !important;
+        }
+
+        .container-fluid {
+            padding: 0 !important;
+            max-width: 100% !important;
+        }
+
+        .page-header-actions,
+        .btn-enterprise,
+        .footer-actions,
+        .breadcrumb-enterprise,
+        .no-print {
+            display: none !important;
+        }
+
+        .summary-panel,
+        .section-card,
+        .remarks-card {
+            box-shadow: none !important;
+            border: 1px solid #ddd !important;
+            border-left: 4px solid #0F766E !important;
+            page-break-inside: avoid;
+            transform: none !important;
+            background: #ffffff !important;
+        }
+
+        .summary-panel {
+            border-left: 4px solid #0F766E !important;
+        }
+
+        .status-badge-premium {
+            border: 1px solid #ddd !important;
+            background: #f5f5f5 !important;
+            color: #333 !important;
+        }
+
+            .status-badge-premium.approved {
+                background: #DCFCE7 !important;
+                color: #166534 !important;
+            }
+
+            .status-badge-premium.pending {
+                background: #FEF3C7 !important;
+                color: #92400E !important;
+            }
+
+            .status-badge-premium.rejected {
+                background: #FEE2E2 !important;
+                color: #B91C1C !important;
+            }
+
+        .section-card,
+        .remarks-card {
+            margin-bottom: 0.6rem !important;
+            padding: 0.6rem 1rem !important;
+        }
+
+        .summary-panel {
+            padding: 0.5rem 1rem !important;
+            margin-bottom: 0.8rem !important;
+        }
+
+        .info-group .info-value {
+            font-size: 0.85rem !important;
+        }
+
+        .remarks-card {
+            min-height: 60px !important;
+        }
+    }
+
+    /* ============================================================
+       RESPONSIVE DESIGN
+       ============================================================ */
+    @@media (max-width: 1200px) {
+        .container-fluid {
+            padding: 1.1rem 1.5rem;
+        }
+    }
+
+    @@media (max-width: 992px) {
+        .container-fluid {
+            padding: 0.9rem 1rem;
+        }
+
+        .page-header-left .title-group h1 {
+            font-size: 1.3rem;
+        }
+
+        .section-card {
+            padding: 0.9rem 1.1rem;
+        }
+
+        .summary-panel {
+            padding: 0.6rem 1rem;
+            gap: 0.5rem 1rem;
+            min-height: 46px;
+        }
+
+        .summary-item {
+            font-size: 0.75rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding: 0.7rem 0.7rem;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .page-header-left .header-icon {
+            width: 38px;
+            height: 38px;
+            font-size: 1.1rem;
+        }
+
+        .page-header-left .title-group h1 {
+            font-size: 1.15rem;
+        }
+
+        .page-header-left .title-group .subtitle {
+            font-size: 0.7rem;
+        }
+
+        .page-header-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .summary-panel {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem 1rem;
+            padding: 0.6rem 0.9rem;
+            min-height: 42px;
+        }
+
+        .summary-item {
+            font-size: 0.7rem;
+            gap: 0.3rem;
+        }
+
+            .summary-item .summary-icon {
+                font-size: 0.6rem;
+                width: 0.8rem;
+            }
+
+        .section-card {
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .remarks-card {
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 0.7rem;
+            min-height: 80px;
+        }
+
+        .info-group .info-value {
+            font-size: 0.82rem;
+        }
+
+        .btn-enterprise {
+            padding: 0.35rem 0.8rem;
+            font-size: 0.7rem;
+        }
+
+        .status-badge-premium {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.7rem;
+        }
+
+        .footer-actions {
+            justify-content: center;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .container-fluid {
+            padding: 0.5rem 0.3rem;
+        }
+
+        .section-card {
+            padding: 0.6rem 0.6rem;
+            border-radius: 12px;
+        }
+
+        .remarks-card {
+            padding: 0.6rem 0.6rem;
+            border-radius: 12px;
+            min-height: 70px;
+        }
+
+        .page-header-left .title-group h1 {
+            font-size: 0.95rem;
+        }
+
+        .page-header-left .header-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 0.85rem;
+        }
+
+        .summary-panel {
+            padding: 0.5rem 0.6rem;
+            gap: 0.2rem 0.6rem;
+            min-height: 38px;
+        }
+
+        .summary-item {
+            font-size: 0.65rem;
+            gap: 0.2rem;
+        }
+
+            .summary-item .summary-icon {
+                font-size: 0.55rem;
+                width: 0.7rem;
+            }
+
+            .summary-item .summary-label {
+                display: none;
+            }
+
+        .info-group .info-value {
+            font-size: 0.75rem;
+        }
+
+        .info-group .info-label {
+            font-size: 0.55rem;
+        }
+
+        .btn-enterprise {
+            padding: 0.25rem 0.6rem;
+            font-size: 0.6rem;
+            gap: 0.25rem;
+        }
+
+            .btn-enterprise i {
+                font-size: 0.65rem;
+            }
+
+        .status-badge-premium {
+            font-size: 0.6rem;
+            padding: 0.15rem 0.6rem;
+        }
+
+        .section-card .section-title {
+            font-size: 0.65rem;
+        }
+
+        .remarks-card .remarks-title {
+            font-size: 0.65rem;
+        }
+
+        .remarks-card .remarks-text {
+            font-size: 0.8rem;
+        }
+    }
+
+    /* ============================================================
+       UTILITY: No extra margin on last card
+       ============================================================ */
+    .section-card:last-child {
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- ==========================================================
+    BREADCRUMB
+    ========================================================== -->
+    <div class="breadcrumb-enterprise">
+        <a href="@Url.Action("Index", "Home")">Dashboard</a>
+        <span class="separator"><i class="fas fa-chevron-right"></i></span>
+        <a href="@Url.Action("Index", "PurchaseOrder")">Purchase Orders</a>
+        <span class="separator"><i class="fas fa-chevron-right"></i></span>
+        <span class="current">Purchase Order Details</span>
+    </div>
+
+    <!-- ==========================================================
+    PAGE HEADER
+    ========================================================== -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <div class="header-icon">
+                <i class="fas fa-file-invoice"></i>
+            </div>
+            <div class="title-group">
+                <h1>Purchase Order Details</h1>
+                <span class="subtitle"><i class="fas fa-circle" style="font-size:0.3rem; vertical-align:middle; color:var(--primary);"></i> Complete purchase order information</span>
+            </div>
+        </div>
+        <div class="page-header-actions">
+            <a href="@Url.Action("Index","PurchaseOrder")" class="btn-enterprise btn-outline-secondary-enterprise">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+            <a href="#" class="btn-enterprise btn-outline-secondary-enterprise" onclick="window.print(); return false;">
+                <i class="fas fa-print"></i> Print
+            </a>
+            <a href="#" class="btn-enterprise btn-outline-secondary-enterprise btn-disabled-enterprise" title="Coming Soon">
+                <i class="fas fa-file-pdf"></i> PDF
+            </a>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+    TOP SUMMARY PANEL
+    ========================================================== -->
+    <div class="summary-panel">
+        <div class="summary-item">
+            <span class="summary-icon"><i class="fas fa-hashtag"></i></span>
+            <span class="summary-label">PO</span>
+            <span class="summary-value highlight">@Model.PONumber</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-icon"><i class="fas fa-flag"></i></span>
+            <span class="summary-label">Status</span>
+            @{
+                string statusClass = "pending";
+                string statusIcon = "fa-clock";
+                if (!string.IsNullOrEmpty(Model.Status))
+                {
+                    var s = Model.Status.ToLowerInvariant();
+                    if (s.Contains("approve") || s.Contains("approved")) { statusClass = "approved"; statusIcon = "fa-check-circle"; }
+                    else if (s.Contains("pending")) { statusClass = "pending"; statusIcon = "fa-clock"; }
+                    else if (s.Contains("reject") || s.Contains("rejected")) { statusClass = "rejected"; statusIcon = "fa-times-circle"; }
+                    else if (s.Contains("verified")) { statusClass = "verified"; statusIcon = "fa-check-double"; }
+                    else if (s.Contains("complete") || s.Contains("completed")) { statusClass = "completed"; statusIcon = "fa-check"; }
+                    else if (s.Contains("cancel") || s.Contains("cancelled")) { statusClass = "cancelled"; statusIcon = "fa-ban"; }
+                }
+            }
+            <span class="status-badge-premium @statusClass">
+                <i class="fas @statusIcon"></i> @Model.Status
+            </span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-icon"><i class="fas fa-truck"></i></span>
+            <span class="summary-label">Supplier</span>
+            <span class="summary-value">@Model.SupplierName</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-icon"><i class="fas fa-user"></i></span>
+            <span class="summary-label">Customer</span>
+            <span class="summary-value">@Model.CustomerName</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-icon"><i class="fas fa-calendar-check"></i></span>
+            <span class="summary-label">Delivery</span>
+            <span class="summary-value">
+                @(Model.DeliveryDate.HasValue ? Model.DeliveryDate.Value.ToString("dd-MMM-yyyy") : "N/A")
+            </span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-icon"><i class="fas fa-boxes"></i></span>
+            <span class="summary-label">Packages</span>
+            <span class="summary-value">@Model.TotalPackages</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+    SECTION 1: GENERAL INFORMATION
+    ========================================================== -->
+    <div class="section-card">
+        <div class="section-title">
+            <i class="fas fa-info-circle"></i> General Information
+        </div>
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-hashtag"></i> PO Number</span>
+                    <span class="info-value"><span class="highlight-value">@Model.PONumber</span></span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-calendar-alt"></i> PO Date</span>
+                    <span class="info-value">@Model.PODate.ToString("dd-MMM-yyyy")</span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-flag"></i> Status</span>
+                    <span class="info-value">
+                        <span class="status-badge-premium @statusClass">
+                            <i class="fas @statusIcon"></i> @Model.Status
+                        </span>
+                    </span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-file-invoice"></i> Demand ID</span>
+                    <span class="info-value">@Model.DemandId</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+    SECTION 2: SUPPLIER & CUSTOMER
+    ========================================================== -->
+    <div class="section-card">
+        <div class="section-title">
+            <i class="fas fa-building"></i> Supplier &amp; Customer
+        </div>
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-truck"></i> Supplier</span>
+                    <span class="info-value"><span class="highlight-value">@Model.SupplierName</span></span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-user"></i> Customer</span>
+                    <span class="info-value"><span class="highlight-value">@Model.CustomerName</span></span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-receipt"></i> GRN No</span>
+                    <span class="info-value">@Model.GRNNo</span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-file-alt"></i> Bill No</span>
+                    <span class="info-value">@Model.BillNo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+    SECTION 3: LOGISTICS & FINANCIAL
+    ========================================================== -->
+    <div class="section-card">
+        <div class="section-title">
+            <i class="fas fa-shipping-fast"></i> Logistics &amp; Financial
+        </div>
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-boxes"></i> Total Packages</span>
+                    <span class="info-value"><span class="highlight-value">@Model.TotalPackages</span></span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-ruler"></i> Total Length</span>
+                    <span class="info-value">@Model.TotalLength.ToString("0.00")</span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-calendar-check"></i> Delivery Date</span>
+                    <span class="info-value">
+                        @{
+                            if (Model.DeliveryDate.HasValue)
+                            {
+                                @Model.DeliveryDate.Value.ToString("dd-MMM-yyyy")
+                            }
+                            else
+                            {
+                                <span class="text-muted-light">N/A</span>
+                            }
+                        }
+                    </span>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="info-group">
+                    <span class="info-label"><i class="fas fa-hand-holding-usd"></i> Payment Terms</span>
+                    <span class="info-value">@Model.PaymentTerms</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+    REMARKS CARD (Full-width, light background)
+    ========================================================== -->
+    <div class="remarks-card">
+        <div class="remarks-title">
+            <i class="fas fa-comment"></i> Remarks
+        </div>
+        <div class="remarks-text">
+            @{
+                if (string.IsNullOrEmpty(Model.Remarks))
+                {
+                    <span class="text-muted-light">No remarks</span>
+                }
+                else
+                {
+                    @Model.Remarks
+                }
+            }
+        </div>
+    </div>
+
+    <!-- ==========================================================
+    FOOTER ACTIONS
+    ========================================================== -->
+    <div class="footer-actions">
+        <a href="@Url.Action("Index","PurchaseOrder")" class="btn-enterprise btn-outline-secondary-enterprise">
+            <i class="fas fa-list"></i> PO List
+        </a>
+        <a href="#" class="btn-enterprise btn-outline-secondary-enterprise" onclick="window.print(); return false;">
+            <i class="fas fa-print"></i> Print
+        </a>
+        <a href="#" class="btn-enterprise btn-outline-secondary-enterprise btn-disabled-enterprise" title="Coming Soon">
+            <i class="fas fa-file-pdf"></i> PDF
+        </a>
+        <a href="@Url.Action("Index","PurchaseOrder")" class="btn-enterprise btn-primary-enterprise">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+</div>

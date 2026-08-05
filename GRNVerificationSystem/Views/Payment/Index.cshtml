@@ -1,0 +1,231 @@
+﻿@model IEnumerable<DatabaseLayer.payment_master>
+
+@{
+    ViewBag.Title = "Payment Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2 class="text-primary">
+            <i class="fas fa-money-check-alt me-2"></i>
+            Payment Management
+        </h2>
+
+        <input type="text"
+               id="searchInput"
+               class="form-control"
+               placeholder="Search..."
+               style="width:250px;" />
+
+    </div>
+
+
+    <!-- Success -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+
+            <i class="fas fa-check-circle"></i>
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- Error -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+
+            <i class="fas fa-times-circle"></i>
+            @TempData["ErrorMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-striped"
+                       id="paymentTable">
+
+                    <thead class="table-primary">
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Payment No</th>
+                            <th>Bill No</th>
+                            <th>Customer</th>
+                            <th>Supplier</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Mode</th>
+                            <th>Status</th>
+                            <th width="130">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @{
+                            int sr = 1;
+                        }
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>@sr</td>
+
+                                    <td>@item.PaymentNo</td>
+
+                                    <td>
+                                        @(item.bill_master != null
+                                            ? item.bill_master.BillNo
+                                            : "N/A")
+                                    </td>
+
+                                    <td>
+                                        @(item.bill_master != null &&
+                                          item.bill_master.customer_master != null
+                                            ? item.bill_master.customer_master.CustomerName
+                                            : "N/A")
+                                    </td>
+
+                                    <td>
+                                        @(item.bill_master != null &&
+                                          item.bill_master.supplier_master != null
+                                            ? item.bill_master.supplier_master.SupplierName
+                                            : "N/A")
+                                    </td>
+
+                                    <td>
+                                        @(item.PaymentDate.HasValue
+                                            ? item.PaymentDate.Value.ToString("dd-MMM-yyyy")
+                                            : "")
+                                    </td>
+
+                                    <td>
+                                        @item.PaymentAmount.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @item.PaymentMode
+                                    </td>
+                                    <td>@item.PaymentId</td>
+                                    <td>
+
+                                        @if (item.Status == "Paid")
+                                        {
+                                            <span class="badge bg-success">
+                                                Paid
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        <a href="@Url.Action("Details",
+                                                "Payment",
+                                                new { id = item.PaymentId })"
+                                           class="btn btn-info btn-sm">
+
+                                            <i class="fas fa-eye"></i>
+                                            View
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                                sr++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="10"
+                                    class="text-center text-muted py-4">
+
+                                    <i class="fas fa-inbox fa-2x mb-2"></i>
+                                    <br />
+
+                                    No Payment Records Found.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts{
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#searchInput").keyup(function () {
+
+                var value = $(this).val().toLowerCase();
+
+                $("#paymentTable tbody tr").filter(function () {
+
+                    $(this).toggle(
+                        $(this).text()
+                            .toLowerCase()
+                            .indexOf(value) > -1
+                    );
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+}

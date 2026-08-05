@@ -44,13 +44,52 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="EPPlus, Version=8.6.3.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.8.6.3\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=8.6.2.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.8.6.2\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.6, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.6\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.1.7.3\lib\net461\Rotativa.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.4, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.8.0.4\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -95,35 +134,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\Images\login-bg.jpg" />
     <Content Include="Global.asax" />
-    <Content Include="wwwroot\VueApp\assets\img\angular.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\bootstrap.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\component-btn-pink.png" />
-    <Content Include="wwwroot\VueApp\assets\img\component-btn.png" />
-    <Content Include="wwwroot\VueApp\assets\img\component-info-2.png" />
-    <Content Include="wwwroot\VueApp\assets\img\component-info-card.png" />
-    <Content Include="wwwroot\VueApp\assets\img\component-menu.png" />
-    <Content Include="wwwroot\VueApp\assets\img\component-profile-card.png" />
-    <Content Include="wwwroot\VueApp\assets\img\documentation.png" />
-    <Content Include="wwwroot\VueApp\assets\img\github.svg" />
-    <Content Include="wwwroot\VueApp\assets\img\google.svg" />
-    <Content Include="wwwroot\VueApp\assets\img\ill_header.png" />
-    <Content Include="wwwroot\VueApp\assets\img\landing.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\login.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\pattern_vue.png" />
-    <Content Include="wwwroot\VueApp\assets\img\profile.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\react.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\register_bg_2.png" />
-    <Content Include="wwwroot\VueApp\assets\img\sketch.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\team-1-800x800.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\team-1-800x8000.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\team-2-800x800.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\team-3-800x800.jpg" />
-    <Content Include="wwwroot\VueApp\assets\img\team-4-470x470.png" />
-    <Content Include="wwwroot\VueApp\assets\img\vue.jpg" />
-    <Content Include="wwwroot\VueApp\assets\styles\index.css" />
-    <Content Include="wwwroot\VueApp\assets\styles\tailwind.css" />
-    <Content Include="wwwroot\VueApp\main.js" />
+    <Content Include="Rotativa\help-wkhtmltoimage.txt" />
+    <Content Include="Rotativa\help-wkhtmltopdf.txt" />
+    <Content Include="Rotativa\wkhtmltoimage.exe" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -136,6 +152,10 @@
     <Compile Include="Controllers\GateEntryController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\PackageTypeController.cs" />
+    <Compile Include="Controllers\PaymentController.cs" />
+    <Compile Include="Controllers\ProductionDemandController.cs" />
+    <Compile Include="Controllers\PurchaseApprovalController.cs" />
+    <Compile Include="Controllers\PurchaseOrderController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\RoleController.cs" />
     <Compile Include="Controllers\SupplierController.cs" />
@@ -143,35 +163,46 @@
     <Compile Include="Controllers\UserController.cs" />
     <Compile Include="Controllers\VerificationController.cs" />
     <Compile Include="Controllers\VerificationHistoryController.cs" />
-    <Compile Include="Controllers\VerificationItemController.cs" />
-    <Compile Include="Controllers\VerificationPackageController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\BillMV.cs" />
     <Compile Include="Models\ColorMV.cs" />
     <Compile Include="Models\CustomerMV.cs" />
     <Compile Include="Models\DashboardMV.cs" />
     <Compile Include="Models\FabricMV.cs" />
     <Compile Include="Models\ForgotPasswordMV.cs" />
+    <Compile Include="Models\GateEntryItemMV.cs" />
+    <Compile Include="Models\GateEntryListMV.cs" />
+    <Compile Include="Models\GateEntryMV.cs" />
+    <Compile Include="Models\GateEntryPackageMV.cs" />
+    <Compile Include="Models\GateItemMV.cs" />
+    <Compile Include="Models\GatePackageMV.cs" />
     <Compile Include="Models\GRNItemMV.cs" />
     <Compile Include="Models\GRNMV.cs" />
     <Compile Include="Models\GRNPackageMV.cs" />
     <Compile Include="Models\LoginMV.cs" />
     <Compile Include="Models\PackageTypeMV.cs" />
+    <Compile Include="Models\PendingGateEntryMV.cs" />
+    <Compile Include="Models\ProductionDemandCreateVM.cs" />
+    <Compile Include="Models\ProductionDemandListVM.cs" />
+    <Compile Include="Models\PurchaseOrderApprovalVM.cs" />
+    <Compile Include="Models\PurchaseOrderCreateVM.cs" />
+    <Compile Include="Models\PurchaseOrderDetailsVM.cs" />
+    <Compile Include="Models\PurchaseOrderListVM.cs" />
     <Compile Include="Models\ReportMV.cs" />
     <Compile Include="Models\RoleMV.cs" />
+    <Compile Include="Models\SessionItemMV.cs" />
     <Compile Include="Models\SupplierMV.cs" />
     <Compile Include="Models\UnitMV.cs" />
     <Compile Include="Models\UserMV.cs" />
+    <Compile Include="Models\VerificationDetailMV.cs" />
     <Compile Include="Models\VerificationHistoryMV.cs" />
-    <Compile Include="Models\VerificationItemMV.cs" />
     <Compile Include="Models\VerificationMV.cs" />
-    <Compile Include="Models\VerificationPackageMV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\web.config" />
+    <Content Include="App_Browsers\qt.browser" />
     <None Include="packages.config" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\_ViewStart.cshtml" />
@@ -224,66 +255,35 @@
     <Content Include="Views\GateEntry\Delete.cshtml" />
     <Content Include="Views\GateEntry\Details.cshtml" />
     <Content Include="Views\Verification\Index.cshtml" />
-    <Content Include="Views\Verification\Create.cshtml" />
     <Content Include="Views\Verification\Edit.cshtml" />
     <Content Include="Views\Verification\Details.cshtml" />
     <Content Include="Views\Verification\Delete.cshtml" />
-    <Content Include="Views\VerificationPackage\Index.cshtml" />
-    <Content Include="Views\VerificationPackage\Create.cshtml" />
-    <Content Include="Views\VerificationPackage\Edit.cshtml" />
-    <Content Include="Views\VerificationPackage\Details.cshtml" />
-    <Content Include="Views\VerificationPackage\Delete.cshtml" />
-    <Content Include="Views\VerificationItem\Index.cshtml" />
-    <Content Include="Views\VerificationItem\Create.cshtml" />
-    <Content Include="Views\VerificationItem\Edit.cshtml" />
-    <Content Include="Views\VerificationItem\Details.cshtml" />
-    <Content Include="Views\VerificationItem\Delete.cshtml" />
     <Content Include="Views\VerificationHistory\Index.cshtml" />
     <Content Include="Views\VerificationHistory\Details.cshtml" />
     <Content Include="Views\VerificationHistory\Delete.cshtml" />
-    <Content Include="Views\User\UserProfile.cshtml" />
     <Content Include="Views\User\ChangePassword.cshtml" />
     <Content Include="Views\Report\Index.cshtml" />
     <Content Include="Views\Report\UserReport.cshtml" />
+    <Content Include="Views\GateEntry\CreateGRN.cshtml" />
+    <Content Include="Views\Verification\Create.cshtml" />
+    <Content Include="Views\ProductionDemand\Index.cshtml" />
+    <Content Include="Views\ProductionDemand\Create.cshtml" />
+    <Content Include="Views\PurchaseOrder\Index.cshtml" />
+    <Content Include="Views\PurchaseOrder\Create.cshtml" />
+    <Content Include="Views\PurchaseOrder\Details.cshtml" />
+    <Content Include="Views\PurchaseApproval\Index.cshtml" />
     <Content Include="Views\Bill\Index.cshtml" />
-    <Content Include="Views\Bill\Create.cshtml" />
-    <Content Include="Views\Bill\Edit.cshtml" />
     <Content Include="Views\Bill\Details.cshtml" />
-    <Content Include="Views\Bill\Delete.cshtml" />
-    <Content Include="wwwroot\VueApp\App.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardBarChart.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardLineChart.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardPageVisits.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardProfile.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardSettings.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardSocialTraffic.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardStats.vue" />
-    <Content Include="wwwroot\VueApp\components\Cards\CardTable.vue" />
-    <Content Include="wwwroot\VueApp\components\Dropdowns\IndexDropdown.vue" />
-    <Content Include="wwwroot\VueApp\components\Dropdowns\NotificationDropdown.vue" />
-    <Content Include="wwwroot\VueApp\components\Dropdowns\PagesDropdown.vue" />
-    <Content Include="wwwroot\VueApp\components\Dropdowns\TableDropdown.vue" />
-    <Content Include="wwwroot\VueApp\components\Dropdowns\UserDropdown.vue" />
-    <Content Include="wwwroot\VueApp\components\Footers\Footer.vue" />
-    <Content Include="wwwroot\VueApp\components\Footers\FooterAdmin.vue" />
-    <Content Include="wwwroot\VueApp\components\Footers\FooterSmall.vue" />
-    <Content Include="wwwroot\VueApp\components\Headers\HeaderStats.vue" />
-    <Content Include="wwwroot\VueApp\components\Maps\MapExample.vue" />
-    <Content Include="wwwroot\VueApp\components\Navbars\AdminNavbar.vue" />
-    <Content Include="wwwroot\VueApp\components\Navbars\AuthNavbar.vue" />
-    <Content Include="wwwroot\VueApp\components\Navbars\IndexNavbar.vue" />
-    <Content Include="wwwroot\VueApp\components\Sidebar\Sidebar.vue" />
-    <Content Include="wwwroot\VueApp\layouts\Admin.vue" />
-    <Content Include="wwwroot\VueApp\layouts\Auth.vue" />
-    <Content Include="wwwroot\VueApp\views\admin\Dashboard.vue" />
-    <Content Include="wwwroot\VueApp\views\admin\Maps.vue" />
-    <Content Include="wwwroot\VueApp\views\admin\Settings.vue" />
-    <Content Include="wwwroot\VueApp\views\admin\Tables.vue" />
-    <Content Include="wwwroot\VueApp\views\auth\Login.vue" />
-    <Content Include="wwwroot\VueApp\views\auth\Register.vue" />
-    <Content Include="wwwroot\VueApp\views\Index.vue" />
-    <Content Include="wwwroot\VueApp\views\Landing.vue" />
-    <Content Include="wwwroot\VueApp\views\Profile.vue" />
+    <Content Include="Views\Payment\Index.cshtml" />
+    <Content Include="Views\Payment\Create.cshtml" />
+    <Content Include="Views\Payment\Details.cshtml" />
+    <Content Include="Views\Report\PaymentReport.cshtml" />
+    <Content Include="Views\Report\BillReport.cshtml" />
+    <Content Include="Views\Report\GateEntryReport.cshtml" />
+    <Content Include="Views\Report\VerificationReport.cshtml" />
+    <Content Include="Views\Report\ProductionDemandReport.cshtml" />
+    <Content Include="Views\Report\PurchaseOrderReport.cshtml" />
+    <Content Include="Views\User\UserProfile.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

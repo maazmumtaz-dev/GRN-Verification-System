@@ -1,0 +1,172 @@
+﻿@model GRNVerificationSystem.Models.PurchaseOrderCreateVM
+
+@{
+    ViewBag.Title = "Create Purchase Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <h2 class="text-primary mb-4"><i class="fas fa-file-invoice-plus me-2"></i>Create Purchase Order</h2>
+
+    @using (Html.BeginForm("Create", "PurchaseOrder", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.DemandId)
+        @Html.HiddenFor(m => m.SupplierId)
+
+        <!-- Alerts -->
+        if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Validation summary -->
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="row">
+            <!-- Section 1: Production Demand -->
+            <div class="col-md-6 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <i class="fas fa-clipboard-list me-2"></i> Production Demand Information
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Demand ID</label>
+                            <p class="form-control-plaintext">@Model.DemandId</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Demand Date</label>
+                            <p class="form-control-plaintext">@Model.DemandDate.ToString("dd-MMM-yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: GRN Information -->
+            <div class="col-md-6 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-secondary text-white">
+                        <i class="fas fa-truck me-2"></i> GRN Information
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">GRN No</label>
+                                <p class="form-control-plaintext">@Model.GRNNo</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Bill No</label>
+                                <p class="form-control-plaintext">@Model.BillNo</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Supplier</label>
+                                <p class="form-control-plaintext">@Model.SupplierName</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Customer</label>
+                                <p class="form-control-plaintext">@Model.CustomerName</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Total Packages</label>
+                                <p class="form-control-plaintext">@Model.TotalPackages</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Total Length</label>
+                                <p class="form-control-plaintext">@Model.TotalLength.ToString("0.00")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Purchase Order Information -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-edit me-2"></i> Purchase Order Information
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        @Html.LabelFor(m => m.PONumber, new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(m => m.PONumber, new { @class = "form-control", placeholder = "e.g. PO-2026-0001" })
+                        @Html.ValidationMessageFor(m => m.PONumber, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        @Html.LabelFor(m => m.PODate, new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(m => m.PODate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                        @Html.ValidationMessageFor(m => m.PODate, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        @Html.LabelFor(m => m.DeliveryDate, new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(m => m.DeliveryDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                        @Html.ValidationMessageFor(m => m.DeliveryDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.PaymentTerms, new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(m => m.PaymentTerms, new { @class = "form-control", placeholder = "e.g. Net 30" })
+                        @Html.ValidationMessageFor(m => m.PaymentTerms, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.Status, new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(m => m.Status,
+                            new SelectList(new[] { "Pending", "Approved", "Completed", "Cancelled" }),
+                            new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Remarks, new { @class = "form-label fw-bold" })
+                    @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control", rows = 3, placeholder = "Additional remarks..." })
+                    @Html.ValidationMessageFor(m => m.Remarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index", "PurchaseOrder")" class="btn btn-secondary me-2">
+                    <i class="fas fa-arrow-left me-1"></i> Back
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-1"></i> Save Purchase Order
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@section scripts {
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        // Enable Bootstrap validation
+        (function () {
+            'use strict';
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+}

@@ -35,20 +35,20 @@ namespace GRNVerificationSystem.Controllers
         }
 
 
-
-
-        //==========================
-        // CREATE GET
-        //==========================
-
         [HttpGet]
-        public ActionResult Create()
+        public ActionResult Create(string name = "", string phone = "", string address = "", bool? status = null)
         {
-            return View();
+            SupplierMV model = new SupplierMV();
+
+            model.SupplierName = name;
+            model.Phone = phone;
+            model.Address = address;
+
+            if (status.HasValue)
+                model.Status = status;
+
+            return View(model);
         }
-
-
-
 
 
         //==========================
@@ -73,11 +73,9 @@ namespace GRNVerificationSystem.Controllers
 
 
                 db.supplier_master.Add(obj);
-
                 db.SaveChanges();
 
-
-                return RedirectToAction("Index");
+                return RedirectToAction("Create", "Customer");
 
             }
 
@@ -197,6 +195,19 @@ namespace GRNVerificationSystem.Controllers
 
             return View(model);
 
+        }
+        [HttpPost]
+        public ActionResult OpenFromCustomer(CustomerMV model)
+        {
+            Session["CustomerData"] = model;
+
+            return RedirectToAction("Create", new
+            {
+                name = model.CustomerName,
+                phone = model.Phone,
+                address = model.Address,
+                status = model.Status
+            });
         }
 
 

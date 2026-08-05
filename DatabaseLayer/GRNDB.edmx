@@ -92,6 +92,18 @@
           <Property Name="DefectName" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="Status" Type="bit" />
         </EntityType>
+        <EntityType Name="employee_master">
+          <Key>
+            <PropertyRef Name="employee_id" />
+          </Key>
+          <Property Name="employee_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="employee_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="employee_code" Type="nvarchar" MaxLength="50" />
+          <Property Name="designation" Type="nvarchar" MaxLength="100" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="is_active" Type="bit" />
+          <Property Name="created_date" Type="datetime" />
+        </EntityType>
         <EntityType Name="fabric_master">
           <Key>
             <PropertyRef Name="FabricId" />
@@ -100,6 +112,56 @@
           <Property Name="FabricCode" Type="nvarchar" MaxLength="30" />
           <Property Name="FabricName" Type="nvarchar" MaxLength="150" Nullable="false" />
           <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="gate_entry_items">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GateEntryId" Type="int" Nullable="false" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
+          <Property Name="ColorId" Type="int" />
+          <Property Name="UnitId" Type="int" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="PackageId" Type="int" />
+          <Property Name="FabricId" Type="int" />
+          <Property Name="Length" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="gate_entry_master">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GateEntryNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CustomerId" Type="int" />
+          <Property Name="EntryDate" Type="datetime" />
+          <Property Name="VehicleNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="EntryType" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="GatePassNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="BillNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="TotalQuantity" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DriverName" Type="nvarchar" MaxLength="100" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="Remarks" Type="nvarchar" MaxLength="500" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="DriverPhone" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="gate_entry_package">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GateEntryId" Type="int" Nullable="false" />
+          <Property Name="PackageTypeId" Type="int" Nullable="false" />
+          <Property Name="PackageName" Type="nvarchar" MaxLength="100" />
+          <Property Name="TotalItems" Type="int" />
+          <Property Name="SequenceNo" Type="int" />
+          <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="grn_item">
           <Key>
@@ -121,7 +183,7 @@
             <PropertyRef Name="GrnId" />
           </Key>
           <Property Name="GrnId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="GrnNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GrnNo" Type="nvarchar" MaxLength="50" />
           <Property Name="BillNo" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="GateNo" Type="nvarchar" MaxLength="50" />
           <Property Name="CustomerId" Type="int" Nullable="false" />
@@ -131,11 +193,12 @@
           <Property Name="VehicleNo" Type="nvarchar" MaxLength="30" />
           <Property Name="TotalMeters" Type="decimal" Precision="18" Scale="2" />
           <Property Name="UnitId" Type="int" />
-          <Property Name="EntryDate" Type="date" />
+          <Property Name="EntryDate" Type="datetime" />
           <Property Name="EntryTime" Type="time" Precision="7" />
-          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
           <Property Name="CreatedBy" Type="int" />
           <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="GateEntryId" Type="int" />
         </EntityType>
         <EntityType Name="grn_package">
           <Key>
@@ -151,6 +214,28 @@
           <Property Name="Status" Type="nvarchar" MaxLength="20" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
+        <EntityType Name="inventory_master">
+          <Key>
+            <PropertyRef Name="inventory_id" />
+          </Key>
+          <Property Name="inventory_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="product_id" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="unit" Type="nvarchar" MaxLength="50" />
+          <Property Name="location" Type="nvarchar" MaxLength="100" />
+          <Property Name="created_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="machine_master">
+          <Key>
+            <PropertyRef Name="machine_id" />
+          </Key>
+          <Property Name="machine_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="machine_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="machine_code" Type="nvarchar" MaxLength="50" />
+          <Property Name="machine_type" Type="nvarchar" MaxLength="100" />
+          <Property Name="is_active" Type="bit" />
+          <Property Name="created_date" Type="datetime" />
+        </EntityType>
         <EntityType Name="package_type_master">
           <Key>
             <PropertyRef Name="PackageTypeId" />
@@ -159,6 +244,93 @@
           <Property Name="PackageTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Status" Type="bit" />
         </EntityType>
+        <EntityType Name="payment_master">
+          <Key>
+            <PropertyRef Name="PaymentId" />
+          </Key>
+          <Property Name="PaymentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillId" Type="int" Nullable="false" />
+          <Property Name="PaymentNo" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PaymentDate" Type="datetime" />
+          <Property Name="PaymentAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PaymentMode" Type="varchar" MaxLength="50" />
+          <Property Name="ReferenceNo" Type="varchar" MaxLength="100" />
+          <Property Name="Remarks" Type="nvarchar" MaxLength="500" />
+          <Property Name="Status" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="product_master">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="product_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="product_code" Type="nvarchar" MaxLength="50" />
+          <Property Name="description" Type="nvarchar" MaxLength="255" />
+          <Property Name="is_active" Type="bit" />
+          <Property Name="created_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="production_order_master">
+          <Key>
+            <PropertyRef Name="production_order_id" />
+          </Key>
+          <Property Name="production_order_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_no" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="product_id" Type="int" Nullable="false" />
+          <Property Name="employee_id" Type="int" Nullable="false" />
+          <Property Name="machine_id" Type="int" Nullable="false" />
+          <Property Name="service_id" Type="int" />
+          <Property Name="quantity" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="production_date" Type="date" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" />
+          <Property Name="created_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ProductionDemandHeader">
+          <Key>
+            <PropertyRef Name="DemandId" />
+          </Key>
+          <Property Name="DemandId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DemandNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DemandDate" Type="datetime" Nullable="false" />
+          <Property Name="GrnId" Type="int" Nullable="false" />
+          <Property Name="Priority" Type="nvarchar" MaxLength="50" />
+          <Property Name="RequiredDeliveryDate" Type="datetime" />
+          <Property Name="ProductionType" Type="nvarchar" MaxLength="100" />
+          <Property Name="Department" Type="nvarchar" MaxLength="100" />
+          <Property Name="Remarks" Type="nvarchar(max)" />
+          <Property Name="CreatedBy" Type="int" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="PurchaseOrderApproval">
+          <Key>
+            <PropertyRef Name="ApprovalId" />
+          </Key>
+          <Property Name="ApprovalId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PurchaseOrderId" Type="int" Nullable="false" />
+          <Property Name="ApprovalStatus" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ApprovalRemarks" Type="nvarchar" MaxLength="500" />
+          <Property Name="ApprovedBy" Type="int" />
+          <Property Name="ApprovalDate" Type="datetime" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PurchaseOrderHeader">
+          <Key>
+            <PropertyRef Name="PurchaseOrderId" />
+          </Key>
+          <Property Name="PurchaseOrderId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PONumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="DemandId" Type="int" Nullable="false" />
+          <Property Name="PODate" Type="datetime" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="DeliveryDate" Type="datetime" />
+          <Property Name="PaymentTerms" Type="nvarchar" MaxLength="200" />
+          <Property Name="Remarks" Type="nvarchar" MaxLength="500" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
         <EntityType Name="roles">
           <Key>
             <PropertyRef Name="RoleId" />
@@ -166,6 +338,16 @@
           <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RoleName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="service_master">
+          <Key>
+            <PropertyRef Name="service_id" />
+          </Key>
+          <Property Name="service_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="service_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="255" />
+          <Property Name="is_active" Type="bit" />
+          <Property Name="created_date" Type="datetime" />
         </EntityType>
         <EntityType Name="supplier_master">
           <Key>
@@ -231,10 +413,10 @@
           </Key>
           <Property Name="VerificationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="GrnId" Type="int" Nullable="false" />
-          <Property Name="VerificationMode" Type="nvarchar" MaxLength="20" />
+          <Property Name="VerificationMode" Type="nvarchar" MaxLength="50" />
           <Property Name="VerifiedBy" Type="int" />
           <Property Name="VerifiedDate" Type="datetime" />
-          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="verification_package">
           <Key>
@@ -247,6 +429,30 @@
           <Property Name="VerifiedMeters" Type="decimal" Precision="18" Scale="2" />
           <Property Name="PackageStatus" Type="nvarchar" MaxLength="20" />
         </EntityType>
+        <Association Name="FK__gate_entr__Custo__04AFB25B">
+          <End Role="customer_master" Type="Self.customer_master" Multiplicity="0..1" />
+          <End Role="gate_entry_master" Type="Self.gate_entry_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customer_master">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="gate_entry_master">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PurchaseO__Deman__41B8C09B">
+          <End Role="ProductionDemandHeader" Type="Self.ProductionDemandHeader" Multiplicity="1" />
+          <End Role="PurchaseOrderHeader" Type="Self.PurchaseOrderHeader" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductionDemandHeader">
+              <PropertyRef Name="DemandId" />
+            </Principal>
+            <Dependent Role="PurchaseOrderHeader">
+              <PropertyRef Name="DemandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Attachment_GRN">
           <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
           <End Role="attachment_master" Type="Self.attachment_master" Multiplicity="*" />
@@ -367,6 +573,114 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_gate_entry_items_color_master">
+          <End Role="color_master" Type="Self.color_master" Multiplicity="0..1" />
+          <End Role="gate_entry_items" Type="Self.gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_items_fabric">
+          <End Role="fabric_master" Type="Self.fabric_master" Multiplicity="0..1" />
+          <End Role="gate_entry_items" Type="Self.gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_items_gate_entry_master">
+          <End Role="gate_entry_master" Type="Self.gate_entry_master" Multiplicity="1" />
+          <End Role="gate_entry_items" Type="Self.gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="gate_entry_master">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="GateEntryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_items_product_master">
+          <End Role="product_master" Type="Self.product_master" Multiplicity="1" />
+          <End Role="gate_entry_items" Type="Self.gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_master">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_items_unit_master">
+          <End Role="unit_master" Type="Self.unit_master" Multiplicity="0..1" />
+          <End Role="gate_entry_items" Type="Self.gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_master">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_master_supplier_master">
+          <End Role="supplier_master" Type="Self.supplier_master" Multiplicity="0..1" />
+          <End Role="gate_entry_master" Type="Self.gate_entry_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_master">
+              <PropertyRef Name="SupplierId" />
+            </Principal>
+            <Dependent Role="gate_entry_master">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_master_users">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="gate_entry_master" Type="Self.gate_entry_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="gate_entry_master">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_package_gateentry">
+          <End Role="gate_entry_master" Type="Self.gate_entry_master" Multiplicity="1" />
+          <End Role="gate_entry_package" Type="Self.gate_entry_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="gate_entry_master">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="gate_entry_package">
+              <PropertyRef Name="GateEntryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_package_type">
+          <End Role="package_type_master" Type="Self.package_type_master" Multiplicity="1" />
+          <End Role="gate_entry_package" Type="Self.gate_entry_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="package_type_master">
+              <PropertyRef Name="PackageTypeId" />
+            </Principal>
+            <Dependent Role="gate_entry_package">
+              <PropertyRef Name="PackageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_GRN_Customer">
           <End Role="customer_master" Type="Self.customer_master" Multiplicity="1" />
           <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
@@ -427,6 +741,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_grn_master_gate_entry_master">
+          <End Role="gate_entry_master" Type="Self.gate_entry_master" Multiplicity="0..1" />
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="gate_entry_master">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="GateEntryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_GRN_Supplier">
           <End Role="supplier_master" Type="Self.supplier_master" Multiplicity="0..1" />
           <End Role="grn_master" Type="Self.grn_master" Multiplicity="*" />
@@ -484,6 +810,102 @@
             </Principal>
             <Dependent Role="grn_package">
               <PropertyRef Name="PackageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_inventory_product">
+          <End Role="product_master" Type="Self.product_master" Multiplicity="1" />
+          <End Role="inventory_master" Type="Self.inventory_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_master">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="inventory_master">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_payment_master_bill">
+          <End Role="bill_master" Type="Self.bill_master" Multiplicity="1" />
+          <End Role="payment_master" Type="Self.payment_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="bill_master">
+              <PropertyRef Name="BillId" />
+            </Principal>
+            <Dependent Role="payment_master">
+              <PropertyRef Name="BillId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_po_employee">
+          <End Role="employee_master" Type="Self.employee_master" Multiplicity="1" />
+          <End Role="production_order_master" Type="Self.production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee_master">
+              <PropertyRef Name="employee_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_po_machine">
+          <End Role="machine_master" Type="Self.machine_master" Multiplicity="1" />
+          <End Role="production_order_master" Type="Self.production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="machine_master">
+              <PropertyRef Name="machine_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="machine_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_po_product">
+          <End Role="product_master" Type="Self.product_master" Multiplicity="1" />
+          <End Role="production_order_master" Type="Self.production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_master">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_po_service">
+          <End Role="service_master" Type="Self.service_master" Multiplicity="0..1" />
+          <End Role="production_order_master" Type="Self.production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="service_master">
+              <PropertyRef Name="service_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionDemandHeader_grn_master">
+          <End Role="grn_master" Type="Self.grn_master" Multiplicity="1" />
+          <End Role="ProductionDemandHeader" Type="Self.ProductionDemandHeader" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="ProductionDemandHeader">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseOrderApproval_PurchaseOrder">
+          <End Role="PurchaseOrderHeader" Type="Self.PurchaseOrderHeader" Multiplicity="1" />
+          <End Role="PurchaseOrderApproval" Type="Self.PurchaseOrderApproval" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PurchaseOrderHeader">
+              <PropertyRef Name="PurchaseOrderId" />
+            </Principal>
+            <Dependent Role="PurchaseOrderApproval">
+              <PropertyRef Name="PurchaseOrderId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -664,12 +1086,25 @@
           <EntitySet Name="color_master" EntityType="Self.color_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="customer_master" EntityType="Self.customer_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="defect_master" EntityType="Self.defect_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="employee_master" EntityType="Self.employee_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="fabric_master" EntityType="Self.fabric_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="gate_entry_items" EntityType="Self.gate_entry_items" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="gate_entry_master" EntityType="Self.gate_entry_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="gate_entry_package" EntityType="Self.gate_entry_package" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="grn_item" EntityType="Self.grn_item" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="grn_master" EntityType="Self.grn_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="grn_package" EntityType="Self.grn_package" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="inventory_master" EntityType="Self.inventory_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="machine_master" EntityType="Self.machine_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="package_type_master" EntityType="Self.package_type_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="payment_master" EntityType="Self.payment_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="product_master" EntityType="Self.product_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="production_order_master" EntityType="Self.production_order_master" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductionDemandHeader" EntityType="Self.ProductionDemandHeader" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PurchaseOrderApproval" EntityType="Self.PurchaseOrderApproval" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PurchaseOrderHeader" EntityType="Self.PurchaseOrderHeader" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="roles" EntityType="Self.roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="service_master" EntityType="Self.service_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="supplier_master" EntityType="Self.supplier_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="unit_master" EntityType="Self.unit_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
@@ -677,6 +1112,14 @@
           <EntitySet Name="verification_item" EntityType="Self.verification_item" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="verification_master" EntityType="Self.verification_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="verification_package" EntityType="Self.verification_package" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__gate_entr__Custo__04AFB25B" Association="Self.FK__gate_entr__Custo__04AFB25B">
+            <End Role="customer_master" EntitySet="customer_master" />
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PurchaseO__Deman__41B8C09B" Association="Self.FK__PurchaseO__Deman__41B8C09B">
+            <End Role="ProductionDemandHeader" EntitySet="ProductionDemandHeader" />
+            <End Role="PurchaseOrderHeader" EntitySet="PurchaseOrderHeader" />
+          </AssociationSet>
           <AssociationSet Name="FK_Attachment_GRN" Association="Self.FK_Attachment_GRN">
             <End Role="grn_master" EntitySet="grn_master" />
             <End Role="attachment_master" EntitySet="attachment_master" />
@@ -717,6 +1160,42 @@
             <End Role="package_type_master" EntitySet="package_type_master" />
             <End Role="bill_package" EntitySet="bill_package" />
           </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_color_master" Association="Self.FK_gate_entry_items_color_master">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_fabric" Association="Self.FK_gate_entry_items_fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_gate_entry_master" Association="Self.FK_gate_entry_items_gate_entry_master">
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_product_master" Association="Self.FK_gate_entry_items_product_master">
+            <End Role="product_master" EntitySet="product_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_unit_master" Association="Self.FK_gate_entry_items_unit_master">
+            <End Role="unit_master" EntitySet="unit_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_master_supplier_master" Association="Self.FK_gate_entry_master_supplier_master">
+            <End Role="supplier_master" EntitySet="supplier_master" />
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_master_users" Association="Self.FK_gate_entry_master_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_package_gateentry" Association="Self.FK_gate_package_gateentry">
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+            <End Role="gate_entry_package" EntitySet="gate_entry_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_package_type" Association="Self.FK_gate_package_type">
+            <End Role="package_type_master" EntitySet="package_type_master" />
+            <End Role="gate_entry_package" EntitySet="gate_entry_package" />
+          </AssociationSet>
           <AssociationSet Name="FK_GRN_Customer" Association="Self.FK_GRN_Customer">
             <End Role="customer_master" EntitySet="customer_master" />
             <End Role="grn_master" EntitySet="grn_master" />
@@ -737,6 +1216,10 @@
             <End Role="unit_master" EntitySet="unit_master" />
             <End Role="grn_item" EntitySet="grn_item" />
           </AssociationSet>
+          <AssociationSet Name="FK_grn_master_gate_entry_master" Association="Self.FK_grn_master_gate_entry_master">
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
           <AssociationSet Name="FK_GRN_Supplier" Association="Self.FK_GRN_Supplier">
             <End Role="supplier_master" EntitySet="supplier_master" />
             <End Role="grn_master" EntitySet="grn_master" />
@@ -756,6 +1239,38 @@
           <AssociationSet Name="FK_GRNPackage_PackageType" Association="Self.FK_GRNPackage_PackageType">
             <End Role="package_type_master" EntitySet="package_type_master" />
             <End Role="grn_package" EntitySet="grn_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_inventory_product" Association="Self.FK_inventory_product">
+            <End Role="product_master" EntitySet="product_master" />
+            <End Role="inventory_master" EntitySet="inventory_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_payment_master_bill" Association="Self.FK_payment_master_bill">
+            <End Role="bill_master" EntitySet="bill_master" />
+            <End Role="payment_master" EntitySet="payment_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_po_employee" Association="Self.FK_po_employee">
+            <End Role="employee_master" EntitySet="employee_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_po_machine" Association="Self.FK_po_machine">
+            <End Role="machine_master" EntitySet="machine_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_po_product" Association="Self.FK_po_product">
+            <End Role="product_master" EntitySet="product_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_po_service" Association="Self.FK_po_service">
+            <End Role="service_master" EntitySet="service_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionDemandHeader_grn_master" Association="Self.FK_ProductionDemandHeader_grn_master">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="ProductionDemandHeader" EntitySet="ProductionDemandHeader" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseOrderApproval_PurchaseOrder" Association="Self.FK_PurchaseOrderApproval_PurchaseOrder">
+            <End Role="PurchaseOrderHeader" EntitySet="PurchaseOrderHeader" />
+            <End Role="PurchaseOrderApproval" EntitySet="PurchaseOrderApproval" />
           </AssociationSet>
           <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
             <End Role="roles" EntitySet="roles" />
@@ -875,6 +1390,7 @@
           <NavigationProperty Name="customer_master" Relationship="Self.FK_BillMaster_Customer" FromRole="bill_master" ToRole="customer_master" />
           <NavigationProperty Name="supplier_master" Relationship="Self.FK_BillMaster_Supplier" FromRole="bill_master" ToRole="supplier_master" />
           <NavigationProperty Name="bill_package" Relationship="Self.FK_BillPackage_Bill" FromRole="bill_master" ToRole="bill_package" />
+          <NavigationProperty Name="payment_master" Relationship="GRN_Verification_DBModel.FK_payment_master_bill" FromRole="bill_master" ToRole="payment_master" />
         </EntityType>
         <EntityType Name="bill_package">
           <Key>
@@ -902,6 +1418,7 @@
           <NavigationProperty Name="verification_history1" Relationship="Self.FK_VerificationHistory_OldColor" FromRole="color_master" ToRole="verification_history" />
           <NavigationProperty Name="verification_item" Relationship="Self.FK_VerificationItem_Color" FromRole="color_master" ToRole="verification_item" />
           <NavigationProperty Name="grn_item" Relationship="GRN_Verification_DBModel.FK_grn_item_color" FromRole="color_master" ToRole="grn_item" />
+          <NavigationProperty Name="gate_entry_items" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_color_master" FromRole="color_master" ToRole="gate_entry_items" />
         </EntityType>
         <EntityType Name="customer_master">
           <Key>
@@ -915,6 +1432,7 @@
           <Property Name="Status" Type="Boolean" />
           <NavigationProperty Name="bill_master" Relationship="Self.FK_BillMaster_Customer" FromRole="customer_master" ToRole="bill_master" />
           <NavigationProperty Name="grn_master" Relationship="Self.FK_GRN_Customer" FromRole="customer_master" ToRole="grn_master" />
+          <NavigationProperty Name="gate_entry_master" Relationship="GRN_Verification_DBModel.FK__gate_entr__Custo__04AFB25B" FromRole="customer_master" ToRole="gate_entry_master" />
         </EntityType>
         <EntityType Name="defect_master">
           <Key>
@@ -938,13 +1456,14 @@
           <NavigationProperty Name="verification_history1" Relationship="Self.FK_VerificationHistory_OldFabric" FromRole="fabric_master" ToRole="verification_history" />
           <NavigationProperty Name="verification_item" Relationship="Self.FK_VerificationItem_Fabric" FromRole="fabric_master" ToRole="verification_item" />
           <NavigationProperty Name="grn_item" Relationship="GRN_Verification_DBModel.FK_grn_item_fabric" FromRole="fabric_master" ToRole="grn_item" />
+          <NavigationProperty Name="gate_entry_items" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_fabric" FromRole="fabric_master" ToRole="gate_entry_items" />
         </EntityType>
         <EntityType Name="grn_master">
           <Key>
             <PropertyRef Name="GrnId" />
           </Key>
           <Property Name="GrnId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="GrnNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GrnNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="BillNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="GateNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CustomerId" Type="Int32" Nullable="false" />
@@ -954,9 +1473,9 @@
           <Property Name="VehicleNo" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
           <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="UnitId" Type="Int32" />
-          <Property Name="EntryDate" Type="DateTime" Precision="0" />
+          <Property Name="EntryDate" Type="DateTime" Precision="3" />
           <Property Name="EntryTime" Type="Time" Precision="7" />
-          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CreatedBy" Type="Int32" />
           <Property Name="CreatedAt" Type="DateTime" Precision="3" />
           <NavigationProperty Name="attachment_master" Relationship="Self.FK_Attachment_GRN" FromRole="grn_master" ToRole="attachment_master" />
@@ -966,6 +1485,9 @@
           <NavigationProperty Name="user" Relationship="Self.FK_GRN_User" FromRole="grn_master" ToRole="users" />
           <NavigationProperty Name="grn_package" Relationship="Self.FK_GRNPackage_GRN" FromRole="grn_master" ToRole="grn_package" />
           <NavigationProperty Name="verification_master" Relationship="Self.FK_Verification_GRN" FromRole="grn_master" ToRole="verification_master" />
+          <NavigationProperty Name="ProductionDemandHeaders" Relationship="GRN_Verification_DBModel.FK_ProductionDemandHeader_grn_master" FromRole="grn_master" ToRole="ProductionDemandHeader" />
+          <Property Name="GateEntryId" Type="Int32" />
+          <NavigationProperty Name="gate_entry_master" Relationship="GRN_Verification_DBModel.FK_grn_master_gate_entry_master" FromRole="grn_master" ToRole="gate_entry_master" />
         </EntityType>
         <EntityType Name="grn_package">
           <Key>
@@ -994,6 +1516,7 @@
           <Property Name="Status" Type="Boolean" />
           <NavigationProperty Name="bill_package" Relationship="Self.FK_BillPackage_PackageType" FromRole="package_type_master" ToRole="bill_package" />
           <NavigationProperty Name="grn_package" Relationship="Self.FK_GRNPackage_PackageType" FromRole="package_type_master" ToRole="grn_package" />
+          <NavigationProperty Name="gate_entry_package" Relationship="GRN_Verification_DBModel.FK_gate_package_type" FromRole="package_type_master" ToRole="gate_entry_package" />
         </EntityType>
         <EntityType Name="role">
           <Key>
@@ -1015,6 +1538,7 @@
           <Property Name="Status" Type="Boolean" />
           <NavigationProperty Name="bill_master" Relationship="Self.FK_BillMaster_Supplier" FromRole="supplier_master" ToRole="bill_master" />
           <NavigationProperty Name="grn_master" Relationship="Self.FK_GRN_Supplier" FromRole="supplier_master" ToRole="grn_master" />
+          <NavigationProperty Name="gate_entry_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_master_supplier_master" FromRole="supplier_master" ToRole="gate_entry_master" />
         </EntityType>
         <EntityType Name="unit_master">
           <Key>
@@ -1024,6 +1548,7 @@
           <Property Name="UnitName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="grn_master" Relationship="Self.FK_GRN_Unit" FromRole="unit_master" ToRole="grn_master" />
           <NavigationProperty Name="grn_item" Relationship="GRN_Verification_DBModel.FK_grn_item_unit" FromRole="unit_master" ToRole="grn_item" />
+          <NavigationProperty Name="gate_entry_items" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_unit_master" FromRole="unit_master" ToRole="gate_entry_items" />
         </EntityType>
         <EntityType Name="user">
           <Key>
@@ -1042,6 +1567,7 @@
           <NavigationProperty Name="role" Relationship="Self.FK_Users_Roles" FromRole="users" ToRole="roles" />
           <NavigationProperty Name="verification_master" Relationship="Self.FK_Verification_User" FromRole="users" ToRole="verification_master" />
           <NavigationProperty Name="verification_history" Relationship="Self.FK_VerificationHistory_User" FromRole="users" ToRole="verification_history" />
+          <NavigationProperty Name="gate_entry_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_master_users" FromRole="user" ToRole="gate_entry_master" />
         </EntityType>
         <EntityType Name="verification_history">
           <Key>
@@ -1089,10 +1615,10 @@
           </Key>
           <Property Name="VerificationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="GrnId" Type="Int32" Nullable="false" />
-          <Property Name="VerificationMode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="VerificationMode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="VerifiedBy" Type="Int32" />
           <Property Name="VerifiedDate" Type="DateTime" Precision="3" />
-          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="grn_master" Relationship="Self.FK_Verification_GRN" FromRole="verification_master" ToRole="grn_master" />
           <NavigationProperty Name="user" Relationship="Self.FK_Verification_User" FromRole="verification_master" ToRole="users" />
           <NavigationProperty Name="verification_package" Relationship="Self.FK_VerificationPackage_Master" FromRole="verification_master" ToRole="verification_package" />
@@ -1645,6 +2171,99 @@
             <End Role="unit_master" EntitySet="unit_master" />
             <End Role="grn_item" EntitySet="grn_item" />
           </AssociationSet>
+          <EntitySet Name="employee_master" EntityType="GRN_Verification_DBModel.employee_master" />
+          <EntitySet Name="inventory_master" EntityType="GRN_Verification_DBModel.inventory_master" />
+          <EntitySet Name="machine_master" EntityType="GRN_Verification_DBModel.machine_master" />
+          <EntitySet Name="product_master" EntityType="GRN_Verification_DBModel.product_master" />
+          <EntitySet Name="production_order_master" EntityType="GRN_Verification_DBModel.production_order_master" />
+          <EntitySet Name="service_master" EntityType="GRN_Verification_DBModel.service_master" />
+          <AssociationSet Name="FK_po_employee" Association="GRN_Verification_DBModel.FK_po_employee">
+            <End Role="employee_master" EntitySet="employee_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_inventory_product" Association="GRN_Verification_DBModel.FK_inventory_product">
+            <End Role="product_master" EntitySet="product_master" />
+            <End Role="inventory_master" EntitySet="inventory_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_po_machine" Association="GRN_Verification_DBModel.FK_po_machine">
+            <End Role="machine_master" EntitySet="machine_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_po_product" Association="GRN_Verification_DBModel.FK_po_product">
+            <End Role="product_master" EntitySet="product_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_po_service" Association="GRN_Verification_DBModel.FK_po_service">
+            <End Role="service_master" EntitySet="service_master" />
+            <End Role="production_order_master" EntitySet="production_order_master" />
+          </AssociationSet>
+          <EntitySet Name="gate_entry_master" EntityType="GRN_Verification_DBModel.gate_entry_master" />
+          <AssociationSet Name="FK__gate_entr__Custo__04AFB25B" Association="GRN_Verification_DBModel.FK__gate_entr__Custo__04AFB25B">
+            <End Role="customer_master" EntitySet="customer_master" />
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+          </AssociationSet>
+          <EntitySet Name="gate_entry_items" EntityType="GRN_Verification_DBModel.gate_entry_items" />
+          <AssociationSet Name="FK_gate_entry_items_color_master" Association="GRN_Verification_DBModel.FK_gate_entry_items_color_master">
+            <End Role="color_master" EntitySet="color_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_gate_entry_master" Association="GRN_Verification_DBModel.FK_gate_entry_items_gate_entry_master">
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_product_master" Association="GRN_Verification_DBModel.FK_gate_entry_items_product_master">
+            <End Role="product_master" EntitySet="product_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_items_unit_master" Association="GRN_Verification_DBModel.FK_gate_entry_items_unit_master">
+            <End Role="unit_master" EntitySet="unit_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_master_supplier_master" Association="GRN_Verification_DBModel.FK_gate_entry_master_supplier_master">
+            <End Role="supplier_master" EntitySet="supplier_master" />
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_entry_master_users" Association="GRN_Verification_DBModel.FK_gate_entry_master_users">
+            <End Role="user" EntitySet="users" />
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+          </AssociationSet>
+          <EntitySet Name="gate_entry_package" EntityType="GRN_Verification_DBModel.gate_entry_package" />
+          <AssociationSet Name="FK_gate_entry_items_fabric" Association="GRN_Verification_DBModel.FK_gate_entry_items_fabric">
+            <End Role="fabric_master" EntitySet="fabric_master" />
+            <End Role="gate_entry_items" EntitySet="gate_entry_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_package_gateentry" Association="GRN_Verification_DBModel.FK_gate_package_gateentry">
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+            <End Role="gate_entry_package" EntitySet="gate_entry_package" />
+          </AssociationSet>
+          <AssociationSet Name="FK_gate_package_type" Association="GRN_Verification_DBModel.FK_gate_package_type">
+            <End Role="package_type_master" EntitySet="package_type_master" />
+            <End Role="gate_entry_package" EntitySet="gate_entry_package" />
+          </AssociationSet>
+          <EntitySet Name="ProductionDemandHeaders" EntityType="GRN_Verification_DBModel.ProductionDemandHeader" />
+          <AssociationSet Name="FK_ProductionDemandHeader_grn_master" Association="GRN_Verification_DBModel.FK_ProductionDemandHeader_grn_master">
+            <End Role="grn_master" EntitySet="grn_master" />
+            <End Role="ProductionDemandHeader" EntitySet="ProductionDemandHeaders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_grn_master_gate_entry_master" Association="GRN_Verification_DBModel.FK_grn_master_gate_entry_master">
+            <End Role="gate_entry_master" EntitySet="gate_entry_master" />
+            <End Role="grn_master" EntitySet="grn_master" />
+          </AssociationSet>
+          <EntitySet Name="PurchaseOrderHeaders" EntityType="GRN_Verification_DBModel.PurchaseOrderHeader" />
+          <AssociationSet Name="FK__PurchaseO__Deman__41B8C09B" Association="GRN_Verification_DBModel.FK__PurchaseO__Deman__41B8C09B">
+            <End Role="ProductionDemandHeader" EntitySet="ProductionDemandHeaders" />
+            <End Role="PurchaseOrderHeader" EntitySet="PurchaseOrderHeaders" />
+          </AssociationSet>
+          <EntitySet Name="PurchaseOrderApprovals" EntityType="GRN_Verification_DBModel.PurchaseOrderApproval" />
+          <AssociationSet Name="FK_PurchaseOrderApproval_PurchaseOrder" Association="GRN_Verification_DBModel.FK_PurchaseOrderApproval_PurchaseOrder">
+            <End Role="PurchaseOrderHeader" EntitySet="PurchaseOrderHeaders" />
+            <End Role="PurchaseOrderApproval" EntitySet="PurchaseOrderApprovals" />
+          </AssociationSet>
+          <EntitySet Name="payment_master" EntityType="GRN_Verification_DBModel.payment_master" />
+          <AssociationSet Name="FK_payment_master_bill" Association="GRN_Verification_DBModel.FK_payment_master_bill">
+            <End Role="bill_master" EntitySet="bill_master" />
+            <End Role="payment_master" EntitySet="payment_master" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="grn_item">
           <Key>
@@ -1710,6 +2329,457 @@
             </Principal>
             <Dependent Role="grn_item">
               <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="employee_master">
+          <Key>
+            <PropertyRef Name="employee_id" />
+          </Key>
+          <Property Name="employee_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="employee_name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="employee_code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="designation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="is_active" Type="Boolean" />
+          <Property Name="created_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="production_order_master" Relationship="GRN_Verification_DBModel.FK_po_employee" FromRole="employee_master" ToRole="production_order_master" />
+        </EntityType>
+        <EntityType Name="inventory_master">
+          <Key>
+            <PropertyRef Name="inventory_id" />
+          </Key>
+          <Property Name="inventory_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="unit" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="location" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="created_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="product_master" Relationship="GRN_Verification_DBModel.FK_inventory_product" FromRole="inventory_master" ToRole="product_master" />
+        </EntityType>
+        <EntityType Name="machine_master">
+          <Key>
+            <PropertyRef Name="machine_id" />
+          </Key>
+          <Property Name="machine_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="machine_name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="machine_code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="machine_type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="is_active" Type="Boolean" />
+          <Property Name="created_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="production_order_master" Relationship="GRN_Verification_DBModel.FK_po_machine" FromRole="machine_master" ToRole="production_order_master" />
+        </EntityType>
+        <EntityType Name="product_master">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="product_name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="product_code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="is_active" Type="Boolean" />
+          <Property Name="created_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="inventory_master" Relationship="GRN_Verification_DBModel.FK_inventory_product" FromRole="product_master" ToRole="inventory_master" />
+          <NavigationProperty Name="production_order_master" Relationship="GRN_Verification_DBModel.FK_po_product" FromRole="product_master" ToRole="production_order_master" />
+          <NavigationProperty Name="gate_entry_items" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_product_master" FromRole="product_master" ToRole="gate_entry_items" />
+        </EntityType>
+        <EntityType Name="production_order_master">
+          <Key>
+            <PropertyRef Name="production_order_id" />
+          </Key>
+          <Property Name="production_order_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_no" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+          <Property Name="employee_id" Type="Int32" Nullable="false" />
+          <Property Name="machine_id" Type="Int32" Nullable="false" />
+          <Property Name="service_id" Type="Int32" />
+          <Property Name="quantity" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="production_date" Type="DateTime" Precision="0" />
+          <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="created_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="employee_master" Relationship="GRN_Verification_DBModel.FK_po_employee" FromRole="production_order_master" ToRole="employee_master" />
+          <NavigationProperty Name="machine_master" Relationship="GRN_Verification_DBModel.FK_po_machine" FromRole="production_order_master" ToRole="machine_master" />
+          <NavigationProperty Name="product_master" Relationship="GRN_Verification_DBModel.FK_po_product" FromRole="production_order_master" ToRole="product_master" />
+          <NavigationProperty Name="service_master" Relationship="GRN_Verification_DBModel.FK_po_service" FromRole="production_order_master" ToRole="service_master" />
+        </EntityType>
+        <EntityType Name="service_master">
+          <Key>
+            <PropertyRef Name="service_id" />
+          </Key>
+          <Property Name="service_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="service_name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="is_active" Type="Boolean" />
+          <Property Name="created_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="production_order_master" Relationship="GRN_Verification_DBModel.FK_po_service" FromRole="service_master" ToRole="production_order_master" />
+        </EntityType>
+        <Association Name="FK_po_employee">
+          <End Type="GRN_Verification_DBModel.employee_master" Role="employee_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.production_order_master" Role="production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee_master">
+              <PropertyRef Name="employee_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_inventory_product">
+          <End Type="GRN_Verification_DBModel.product_master" Role="product_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.inventory_master" Role="inventory_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_master">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="inventory_master">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_po_machine">
+          <End Type="GRN_Verification_DBModel.machine_master" Role="machine_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.production_order_master" Role="production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="machine_master">
+              <PropertyRef Name="machine_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="machine_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_po_product">
+          <End Type="GRN_Verification_DBModel.product_master" Role="product_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.production_order_master" Role="production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_master">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_po_service">
+          <End Type="GRN_Verification_DBModel.service_master" Role="service_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.production_order_master" Role="production_order_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="service_master">
+              <PropertyRef Name="service_id" />
+            </Principal>
+            <Dependent Role="production_order_master">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="gate_entry_master">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GateEntryNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerId" Type="Int32" />
+          <Property Name="EntryDate" Type="DateTime" Precision="3" />
+          <Property Name="VehicleNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EntryType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="customer_master" Relationship="GRN_Verification_DBModel.FK__gate_entr__Custo__04AFB25B" FromRole="gate_entry_master" ToRole="customer_master" />
+          <Property Name="GatePassNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BillNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TotalQuantity" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="DriverName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="gate_entry_items" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_gate_entry_master" FromRole="gate_entry_master" ToRole="gate_entry_items" />
+          <NavigationProperty Name="supplier_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_master_supplier_master" FromRole="gate_entry_master" ToRole="supplier_master" />
+          <NavigationProperty Name="user" Relationship="GRN_Verification_DBModel.FK_gate_entry_master_users" FromRole="gate_entry_master" ToRole="user" />
+          <Property Name="DriverPhone" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="gate_entry_package" Relationship="GRN_Verification_DBModel.FK_gate_package_gateentry" FromRole="gate_entry_master" ToRole="gate_entry_package" />
+          <NavigationProperty Name="grn_master" Relationship="GRN_Verification_DBModel.FK_grn_master_gate_entry_master" FromRole="gate_entry_master" ToRole="grn_master" />
+        </EntityType>
+        <Association Name="FK__gate_entr__Custo__04AFB25B">
+          <End Type="GRN_Verification_DBModel.customer_master" Role="customer_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_master" Role="gate_entry_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="customer_master">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="gate_entry_master">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="gate_entry_items">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GateEntryId" Type="Int32" Nullable="false" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
+          <Property Name="ColorId" Type="Int32" />
+          <Property Name="UnitId" Type="Int32" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="color_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_color_master" FromRole="gate_entry_items" ToRole="color_master" />
+          <NavigationProperty Name="gate_entry_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_gate_entry_master" FromRole="gate_entry_items" ToRole="gate_entry_master" />
+          <NavigationProperty Name="product_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_product_master" FromRole="gate_entry_items" ToRole="product_master" />
+          <NavigationProperty Name="unit_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_unit_master" FromRole="gate_entry_items" ToRole="unit_master" />
+          <Property Name="PackageId" Type="Int32" />
+          <Property Name="FabricId" Type="Int32" />
+          <Property Name="Length" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="fabric_master" Relationship="GRN_Verification_DBModel.FK_gate_entry_items_fabric" FromRole="gate_entry_items" ToRole="fabric_master" />
+        </EntityType>
+        <Association Name="FK_gate_entry_items_color_master">
+          <End Type="GRN_Verification_DBModel.color_master" Role="color_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_items" Role="gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="color_master">
+              <PropertyRef Name="ColorId" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="ColorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_items_gate_entry_master">
+          <End Type="GRN_Verification_DBModel.gate_entry_master" Role="gate_entry_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_items" Role="gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="gate_entry_master">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="GateEntryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_items_product_master">
+          <End Type="GRN_Verification_DBModel.product_master" Role="product_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_items" Role="gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_master">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_items_unit_master">
+          <End Type="GRN_Verification_DBModel.unit_master" Role="unit_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_items" Role="gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_master">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_master_supplier_master">
+          <End Type="GRN_Verification_DBModel.supplier_master" Role="supplier_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_master" Role="gate_entry_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_master">
+              <PropertyRef Name="SupplierId" />
+            </Principal>
+            <Dependent Role="gate_entry_master">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_entry_master_users">
+          <End Type="GRN_Verification_DBModel.user" Role="user" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_master" Role="gate_entry_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="gate_entry_master">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="gate_entry_package">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GateEntryId" Type="Int32" Nullable="false" />
+          <Property Name="PackageTypeId" Type="Int32" Nullable="false" />
+          <Property Name="PackageName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TotalItems" Type="Int32" />
+          <Property Name="SequenceNo" Type="Int32" />
+          <Property Name="TotalMeters" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="gate_entry_master" Relationship="GRN_Verification_DBModel.FK_gate_package_gateentry" FromRole="gate_entry_package" ToRole="gate_entry_master" />
+          <NavigationProperty Name="package_type_master" Relationship="GRN_Verification_DBModel.FK_gate_package_type" FromRole="gate_entry_package" ToRole="package_type_master" />
+        </EntityType>
+        <Association Name="FK_gate_entry_items_fabric">
+          <End Type="GRN_Verification_DBModel.fabric_master" Role="fabric_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_items" Role="gate_entry_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="fabric_master">
+              <PropertyRef Name="FabricId" />
+            </Principal>
+            <Dependent Role="gate_entry_items">
+              <PropertyRef Name="FabricId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_package_gateentry">
+          <End Type="GRN_Verification_DBModel.gate_entry_master" Role="gate_entry_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_package" Role="gate_entry_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="gate_entry_master">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="gate_entry_package">
+              <PropertyRef Name="GateEntryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_gate_package_type">
+          <End Type="GRN_Verification_DBModel.package_type_master" Role="package_type_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.gate_entry_package" Role="gate_entry_package" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="package_type_master">
+              <PropertyRef Name="PackageTypeId" />
+            </Principal>
+            <Dependent Role="gate_entry_package">
+              <PropertyRef Name="PackageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ProductionDemandHeader">
+          <Key>
+            <PropertyRef Name="DemandId" />
+          </Key>
+          <Property Name="DemandId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DemandNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DemandDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="GrnId" Type="Int32" Nullable="false" />
+          <Property Name="Priority" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequiredDeliveryDate" Type="DateTime" Precision="3" />
+          <Property Name="ProductionType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Department" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Remarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="grn_master" Relationship="GRN_Verification_DBModel.FK_ProductionDemandHeader_grn_master" FromRole="ProductionDemandHeader" ToRole="grn_master" />
+          <NavigationProperty Name="PurchaseOrderHeaders" Relationship="GRN_Verification_DBModel.FK__PurchaseO__Deman__41B8C09B" FromRole="ProductionDemandHeader" ToRole="PurchaseOrderHeader" />
+        </EntityType>
+        <Association Name="FK_ProductionDemandHeader_grn_master">
+          <End Type="GRN_Verification_DBModel.grn_master" Role="grn_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.ProductionDemandHeader" Role="ProductionDemandHeader" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="grn_master">
+              <PropertyRef Name="GrnId" />
+            </Principal>
+            <Dependent Role="ProductionDemandHeader">
+              <PropertyRef Name="GrnId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_grn_master_gate_entry_master">
+          <End Type="GRN_Verification_DBModel.gate_entry_master" Role="gate_entry_master" Multiplicity="0..1" />
+          <End Type="GRN_Verification_DBModel.grn_master" Role="grn_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="gate_entry_master">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="grn_master">
+              <PropertyRef Name="GateEntryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PurchaseOrderHeader">
+          <Key>
+            <PropertyRef Name="PurchaseOrderId" />
+          </Key>
+          <Property Name="PurchaseOrderId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PONumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DemandId" Type="Int32" Nullable="false" />
+          <Property Name="PODate" Type="DateTime" Precision="3" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="DeliveryDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentTerms" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ProductionDemandHeader" Relationship="GRN_Verification_DBModel.FK__PurchaseO__Deman__41B8C09B" FromRole="PurchaseOrderHeader" ToRole="ProductionDemandHeader" />
+          <NavigationProperty Name="PurchaseOrderApprovals" Relationship="GRN_Verification_DBModel.FK_PurchaseOrderApproval_PurchaseOrder" FromRole="PurchaseOrderHeader" ToRole="PurchaseOrderApproval" />
+        </EntityType>
+        <Association Name="FK__PurchaseO__Deman__41B8C09B">
+          <End Type="GRN_Verification_DBModel.ProductionDemandHeader" Role="ProductionDemandHeader" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.PurchaseOrderHeader" Role="PurchaseOrderHeader" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductionDemandHeader">
+              <PropertyRef Name="DemandId" />
+            </Principal>
+            <Dependent Role="PurchaseOrderHeader">
+              <PropertyRef Name="DemandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PurchaseOrderApproval">
+          <Key>
+            <PropertyRef Name="ApprovalId" />
+          </Key>
+          <Property Name="ApprovalId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PurchaseOrderId" Type="Int32" Nullable="false" />
+          <Property Name="ApprovalStatus" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ApprovedBy" Type="Int32" />
+          <Property Name="ApprovalDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="PurchaseOrderHeader" Relationship="GRN_Verification_DBModel.FK_PurchaseOrderApproval_PurchaseOrder" FromRole="PurchaseOrderApproval" ToRole="PurchaseOrderHeader" />
+        </EntityType>
+        <Association Name="FK_PurchaseOrderApproval_PurchaseOrder">
+          <End Type="GRN_Verification_DBModel.PurchaseOrderHeader" Role="PurchaseOrderHeader" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.PurchaseOrderApproval" Role="PurchaseOrderApproval" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PurchaseOrderHeader">
+              <PropertyRef Name="PurchaseOrderId" />
+            </Principal>
+            <Dependent Role="PurchaseOrderApproval">
+              <PropertyRef Name="PurchaseOrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="payment_master">
+          <Key>
+            <PropertyRef Name="PaymentId" />
+          </Key>
+          <Property Name="PaymentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillId" Type="Int32" Nullable="false" />
+          <Property Name="PaymentNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="PaymentMode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ReferenceNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="bill_master" Relationship="GRN_Verification_DBModel.FK_payment_master_bill" FromRole="payment_master" ToRole="bill_master" />
+        </EntityType>
+        <Association Name="FK_payment_master_bill">
+          <End Type="GRN_Verification_DBModel.bill_master" Role="bill_master" Multiplicity="1" />
+          <End Type="GRN_Verification_DBModel.payment_master" Role="payment_master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="bill_master">
+              <PropertyRef Name="BillId" />
+            </Principal>
+            <Dependent Role="payment_master">
+              <PropertyRef Name="BillId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1827,6 +2897,7 @@
           <EntitySetMapping Name="grn_master">
             <EntityTypeMapping TypeName="GRN_Verification_DBModel.grn_master">
               <MappingFragment StoreEntitySet="grn_master">
+                <ScalarProperty Name="GateEntryId" ColumnName="GateEntryId" />
                 <ScalarProperty Name="GrnId" ColumnName="GrnId" />
                 <ScalarProperty Name="GrnNo" ColumnName="GrnNo" />
                 <ScalarProperty Name="BillNo" ColumnName="BillNo" />
@@ -1979,6 +3050,200 @@
                 <ScalarProperty Name="FabricId" ColumnName="FabricId" />
                 <ScalarProperty Name="PackageId" ColumnName="PackageId" />
                 <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="employee_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.employee_master">
+              <MappingFragment StoreEntitySet="employee_master">
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="designation" ColumnName="designation" />
+                <ScalarProperty Name="employee_code" ColumnName="employee_code" />
+                <ScalarProperty Name="employee_name" ColumnName="employee_name" />
+                <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="inventory_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.inventory_master">
+              <MappingFragment StoreEntitySet="inventory_master">
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="inventory_id" ColumnName="inventory_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="machine_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.machine_master">
+              <MappingFragment StoreEntitySet="machine_master">
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="machine_type" ColumnName="machine_type" />
+                <ScalarProperty Name="machine_code" ColumnName="machine_code" />
+                <ScalarProperty Name="machine_name" ColumnName="machine_name" />
+                <ScalarProperty Name="machine_id" ColumnName="machine_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="product_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.product_master">
+              <MappingFragment StoreEntitySet="product_master">
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="product_code" ColumnName="product_code" />
+                <ScalarProperty Name="product_name" ColumnName="product_name" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="production_order_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.production_order_master">
+              <MappingFragment StoreEntitySet="production_order_master">
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="production_date" ColumnName="production_date" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="service_id" ColumnName="service_id" />
+                <ScalarProperty Name="machine_id" ColumnName="machine_id" />
+                <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="order_no" ColumnName="order_no" />
+                <ScalarProperty Name="production_order_id" ColumnName="production_order_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="service_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.service_master">
+              <MappingFragment StoreEntitySet="service_master">
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="service_name" ColumnName="service_name" />
+                <ScalarProperty Name="service_id" ColumnName="service_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="gate_entry_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.gate_entry_master">
+              <MappingFragment StoreEntitySet="gate_entry_master">
+                <ScalarProperty Name="DriverPhone" ColumnName="DriverPhone" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="DriverName" ColumnName="DriverName" />
+                <ScalarProperty Name="TotalQuantity" ColumnName="TotalQuantity" />
+                <ScalarProperty Name="BillNumber" ColumnName="BillNumber" />
+                <ScalarProperty Name="GatePassNo" ColumnName="GatePassNo" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="EntryType" ColumnName="EntryType" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="VehicleNo" ColumnName="VehicleNo" />
+                <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="GateEntryNo" ColumnName="GateEntryNo" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="gate_entry_items">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.gate_entry_items">
+              <MappingFragment StoreEntitySet="gate_entry_items">
+                <ScalarProperty Name="TotalMeters" ColumnName="TotalMeters" />
+                <ScalarProperty Name="Length" ColumnName="Length" />
+                <ScalarProperty Name="FabricId" ColumnName="FabricId" />
+                <ScalarProperty Name="PackageId" ColumnName="PackageId" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="ColorId" ColumnName="ColorId" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="GateEntryId" ColumnName="GateEntryId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="gate_entry_package">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.gate_entry_package">
+              <MappingFragment StoreEntitySet="gate_entry_package">
+                <ScalarProperty Name="TotalMeters" ColumnName="TotalMeters" />
+                <ScalarProperty Name="SequenceNo" ColumnName="SequenceNo" />
+                <ScalarProperty Name="TotalItems" ColumnName="TotalItems" />
+                <ScalarProperty Name="PackageName" ColumnName="PackageName" />
+                <ScalarProperty Name="PackageTypeId" ColumnName="PackageTypeId" />
+                <ScalarProperty Name="GateEntryId" ColumnName="GateEntryId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductionDemandHeaders">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.ProductionDemandHeader">
+              <MappingFragment StoreEntitySet="ProductionDemandHeader">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="ProductionType" ColumnName="ProductionType" />
+                <ScalarProperty Name="RequiredDeliveryDate" ColumnName="RequiredDeliveryDate" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="GrnId" ColumnName="GrnId" />
+                <ScalarProperty Name="DemandDate" ColumnName="DemandDate" />
+                <ScalarProperty Name="DemandNo" ColumnName="DemandNo" />
+                <ScalarProperty Name="DemandId" ColumnName="DemandId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PurchaseOrderHeaders">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.PurchaseOrderHeader">
+              <MappingFragment StoreEntitySet="PurchaseOrderHeader">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="PaymentTerms" ColumnName="PaymentTerms" />
+                <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="PODate" ColumnName="PODate" />
+                <ScalarProperty Name="DemandId" ColumnName="DemandId" />
+                <ScalarProperty Name="PONumber" ColumnName="PONumber" />
+                <ScalarProperty Name="PurchaseOrderId" ColumnName="PurchaseOrderId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PurchaseOrderApprovals">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.PurchaseOrderApproval">
+              <MappingFragment StoreEntitySet="PurchaseOrderApproval">
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ApprovalDate" ColumnName="ApprovalDate" />
+                <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+                <ScalarProperty Name="ApprovalRemarks" ColumnName="ApprovalRemarks" />
+                <ScalarProperty Name="ApprovalStatus" ColumnName="ApprovalStatus" />
+                <ScalarProperty Name="PurchaseOrderId" ColumnName="PurchaseOrderId" />
+                <ScalarProperty Name="ApprovalId" ColumnName="ApprovalId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="payment_master">
+            <EntityTypeMapping TypeName="GRN_Verification_DBModel.payment_master">
+              <MappingFragment StoreEntitySet="payment_master">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="ReferenceNo" ColumnName="ReferenceNo" />
+                <ScalarProperty Name="PaymentMode" ColumnName="PaymentMode" />
+                <ScalarProperty Name="PaymentAmount" ColumnName="PaymentAmount" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="PaymentNo" ColumnName="PaymentNo" />
+                <ScalarProperty Name="BillId" ColumnName="BillId" />
+                <ScalarProperty Name="PaymentId" ColumnName="PaymentId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

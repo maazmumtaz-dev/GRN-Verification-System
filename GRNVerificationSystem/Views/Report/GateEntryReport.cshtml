@@ -1,0 +1,241 @@
+﻿@model IEnumerable<DatabaseLayer.gate_entry_master>
+
+@{
+    ViewBag.Title = "Gate Entry Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2 class="text-primary">
+            <i class="fas fa-door-open me-2"></i>
+            Gate Entry Report
+        </h2>
+
+
+        <div>
+
+            <a href="@Url.Action("GateEntryExcel","Report")"
+               class="btn btn-success btn-sm">
+
+                <i class="fas fa-file-excel"></i>
+                Excel
+
+            </a>
+
+
+            <a href="@Url.Action("GateEntryPDF","Report")"
+               class="btn btn-danger btn-sm ms-1">
+
+                <i class="fas fa-file-pdf"></i>
+                PDF
+
+            </a>
+
+
+            <button class="btn btn-dark btn-sm ms-1"
+                    onclick="window.print()">
+
+                <i class="fas fa-print"></i>
+                Print
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <form method="get" action="@Url.Action("GateEntryReport","Report")">
+
+        <div class="row mb-3">
+
+            <div class="col-md-4">
+
+                <input type="text"
+                       name="searchText"
+                       class="form-control"
+                       placeholder="Search Gate No..." />
+
+            </div>
+
+
+            <div class="col-md-2">
+
+                <button class="btn btn-primary">
+
+                    <i class="fas fa-search"></i>
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+
+
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+
+                <table class="table table-bordered table-striped">
+
+
+                    <thead class="table-primary">
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Gate No</th>
+                            <th>GRN No</th>
+                            <th>Supplier</th>
+                            <th>Entry Date</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        @if (Model != null && Model.Any())
+                        {
+
+                            int sr = 1;
+
+
+                            foreach (var item in Model)
+                            {
+
+                                <tr>
+
+
+                                    <td>
+                                        @sr
+                                    </td>
+
+
+                                    <td>
+                                        @item.GateEntryNo
+                                    </td>
+
+
+                                    <td>
+
+                                        @if (item.grn_master != null && item.grn_master.Any())
+                                        {
+                                            @item.grn_master.FirstOrDefault().GrnNo
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+
+                                    <td>
+
+                                        @(item.supplier_master != null
+                                            ? item.supplier_master.SupplierName
+                                            : "-")
+
+                                    </td>
+
+
+
+                                    <td>
+
+                                        @(item.EntryDate.HasValue
+                                            ? item.EntryDate.Value.ToString("dd-MMM-yyyy")
+                                            : "-")
+
+                                    </td>
+
+
+
+                                    <td>
+
+                                        @if (item.Status == "Completed")
+                                        {
+
+                                            <span class="badge bg-success">
+                                                Completed
+                                            </span>
+
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+
+                                        }
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                                sr++;
+
+                            }
+
+
+                        }
+                        else
+                        {
+
+                            <tr>
+
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+
+                                    <i class="fas fa-inbox fa-2x"></i>
+                                    <br />
+
+                                    No Gate Entry Record Found
+
+                                </td>
+
+                            </tr>
+
+                        }
+
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

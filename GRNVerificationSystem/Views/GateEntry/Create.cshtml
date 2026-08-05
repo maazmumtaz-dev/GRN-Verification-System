@@ -1,533 +1,1591 @@
-﻿@model GRNVerificationSystem.Models.GRNMV
+﻿@model GRNVerificationSystem.Models.GateEntryMV
 
 @{
-    ViewBag.Title = "Gate Entry";
+    ViewBag.Title = "Create Gate Entry";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+<style>
+    /* ============================================================ */
+    /* ENTERPRISE ERP UI - SAP / Oracle / Odoo Style                */
+    /* ============================================================ */
+
+    :root {
+        --primary-green: #146C43;
+        --primary-dark: #0D4A2D;
+        --primary-light: #E8F3ED;
+        --gray-bg: #F8FAFC;
+        --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        --card-hover-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+        --border-radius-sm: 8px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background: var(--gray-bg);
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    /* ===== CONTAINER ===== */
+    .gate-container {
+        background: #FFFFFF;
+        padding: 32px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* ===== HEADER ===== */
+    .header-section {
+        background: linear-gradient(135deg, #0F766E 0%, #146C43 50%, #0D4A2D 100%);
+        color: white;
+        padding: 28px 32px;
+        border-radius: var(--border-radius);
+        margin-bottom: 32px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .header-section::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -5%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+        }
+
+        .header-section h2 {
+            font-weight: 600;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+            .header-section h2 i {
+                margin-right: 12px;
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+        .header-section p {
+            font-size: 15px;
+            opacity: 0.85;
+            font-weight: 300;
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+    /* ===== CARD BOX ===== */
+    .card-box {
+        background: #FFFFFF;
+        padding: 24px 28px;
+        border-radius: var(--border-radius);
+        margin-bottom: 24px;
+        border: 1px solid #E9ECEF;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        transition: var(--transition);
+    }
+
+        .card-box:hover {
+            border-color: #D0D5DD;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-box h5 {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1A1F36;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+            .card-box h5 i {
+                color: var(--primary-green);
+                margin-right: 10px;
+                font-size: 18px;
+                width: 24px;
+                text-align: center;
+            }
+
+    /* ===== FORM ELEMENTS ===== */
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 13px;
+            color: #2D3748;
+            margin-bottom: 6px;
+            display: block;
+            letter-spacing: 0.2px;
+        }
+
+    .required-field:after {
+        content: " *";
+        color: #E53E3E;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border-radius: var(--border-radius-sm);
+        border: 1.5px solid #E2E8F0;
+        padding: 10px 14px;
+        font-size: 14px;
+        color: #1A202C;
+        background: #FFFFFF;
+        transition: var(--transition);
+        height: 44px;
+        box-shadow: none;
+    }
+
+        .form-control:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(20, 108, 67, 0.12);
+            outline: none;
+        }
+
+        .form-control[readonly] {
+            background: #F7FAFC;
+            color: #4A5568;
+            cursor: not-allowed;
+            border-color: #E2E8F0;
+        }
+
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234A5568' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 36px;
+    }
+
+    .text-danger {
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 4px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+        border-radius: var(--border-radius-sm);
+        font-weight: 500;
+        font-size: 14px;
+        padding: 10px 20px;
+        transition: var(--transition);
+        letter-spacing: 0.2px;
+        border: none;
+    }
+
+    .btn-success {
+        background: var(--primary-green);
+        color: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(20, 108, 67, 0.25);
+    }
+
+        .btn-success:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 16px rgba(20, 108, 67, 0.35);
+            transform: translateY(-2px);
+            color: #FFFFFF;
+        }
+
+        .btn-success:active {
+            transform: translateY(0);
+        }
+
+    .btn-primary {
+        background: #1A56DB;
+        color: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(26, 86, 219, 0.25);
+    }
+
+        .btn-primary:hover {
+            background: #1E3A8A;
+            box-shadow: 0 4px 16px rgba(26, 86, 219, 0.35);
+            transform: translateY(-2px);
+            color: #FFFFFF;
+        }
+
+    .btn-danger {
+        background: #DC2626;
+        color: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+    }
+
+        .btn-danger:hover {
+            background: #B91C1C;
+            box-shadow: 0 4px 16px rgba(220, 38, 38, 0.3);
+            transform: translateY(-2px);
+            color: #FFFFFF;
+        }
+
+    .btn-secondary {
+        background: #E2E8F0;
+        color: #2D3748;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+        .btn-secondary:hover {
+            background: #CBD5E0;
+            transform: translateY(-2px);
+            color: #1A202C;
+        }
+
+    .btn-lg {
+        padding: 12px 32px;
+        font-size: 15px;
+        border-radius: var(--border-radius-sm);
+    }
+
+    .btn-sm {
+        padding: 6px 14px;
+        font-size: 12px;
+        border-radius: 6px;
+    }
+
+    .btn i {
+        margin-right: 8px;
+    }
+
+    /* ===== TABLES ===== */
+    .table {
+        border-radius: var(--border-radius-sm);
+        overflow: hidden;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+
+        .table thead th {
+            background: #F1F4F9;
+            color: #1A202C;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 14px;
+            border-bottom: 2px solid #E2E8F0;
+            border-top: none;
+        }
+
+        .table tbody td {
+            padding: 8px 10px;
+            vertical-align: middle;
+            border-bottom: 1px solid #EDF2F7;
+            background: #FFFFFF;
+        }
+
+        .table tbody tr:hover td {
+            background: #F7FAFC;
+        }
+
+    .table-bordered {
+        border: 1px solid #E2E8F0;
+        border-radius: var(--border-radius-sm);
+    }
+
+        .table-bordered thead th {
+            border: 1px solid #E2E8F0;
+        }
+
+        .table-bordered tbody td {
+            border: 1px solid #E2E8F0;
+        }
+
+    .table .form-control {
+        height: 36px;
+        padding: 6px 10px;
+        font-size: 13px;
+        border-radius: 6px;
+    }
+
+        .table .form-control[readonly] {
+            background: #F7FAFC;
+        }
+
+    /* ===== PACKAGE CARDS ===== */
+    .package-card {
+        background: #FAFBFC;
+        border-radius: var(--border-radius-sm);
+        border: 1.5px solid #E9ECEF !important;
+        padding: 20px 24px !important;
+        margin-bottom: 16px !important;
+        transition: var(--transition);
+    }
+
+        .package-card:hover {
+            border-color: #D0D5DD !important;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .package-card .row .col-md-4 label {
+            font-weight: 500;
+            font-size: 12px;
+            color: #4A5568;
+            margin-bottom: 4px;
+            display: block;
+            letter-spacing: 0.3px;
+        }
+
+    .package-item-box {
+        background: #FAFBFC;
+        border: 1.5px solid #E9ECEF !important;
+        border-radius: var(--border-radius-sm) !important;
+        padding: 20px 24px !important;
+        margin-bottom: 20px !important;
+        transition: var(--transition);
+        position: relative;
+    }
+
+        .package-item-box:hover {
+            border-color: #D0D5DD !important;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .package-item-box h6 {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--primary-green);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .package-item-box .remove-package-btn {
+            position: relative;
+            top: -2px;
+        }
+
+    /* ===== BADGES / LABELS ===== */
+    .badge {
+        font-weight: 500;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+    }
+
+    /* ===== HR DIVIDER ===== */
+    hr {
+        border: 0;
+        border-top: 1.5px solid #E9ECEF;
+        margin: 18px 0 22px 0;
+        opacity: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 768px) {
+        .gate-container {
+            padding: 16px;
+        }
+
+        .header-section {
+            padding: 20px;
+        }
+
+            .header-section h2 {
+                font-size: 20px;
+            }
+
+        .card-box {
+            padding: 16px 18px;
+        }
+
+        .btn-lg {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .package-card {
+            padding: 16px !important;
+        }
+
+        .package-item-box {
+            padding: 16px !important;
+        }
+
+        .table thead th {
+            font-size: 10px;
+            padding: 8px 6px;
+        }
+
+        .table tbody td {
+            padding: 6px 4px;
+        }
+
+        .table .form-control {
+            height: 32px;
+            font-size: 12px;
+            padding: 4px 6px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .gate-container {
+            padding: 12px;
+        }
+
+        .header-section {
+            padding: 16px;
+        }
+
+            .header-section h2 {
+                font-size: 18px;
+            }
+
+        .card-box {
+            padding: 12px 14px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .btn-lg {
+            padding: 8px 16px;
+            font-size: 13px;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .text-center .btn {
+            width: 100%;
+            margin: 4px 0;
+        }
+
+            .text-center .btn.ml-2 {
+                margin-left: 0 !important;
+            }
+    }
+</style>
+
+
+
 <div class="container-fluid mt-3">
 
-    @using (Html.BeginForm("Create", "GateEntry", FormMethod.Post))
-    {
-        @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="gate-container">
 
-        <div class="card shadow border-0">
 
-            <div class="card-header bg-success text-white">
+        <div class="header-section">
 
-                <h4 class="mb-0">
-                    <i class="fas fa-truck-loading me-2"></i>
-                    Gate Entry
-                </h4>
+            <h2>
+                <i class="fas fa-truck"></i>
+                Create Gate Entry
+            </h2>
+
+            <p class="mb-0">
+                Enter incoming material gate details
+            </p>
+
+        </div>
+
+
+
+        @using (Html.BeginForm(
+            "Create",
+            "GateEntry",
+            FormMethod.Post))
+        {
+
+            @Html.AntiForgeryToken()
+
+
+            @Html.ValidationSummary(
+                true,
+                "",
+                new { @class = "text-danger" }
+            )
+            <!-- ========================================= -->
+            <!-- GATE ENTRY INFORMATION -->
+            <!-- ========================================= -->
+
+            <div class="card-box">
+
+                <h5 class="mb-3">
+                    <i class="fas fa-file-invoice"></i>
+                    Gate Entry Information
+                </h5>
+
+
+                <div class="row">
+
+
+                    <!-- GRN NO -->
+                    <div class="col-md-4">
+
+                        <div class="form-group">
+
+                            @Html.LabelFor(
+                                m => m.GrnNo,
+                                new { @class = "required-field" }
+                            )
+
+
+                            @Html.TextBoxFor(
+                                m => m.GrnNo,
+                                new
+                                {
+                                    @class = "form-control",
+                                    @readonly = "readonly"
+                                }
+                            )
+
+
+                            @Html.ValidationMessageFor(
+                                m => m.GrnNo,
+                                "",
+                                new { @class = "text-danger" }
+                            )
+
+                        </div>
+
+                    </div>
+
+
+
+
+                    <!-- BILL NO -->
+                    <div class="col-md-4">
+
+                        <div class="form-group">
+
+                            @Html.LabelFor(
+                                m => m.BillNo,
+                                new { @class = "required-field" }
+                            )
+
+
+                            @Html.TextBoxFor(
+                                m => m.BillNo,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter Bill Number"
+                                }
+                            )
+
+
+                            @Html.ValidationMessageFor(
+                                m => m.BillNo,
+                                "",
+                                new { @class = "text-danger" }
+                            )
+
+                        </div>
+
+                    </div>
+
+
+
+
+                    <!-- GATE NO -->
+                    <div class="col-md-4">
+
+                        <div class="form-group">
+
+                            @Html.LabelFor(
+                                m => m.GateNo,
+                                new { @class = "required-field" }
+                            )
+
+
+                            @Html.TextBoxFor(
+                                m => m.GateNo,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter Gate Pass No"
+                                }
+                            )
+
+
+                            @Html.ValidationMessageFor(
+                                m => m.GateNo,
+                                "",
+                                new { @class = "text-danger" }
+                            )
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <div class="row">
+
+
+
+                    <!-- CUSTOMER -->
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+
+                            @Html.LabelFor(
+                                m => m.CustomerId,
+                                "Customer",
+                                new { @class = "required-field" }
+                            )
+
+
+                            @Html.DropDownListFor(
+                                m => m.CustomerId,
+                                Model.CustomerList,
+                                "-- Select Customer --",
+                                new
+                                {
+                                    @class = "form-control"
+                                }
+                            )
+
+
+                            @Html.ValidationMessageFor(
+                                m => m.CustomerId,
+                                "",
+                                new { @class = "text-danger" }
+                            )
+
+
+                        </div>
+
+                    </div>
+
+
+
+
+
+                    <!-- SUPPLIER -->
+                    <div class="col-md-6">
+
+
+                        <div class="form-group">
+
+
+                            @Html.LabelFor(
+                                m => m.SupplierId,
+                                "Supplier",
+                                new { @class = "required-field" }
+                            )
+
+
+                            @Html.DropDownListFor(
+                                m => m.SupplierId,
+                                Model.SupplierList,
+                                "-- Select Supplier --",
+                                new
+                                {
+                                    @class = "form-control"
+                                }
+                            )
+
+
+                            @Html.ValidationMessageFor(
+                                m => m.SupplierId,
+                                "",
+                                new { @class = "text-danger" }
+                            )
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+            </div>
+            <!-- ========================================= -->
+            <!-- VEHICLE INFORMATION -->
+            <!-- ========================================= -->
+
+            <div class="card-box">
+
+
+                <h5 class="mb-3">
+                    <i class="fas fa-truck-moving"></i>
+                    Vehicle Information
+                </h5>
+
+
+
+                <div class="row">
+
+
+                    <!-- Vehicle No -->
+
+                    <div class="col-md-4">
+
+                        <div class="form-group">
+
+
+                            @Html.LabelFor(
+                                m => m.VehicleNo,
+                                new { @class = "required-field" }
+                            )
+
+
+                            @Html.TextBoxFor(
+                                m => m.VehicleNo,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Vehicle Number"
+                                }
+                            )
+
+
+                            @Html.ValidationMessageFor(
+                                m => m.VehicleNo,
+                                "",
+                                new { @class = "text-danger" }
+                            )
+
+
+                        </div>
+
+                    </div>
+
+
+
+
+
+                    <!-- Driver Name -->
+
+                    <div class="col-md-4">
+
+
+                        <div class="form-group">
+
+
+                            @Html.LabelFor(
+                                m => m.DriverName,
+                                new { @class = "required-field" }
+                            )
+
+
+                            @Html.TextBoxFor(
+                                m => m.DriverName,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Driver Name"
+                                }
+                            )
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+
+
+                    <!-- Driver Phone -->
+
+                    <div class="col-md-4">
+
+
+                        <div class="form-group">
+
+
+                            @Html.LabelFor(
+                                m => m.DriverPhone,
+                                "Driver Phone"
+                            )
+
+
+                            @Html.TextBoxFor(
+                                m => m.DriverPhone,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Phone Number"
+                                }
+                            )
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+                <div class="row">
+
+
+                    <!-- Total Meters -->
+
+                    <div class="col-md-4">
+
+
+                        <div class="form-group">
+                            @Html.TextBoxFor(
+                                m => m.TotalMeters,
+                                new
+                                {
+                                    @class = "form-control",
+                                    id = "TotalMeters",
+                                    @readonly = "readonly"
+                                }
+                            )
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
 
             </div>
 
-            <div class="card-body">
 
-                <!-- ========================= -->
-                <!-- GRN INFORMATION -->
-                <!-- ========================= -->
 
-                <h5 class="text-success mb-3">
-                    GRN Information
-                </h5>
 
-                <div class="row">
 
-                    <div class="col-md-4 mb-3">
+            <!-- ========================================= -->
+            <!-- PACKAGE INFORMATION -->
+            <!-- ========================================= -->
 
-                        @Html.LabelFor(m => m.GrnNo)
-                        @Html.TextBoxFor(m => m.GrnNo,
-                            new
-                            {
-                                @class = "form-control",
-                                @readonly = "readonly"
-                            })
 
-                    </div>
+            <div class="card-box">
 
-                    <div class="col-md-4 mb-3">
 
-                        @Html.LabelFor(m => m.BillNo)
+                <div class="d-flex justify-content-between align-items-center">
 
-                        @Html.TextBoxFor(m => m.BillNo,
-                            new { @class = "form-control" })
 
-                    </div>
+                    <h5>
+                        <i class="fas fa-boxes"></i>
+                        Packages
+                    </h5>
 
-                    <div class="col-md-4 mb-3">
 
-                        @Html.LabelFor(m => m.GateNo)
-
-                        @Html.TextBoxFor(m => m.GateNo,
-                            new { @class = "form-control" })
-
-                    </div>
-
-                </div>
-
-                <hr />
-
-                <!-- ========================= -->
-                <!-- CUSTOMER INFORMATION -->
-                <!-- ========================= -->
-
-                <h5 class="text-success mb-3">
-                    Customer & Supplier
-                </h5>
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        @Html.LabelFor(m => m.CustomerId)
-
-                        @Html.DropDownListFor(
-                            m => m.CustomerId,
-                            Model.CustomerList,
-                            "-- Select Customer --",
-                            new { @class = "form-select", id = "CustomerId" })
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        @Html.LabelFor(m => m.SupplierId)
-
-                        @Html.DropDownListFor(
-                            m => m.SupplierId,
-                            Model.SupplierList,
-                            "-- Select Supplier --",
-                            new { @class = "form-select", id = "SupplierId" })
-
-                    </div>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 mb-3">
-
-                        @Html.LabelFor(m => m.DriverName)
-
-                        @Html.TextBoxFor(
-                            m => m.DriverName,
-                            new { @class = "form-control" })
-
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-
-                        @Html.LabelFor(m => m.DriverPhone)
-
-                        @Html.TextBoxFor(
-                            m => m.DriverPhone,
-                            new { @class = "form-control" })
-
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-
-                        @Html.LabelFor(m => m.VehicleNo)
-
-                        @Html.TextBoxFor(
-                            m => m.VehicleNo,
-                            new { @class = "form-control" })
-
-                    </div>
-
-                </div>
-
-                <hr />
-                <!-- ========================= -->
-                <!-- PACKAGE INFORMATION -->
-                <!-- ========================= -->
-
-                <h5 class="text-success mb-3">
-                    Package Information
-                </h5>
-
-                <div class="row">
-
-                    <div class="col-md-4 mb-3">
-
-                        <label>Package Type</label>
-
-                        <select id="PackageTypeId" class="form-select">
-
-                            <option value="">-- Select Package Type --</option>
-
-                            @foreach (var item in Model.PackageTypeList)
-                            {
-                                <option value="@item.Value">@item.Text</option>
-                            }
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-
-                        <label>Package Name</label>
-
-                        <input type="text"
-                               id="PackageName"
-                               class="form-control"
-                               placeholder="Package Name" />
-
-                    </div>
-
-                    <div class="col-md-2 mb-3">
-
-                        <label>Total Items</label>
-
-                        <input type="number"
-                               id="TotalItems"
-                               class="form-control"
-                               value="1" />
-
-                    </div>
-
-                    <div class="col-md-2 mb-3">
-
-                        <label>Sequence No</label>
-
-                        <input type="number"
-                               id="SequenceNo"
-                               class="form-control"
-                               value="1" />
-
-                    </div>
-
-                </div>
-
-                <hr />
-
-                <!-- ========================= -->
-                <!-- ITEM INFORMATION -->
-                <!-- ========================= -->
-
-                <h5 class="text-success mb-3">
-                    Item Information
-                </h5>
-
-                <div class="row">
-
-                    <div class="col-md-3 mb-3">
-
-                        <label>Fabric</label>
-
-                        <select id="FabricId" class="form-select">
-
-                            <option value="">-- Select Fabric --</option>
-
-                            @foreach (var item in Model.FabricList)
-                            {
-                                <option value="@item.Value">@item.Text</option>
-                            }
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-md-3 mb-3">
-
-                        <label>Color</label>
-
-                        <select id="ColorId" class="form-select">
-
-                            <option value="">-- Select Color --</option>
-
-                            @foreach (var item in Model.ColorList)
-                            {
-                                <option value="@item.Value">@item.Text</option>
-                            }
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-md-2 mb-3">
-
-                        <label>Unit</label>
-
-                        <select id="UnitId" class="form-select">
-
-                            <option value="">-- Select Unit --</option>
-
-                            @foreach (var item in Model.UnitList)
-                            {
-                                <option value="@item.Value">@item.Text</option>
-                            }
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-md-2 mb-3">
-
-                        <label>Quantity</label>
-
-                        <input type="number"
-                               id="Quantity"
-                               class="form-control" />
-
-                    </div>
-
-                    <div class="col-md-2 mb-3">
-
-                        <label>Length</label>
-
-                        <input type="number"
-                               id="Length"
-                               step="0.01"
-                               class="form-control" />
-
-                    </div>
-
-                </div>
-
-                <hr />
-                <!-- ========================= -->
-                <!-- FABRIC ITEMS -->
-                <!-- ========================= -->
-
-                <h5 class="text-success mb-3">
-                    Fabric Items
-                </h5>
-
-                <div class="table-responsive">
-
-                    <table class="table table-bordered table-hover" id="tblItems">
-
-                        <thead class="table-success">
-
-                            <tr>
-
-                                <th>Package Type</th>
-                                <th>Package Name</th>
-                                <th>Fabric</th>
-                                <th>Color</th>
-                                <th>Unit</th>
-                                <th>Qty</th>
-                                <th>Length</th>
-                                <th>Total</th>
-                                <th width="80">
-                                    <button type="button"
-                                            id="btnAdd"
-                                            class="btn btn-success btn-sm">
-                                        <i class="fa fa-plus"></i>
-                                    </button>
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody>
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <!-- Hidden Inputs -->
-                <div id="HiddenRows"></div>
-
-                <hr />
-
-                <div class="row">
-
-                    <div class="col-md-3 offset-md-9">
-
-                        <label><b>Grand Total</b></label>
-
-                        @Html.TextBoxFor(m => m.TotalMeters,
-                            new
-                            {
-                                @class = "form-control",
-                                @readonly = "readonly",
-                                id = "GrandTotal"
-                            })
-
-                    </div>
-
-                </div>
-
-                <hr>
-
-                <div class="text-end">
 
                     <button type="button"
-                            id="btnAddBottom"
-                            class="btn btn-success">
+                            class="btn btn-success"
+                            id="btnAddPackage">
 
-                        <i class="fa fa-plus"></i>
-
-                        Add Fabric
-
-                    </button>
-
-                    <button type="submit"
-                            class="btn btn-primary">
-
-                        <i class="fa fa-save"></i>
-
-                        Save Gate Entry
+                        <i class="fas fa-plus"></i>
+                        Add Package
 
                     </button>
 
-                    <a href="@Url.Action("Index","GateEntry")"
-                       class="btn btn-secondary">
-
-                        Cancel
-
-                    </a>
 
                 </div>
 
+
+
+                <hr />
+
+
+
+                <div id="packageContainer">
+
+
+                    @if (Model.Packages != null && Model.Packages.Count > 0)
+                    {
+
+                        for (int i = 0; i < Model.Packages.Count; i++)
+                        {
+
+                            <div class="package-card border p-3 mb-3" data-package-index="@i">
+
+
+                                <div class="row">
+
+
+                                    <div class="col-md-4">
+
+
+                                        <label>
+                                            Package Type
+                                        </label>
+
+
+                                        @Html.DropDownListFor(
+                                            m => m.Packages[i].PackageTypeId,
+                                            Model.PackageTypeList,
+                                            "-- Select Package --",
+                                            new
+                                            {
+                                                @class = "form-control"
+                                            }
+                                        )
+
+
+                                    </div>
+
+
+
+
+                                    <div class="col-md-4">
+
+
+                                        <label>
+                                            Package Name
+                                        </label>
+
+
+                                        @Html.TextBoxFor(
+                                            m => m.Packages[i].PackageName,
+                                            new
+                                            {
+                                                @class = "form-control"
+                                            }
+                                        )
+
+
+                                    </div>
+
+
+
+
+                                    <div class="col-md-4">
+
+
+                                        <label>
+                                            Total Items
+                                        </label>
+
+
+                                        @Html.TextBoxFor(
+                                            m => m.Packages[i].TotalItems,
+                                            new
+                                            {
+                                                @class = "form-control"
+                                            }
+                                        )
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </div>
+
+                        }
+
+                    }
+
+
+                </div>
+
+
+
             </div>
-        </div>
-    }
+            <!-- ========================================= -->
+            <!-- PACKAGE ITEMS -->
+            <!-- ========================================= -->
+
+
+            <div class="card-box">
+
+
+                <h5>
+                    <i class="fas fa-list"></i>
+                    Package Items
+                </h5>
+
+
+                <hr />
+
+
+
+                <div id="itemContainer">
+
+
+                    @if (Model.Packages != null)
+                    {
+
+                        for (int p = 0; p < Model.Packages.Count; p++)
+                        {
+
+
+                            <div class="package-item-box border rounded p-3 mb-3" data-package-index="@p">
+
+                                <h6 class="text-primary">
+                                    Package :
+                                    @Model.Packages[p].PackageName
+                                </h6>
+
+                                <button type="button"
+                                        class="btn btn-sm btn-danger float-right remove-package-btn"
+                                        data-index="@p">
+                                    <i class="fas fa-trash"></i> Remove Package
+                                </button>
+
+                                <table class="table table-bordered">
+
+
+                                    <thead class="thead-light">
+
+                                        <tr>
+
+                                            <th>Fabric</th>
+
+                                            <th>Product</th>
+
+                                            <th>Color</th>
+
+                                            <th>Unit</th>
+
+                                            <th>Qty</th>
+
+                                            <th>Length</th>
+
+                                            <th>Total Meter</th>
+
+                                        </tr>
+
+                                    </thead>
+
+
+
+                                    <tbody id="items_@p">
+
+
+                                        @if (Model.Packages[p].Items != null)
+                                        {
+
+                                            for (int i = 0;
+                                                i < Model.Packages[p].Items.Count;
+                                                i++)
+                                            {
+
+
+                                                <tr>
+
+
+                                                    <td>
+
+                                                        @Html.DropDownListFor(
+                                                        m => m.Packages[p].Items[i].FabricId,
+                                                        Model.FabricList,
+                                                        "-- Fabric --",
+                                                        new
+                                                        {
+                                                            @class = "form-control"
+                                                        })
+
+                                                    </td>
+
+
+
+
+                                                    <td>
+
+                                                        @Html.DropDownListFor(
+                                                        m => m.Packages[p].Items[i].ProductId,
+                                                        Model.ProductList,
+                                                        "-- Product --",
+                                                        new
+                                                        {
+                                                            @class = "form-control"
+                                                        })
+
+
+                                                    </td>
+
+
+
+
+                                                    <td>
+
+
+                                                        @Html.DropDownListFor(
+                                                        m => m.Packages[p].Items[i].ColorId,
+                                                        Model.ColorList,
+                                                        "-- Color --",
+                                                        new
+                                                        {
+                                                            @class = "form-control"
+                                                        })
+
+
+                                                    </td>
+
+
+
+
+                                                    <td>
+
+                                                        @Html.DropDownListFor(
+                                                        m => m.Packages[p].Items[i].UnitId,
+                                                        Model.UnitList,
+                                                        "-- Unit --",
+                                                        new
+                                                        {
+                                                            @class = "form-control unit"
+                                                        })
+
+
+                                                    </td>
+
+
+
+
+                                                    <td>
+
+
+                                                        @Html.TextBoxFor(
+                                                        m => m.Packages[p].Items[i].Quantity,
+                                                        new
+                                                        {
+                                                            @class = "form-control qty",
+                                                            type = "number",
+                                                            step = "any",
+                                                            min = "0"
+                                                        })
+
+
+                                                    </td>
+
+
+
+
+                                                    <td>
+
+                                                        @Html.TextBoxFor(
+                                                        m => m.Packages[p].Items[i].Length,
+                                                        new
+                                                        {
+                                                            @class = "form-control length",
+                                                            type = "number",
+                                                            step = "any",
+                                                            min = "0"
+                                                        })
+
+
+                                                    </td>
+
+
+
+
+                                                    <td>
+
+                                                        @Html.TextBoxFor(
+                                                        m => m.Packages[p].Items[i].TotalMeters,
+                                                        new
+                                                        {
+                                                            @class = "form-control totalMeter",
+                                                            @readonly = "readonly"
+                                                        })
+
+
+                                                    </td>
+
+
+
+                                                </tr>
+
+
+                                            }
+
+                                        }
+
+
+                                    </tbody>
+
+
+                                </table>
+
+
+
+                                <button type="button"
+                                        class="btn btn-sm btn-primary addItemBtn"
+                                        data-index="@p">
+
+                                    <i class="fas fa-plus"></i>
+                                    Add Item
+
+                                </button>
+
+
+
+                            </div>
+
+
+                        }
+
+                    }
+
+
+
+                </div>
+
+
+
+            </div>
+            <!-- ========================================= -->
+            <!-- ACTION BUTTONS -->
+            <!-- ========================================= -->
+
+
+            <div class="text-center mt-4 mb-3">
+
+
+                <button type="submit"
+                        class="btn btn-success btn-lg">
+
+                    <i class="fas fa-save"></i>
+                    Save Gate Entry
+
+                </button>
+
+
+
+                <a href="@Url.Action("Index","GateEntry")"
+                   class="btn btn-secondary btn-lg ml-2">
+
+                    <i class="fas fa-times"></i>
+                    Cancel
+
+                </a>
+
+
+            </div>
+
+
+
+        }   <!-- Form End -->
+
+
+    </div>
+
 </div>
 
-@section Scripts{
+
+@section Scripts {
 
     <script>
+        // ============================================================
+        // UNIT MAPPING (Value se compare karein)
+        // Maan lein: 1 = Meter, 2 = Yard (apne dropdown ke hisaab se change karein)
+        // ============================================================
+        var UNIT_METER = "1";   // Unit dropdown ki value for Meter
+        var UNIT_YARD = "2";    // Unit dropdown ki value for Yard
 
-        $(document).ready(function () {
+        $(document).ready(function(){
 
-            // Use a different ID for the bottom button to avoid conflict
-            $("#btnAdd, #btnAddBottom").click(function () {
+            // ==============================
+            // ADD PACKAGE
+            // ==============================
 
-                var index = $("#tblItems tbody tr").length;
+            $("#btnAddPackage").click(function(){
 
-                var packageTypeId = $("#PackageTypeId").val();
-                var packageType = $("#PackageTypeId option:selected").text();
+                var index = $("#packageContainer .package-card").length;
 
-                var packageName = $("#PackageName").val();
-                var totalItems = $("#TotalItems").val();
-                var sequenceNo = $("#SequenceNo").val();
+                var packageHtml = `
+                    <div class="package-card border p-3 mb-3" data-package-index="${index}">
 
-                var fabricId = $("#FabricId").val();
-                var fabric = $("#FabricId option:selected").text();
+                        <h6 class="text-primary">
+                            Package ${index + 1}
+                        </h6>
 
-                var colorId = $("#ColorId").val();
-                var color = $("#ColorId option:selected").text();
+                        <div class="row">
 
-                var unitId = $("#UnitId").val();
-                var unit = $("#UnitId option:selected").text();
+                            <div class="col-md-4">
+                                <label>Package Type</label>
+                                <select class="form-control"
+                                        name="Packages[${index}].PackageTypeId">
+                                    <option value="">-- Select Package --</option>
+                                    @foreach(var item in Model.PackageTypeList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                </select>
+                            </div>
 
-                var qty = $("#Quantity").val();
-                var length = $("#Length").val();
+                            <div class="col-md-4">
+                                <label>Package Name</label>
+                                <input class="form-control"
+                                       name="Packages[${index}].PackageName"/>
+                            </div>
 
-                if (packageTypeId == "" ||
-                    packageName == "" ||
-                    fabricId == "" ||
-                    colorId == "" ||
-                    unitId == "" ||
-                    qty == "" ||
-                    length == "") {
+                            <div class="col-md-4">
+                                <label>Total Items</label>
+                                <input class="form-control"
+                                       name="Packages[${index}].TotalItems"/>
+                            </div>
 
-                    alert("Please fill all fields.");
+                        </div>
+
+                    </div>
+                `;
+
+                $("#packageContainer").append(packageHtml);
+
+
+                // ✅ STEP 3: Items container bhi dynamically create karo
+                var itemHtml = `
+                    <div class="package-item-box border rounded p-3 mb-3" data-package-index="${index}">
+
+                        <h6 class="text-primary">
+                            Package : Package ${index + 1}
+                        </h6>
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger float-right remove-package-btn"
+                                data-index="${index}">
+                            <i class="fas fa-trash"></i> Remove Package
+                        </button>
+
+                        <table class="table table-bordered">
+
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Fabric</th>
+                                    <th>Product</th>
+                                    <th>Color</th>
+                                    <th>Unit</th>
+                                    <th>Qty</th>
+                                    <th>Length</th>
+                                    <th>Total Meter</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="items_${index}">
+                            </tbody>
+
+                        </table>
+
+                        <button type="button"
+                                class="btn btn-sm btn-primary addItemBtn"
+                                data-index="${index}">
+                            <i class="fas fa-plus"></i> Add Item
+                        </button>
+
+                    </div>
+                `;
+
+                $("#itemContainer").append(itemHtml);
+
+                // Trigger calculation for existing rows after adding package
+                setTimeout(function() {
+                    $(".length:first").trigger("keyup");
+                }, 100);
+
+            });
+
+
+            // ==============================
+            // REMOVE PACKAGE
+            // ==============================
+
+            $(document).on("click", ".remove-package-btn", function() {
+
+                var index = $(this).data("index");
+
+                if (!confirm("Are you sure you want to remove this package and all its items?")) {
                     return;
                 }
 
-                var total = parseFloat(qty) * parseFloat(length);
+                // Remove package card from packageContainer
+                $("#packageContainer .package-card[data-package-index='" + index + "']").remove();
 
-                var row = "";
+                // Remove package item box from itemContainer
+                $("#itemContainer .package-item-box[data-package-index='" + index + "']").remove();
 
-                row += "<tr>";
-
-                row += "<td>" + packageType + "</td>";
-                row += "<td>" + packageName + "</td>";
-                row += "<td>" + fabric + "</td>";
-                row += "<td>" + color + "</td>";
-                row += "<td>" + unit + "</td>";
-                row += "<td>" + qty + "</td>";
-                row += "<td>" + length + "</td>";
-                row += "<td class='rowTotal'>" + total.toFixed(2) + "</td>";
-
-                row += "<td>";
-
-                row += "<button type='button' class='btn btn-danger btn-sm btnDelete'>";
-                row += "<i class='fa fa-trash'></i>";
-                row += "</button>";
-
-                //========================
-                // Package Hidden Fields
-                //========================
-
-                row += "<input type='hidden' name='Packages[" + index + "].PackageTypeId' value='" + packageTypeId + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].PackageName' value='" + packageName + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].TotalItems' value='" + totalItems + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].SequenceNo' value='" + sequenceNo + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].TotalMeters' value='" + total.toFixed(2) + "' />";
-
-                //========================
-                // Item Hidden Fields
-                //========================
-
-                row += "<input type='hidden' name='Packages[" + index + "].Items[0].FabricId' value='" + fabricId + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].Items[0].ColorId' value='" + colorId + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].Items[0].UnitId' value='" + unitId + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].Items[0].Quantity' value='" + qty + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].Items[0].Length' value='" + length + "' />";
-                row += "<input type='hidden' name='Packages[" + index + "].Items[0].TotalMeters' value='" + total.toFixed(2) + "' />";
-
-                row += "</td>";
-
-                row += "</tr>";
-
-                $("#tblItems tbody").append(row);
-
-                CalculateGrandTotal();
-
-                // Clear Fields
-
-                $("#PackageName").val("");
-                $("#Quantity").val("");
-                $("#Length").val("");
-
-                $("#FabricId").val("");
-                $("#ColorId").val("");
-                $("#UnitId").val("");
+                // Recalculate total
+                setTimeout(function() {
+                    $(".length:first").trigger("keyup");
+                }, 100);
 
             });
 
-            //========================
-            // Delete Row
-            //========================
 
-            $(document).on("click", ".btnDelete", function () {
+            // ==============================
+            // ADD ITEM ROW
+            // ==============================
 
-                $(this).closest("tr").remove();
+            $(document).on("click", ".addItemBtn", function(){
 
-                CalculateGrandTotal();
+                var p = $(this).data("index");
+                var i = $("#items_"+p+" tr").length;
+
+                var row = `
+                    <tr>
+
+                        <td>
+                            <select class="form-control"
+                                    name="Packages[${p}].Items[${i}].FabricId">
+                                <option value="">Fabric</option>
+                                @foreach(var item in Model.FabricList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        </td>
+
+                        <td>
+                            <select class="form-control"
+                                    name="Packages[${p}].Items[${i}].ProductId">
+                                <option value="">Product</option>
+                                @foreach(var item in Model.ProductList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        </td>
+
+                        <td>
+                            <select class="form-control"
+                                    name="Packages[${p}].Items[${i}].ColorId">
+                                <option value="">Color</option>
+                                @foreach(var item in Model.ColorList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        </td>
+
+                        <td>
+                            <select class="form-control unit"
+                                    name="Packages[${p}].Items[${i}].UnitId">
+                                <option value="">Unit</option>
+                                @foreach(var item in Model.UnitList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        </td>
+
+                        <td>
+                            <input type="number" step="any" min="0"
+                                   class="form-control qty"
+                                   name="Packages[${p}].Items[${i}].Quantity"/>
+                        </td>
+
+                        <td>
+                            <input type="number" step="any" min="0"
+                                   class="form-control length"
+                                   name="Packages[${p}].Items[${i}].Length"/>
+                        </td>
+
+                        <td>
+                            <input type="number" step="any"
+                                   class="form-control totalMeter"
+                                   name="Packages[${p}].Items[${i}].TotalMeters"
+                                   readonly />
+                        </td>
+
+                    </tr>
+                `;
+
+                $("#items_"+p).append(row);
+
+                // Auto-trigger calculation for new row
+                setTimeout(function() {
+                    $("#items_"+p+" tr:last .length").trigger("keyup");
+                }, 50);
 
             });
 
-            //========================
-            // Grand Total
-            //========================
 
-            function CalculateGrandTotal() {
+            // ==============================
+            // ✅ STEP 5: CALCULATION (Meters/Yards)
+            // ==============================
+
+            $(document).on("keyup change", ".length, .qty, .unit", function () {
 
                 var grandTotal = 0;
 
-                $(".rowTotal").each(function () {
+                // Har package ke items table ke andar
+                $(".package-item-box").each(function() {
 
-                    grandTotal += parseFloat($(this).text()) || 0;
+                    $(this).find("tbody tr").each(function () {
+
+                        // ✅ Unit ki VALUE compare karo (text nahi)
+                        var unit = $(this).find(".unit").val() || "";
+
+                        // ✅ Quantity include karo
+                        var qty = parseFloat($(this).find(".qty").val()) || 0;
+                        if (qty <= 0) qty = 1;  // agar quantity 0 hai to 1 maano
+
+                        var length = parseFloat($(this).find(".length").val()) || 0;
+
+                        var total = 0;
+
+                        // ✅ Unit value se compare (1 = Meter, 2 = Yard)
+                        if (unit == UNIT_YARD) {
+                            total = qty * length * 0.9144;
+                        } else {
+                            // Meter ya koi aur unit
+                            total = qty * length;
+                        }
+
+                        $(this).find(".totalMeter").val(total.toFixed(2));
+
+                        grandTotal += total;
+
+                    });
 
                 });
 
-                $("#GrandTotal").val(grandTotal.toFixed(2));
+                // Grand total update
+                $("#TotalMeters").val(grandTotal.toFixed(2));
 
-            }
+            });
+
+
+            // ==============================
+            // ✅ STEP 5: Page Load par calculation auto-run
+            // ==============================
+
+            setTimeout(function() {
+                // Pehli row ke length par trigger karo
+                $(".length:first").trigger("keyup");
+
+                // Agar koi row nahi hai to bhi total 0 set ho
+                if ($(".length").length === 0) {
+                    $("#TotalMeters").val("0.00");
+                }
+            }, 200);
 
         });
-
     </script>
 
 }

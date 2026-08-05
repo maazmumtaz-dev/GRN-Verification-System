@@ -15,6 +15,7 @@ namespace GRNVerificationSystem.Models
         [Display(Name = "Customer Name")]
         [StringLength(150)]
         public string CustomerName { get; set; }
+      
 
         [Required(ErrorMessage = "Phone Number is Required")]
         [Display(Name = "Phone")]

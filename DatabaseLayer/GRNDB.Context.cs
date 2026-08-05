@@ -46,5 +46,18 @@ namespace DatabaseLayer
         public virtual DbSet<verification_master> verification_master { get; set; }
         public virtual DbSet<verification_package> verification_package { get; set; }
         public virtual DbSet<grn_item> grn_item { get; set; }
+        public virtual DbSet<employee_master> employee_master { get; set; }
+        public virtual DbSet<inventory_master> inventory_master { get; set; }
+        public virtual DbSet<machine_master> machine_master { get; set; }
+        public virtual DbSet<product_master> product_master { get; set; }
+        public virtual DbSet<production_order_master> production_order_master { get; set; }
+        public virtual DbSet<service_master> service_master { get; set; }
+        public virtual DbSet<gate_entry_master> gate_entry_master { get; set; }
+        public virtual DbSet<gate_entry_items> gate_entry_items { get; set; }
+        public virtual DbSet<gate_entry_package> gate_entry_package { get; set; }
+        public virtual DbSet<ProductionDemandHeader> ProductionDemandHeaders { get; set; }
+        public virtual DbSet<PurchaseOrderHeader> PurchaseOrderHeaders { get; set; }
+        public virtual DbSet<PurchaseOrderApproval> PurchaseOrderApprovals { get; set; }
+        public virtual DbSet<payment_master> payment_master { get; set; }
     }
 }

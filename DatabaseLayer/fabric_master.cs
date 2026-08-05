@@ -22,6 +22,7 @@ namespace DatabaseLayer
             this.verification_history1 = new HashSet<verification_history>();
             this.verification_item = new HashSet<verification_item>();
             this.grn_item = new HashSet<grn_item>();
+            this.gate_entry_items = new HashSet<gate_entry_items>();
         }
     
         public int FabricId { get; set; }
@@ -39,5 +40,7 @@ namespace DatabaseLayer
         public virtual ICollection<verification_item> verification_item { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<grn_item> grn_item { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<gate_entry_items> gate_entry_items { get; set; }
     }
 }

@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="a1034b7b640342c4911540fb9df6a8a3" Name="Diagram1">
+      <Diagram DiagramId="a1034b7b640342c4911540fb9df6a8a3" Name="Diagram1" ZoomLevel="72">
         <EntityTypeShape EntityType="GRN_Verification_DBModel.attachment_master" Width="1.5" PointX="11.25" PointY="7.875" IsExpanded="true" />
         <EntityTypeShape EntityType="GRN_Verification_DBModel.audit_log" Width="1.5" PointX="6" PointY="13.25" IsExpanded="true" />
         <EntityTypeShape EntityType="GRN_Verification_DBModel.bill_item" Width="1.5" PointX="13.5" PointY="7.875" IsExpanded="true" />
@@ -61,6 +61,39 @@
         <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_item_fabric" />
         <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_item_package" />
         <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_item_unit" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.employee_master" Width="1.5" PointX="3.75" PointY="24.25" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.inventory_master" Width="1.5" PointX="3" PointY="20.375" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.machine_master" Width="1.5" PointX="3.75" PointY="27.625" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.product_master" Width="1.5" PointX="0.75" PointY="20.25" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.production_order_master" Width="1.5" PointX="6" PointY="19.75" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.service_master" Width="1.5" PointX="3.75" PointY="30.75" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_po_employee" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_inventory_product" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_po_machine" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_po_product" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_po_service" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.gate_entry_master" Width="1.5" PointX="3" PointY="0.75" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK__gate_entr__Custo__04AFB25B" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.gate_entry_items" Width="1.5" PointX="17.5" PointY="12.25" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_entry_items_color_master" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_entry_items_gate_entry_master" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_entry_items_product_master" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_entry_items_unit_master" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_entry_master_supplier_master" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_entry_master_users" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.gate_entry_package" Width="1.5" PointX="8.25" PointY="0.75" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_entry_items_fabric" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_package_gateentry" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_gate_package_type" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.ProductionDemandHeader" Width="1.5" PointX="8.25" PointY="15.5" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_ProductionDemandHeader_grn_master" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_grn_master_gate_entry_master" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.PurchaseOrderHeader" Width="1.5" PointX="10.5" PointY="24.75" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK__PurchaseO__Deman__41B8C09B" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.PurchaseOrderApproval" Width="1.5" PointX="12.75" PointY="25.25" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_PurchaseOrderApproval_PurchaseOrder" />
+        <EntityTypeShape EntityType="GRN_Verification_DBModel.payment_master" Width="1.5" PointX="5.25" PointY="0.75" />
+        <AssociationConnector Association="GRN_Verification_DBModel.FK_payment_master_bill" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

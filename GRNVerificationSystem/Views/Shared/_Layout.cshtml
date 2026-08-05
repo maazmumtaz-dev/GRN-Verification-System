@@ -83,8 +83,8 @@
         ==========================*/
 
         .main-content {
-            padding: 5px 20px; /* pehle 25px tha */
-            margin-top: 65px; /* pehle 90px tha */
+            padding: 5px 20px; 
+            margin-top: 50px; 
         }
 
         .card {
@@ -94,7 +94,7 @@
         }
 
         .card-body {
-            padding: 15px !important; /* pehle p-4 (24px) tha */
+            padding: 15px !important; 
         }
 
         .form-control,
@@ -117,7 +117,7 @@
         @@media(max-width:991px) {
 
             .main-content {
-                margin-top: 75px; /* pehle 130px tha */
+                margin-top: 75px; 
                 padding: 5px 15px;
             }
         }
@@ -157,38 +157,52 @@
 
                     <li class="nav-item">
                         <a class="nav-link" href="@Url.Action("Index","Dashboard")">
-                            <i class="fas fa-house me-1"></i>
+
                             Dashboard
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="@Url.Action("Index","Customer")">
-                            <i class="fas fa-users me-1"></i>
-                            Customer
+
+                            CustomerManagemnt
                         </a>
                     </li>
 
+
                     <li class="nav-item">
                         <a class="nav-link" href="@Url.Action("Index","GateEntry")">
-                            <i class="fas fa-truck-loading me-1"></i>
-                            Gate Entry
+
+                            Add fabricstock
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="@Url.Action("Index","Verification")">
-                            <i class="fas fa-check-circle me-1"></i>
+
                             Verification
                         </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "ProductionDemand")">
+                            ProductionDemand
+                        </a>
+
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="@Url.Action("Index","Report")">
-                            <i class="fas fa-chart-line me-1"></i>
+
                             Reports
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index","User")">
+
+                            UserManagement
+                        </a>
+                    </li>
+
 
                 </ul>
 

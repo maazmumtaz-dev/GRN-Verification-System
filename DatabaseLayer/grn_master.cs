@@ -20,6 +20,7 @@ namespace DatabaseLayer
             this.attachment_master = new HashSet<attachment_master>();
             this.grn_package = new HashSet<grn_package>();
             this.verification_master = new HashSet<verification_master>();
+            this.ProductionDemandHeaders = new HashSet<ProductionDemandHeader>();
         }
     
         public int GrnId { get; set; }
@@ -38,6 +39,7 @@ namespace DatabaseLayer
         public string Status { get; set; }
         public Nullable<int> CreatedBy { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
+        public Nullable<int> GateEntryId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<attachment_master> attachment_master { get; set; }
@@ -49,5 +51,8 @@ namespace DatabaseLayer
         public virtual ICollection<grn_package> grn_package { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<verification_master> verification_master { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ProductionDemandHeader> ProductionDemandHeaders { get; set; }
+        public virtual gate_entry_master gate_entry_master { get; set; }
     }
 }

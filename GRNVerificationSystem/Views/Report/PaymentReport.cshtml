@@ -1,0 +1,293 @@
+﻿@model IEnumerable<DatabaseLayer.payment_master>
+
+@{
+    ViewBag.Title = "Payment Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+
+        <h2 class="text-primary">
+
+            <i class="fas fa-money-check-alt me-2"></i>
+            Payment Report
+
+        </h2>
+
+
+        <div>
+
+            <!-- Excel -->
+            <a href="@Url.Action("PaymentExcel","Report")"
+               class="btn btn-success btn-sm">
+
+                <i class="fas fa-file-excel"></i>
+                Excel
+
+            </a>
+
+
+            <!-- PDF -->
+            <a href="@Url.Action("PaymentPDF","Report")"
+               class="btn btn-danger btn-sm ms-1">
+
+                <i class="fas fa-file-pdf"></i>
+                PDF
+
+            </a>
+
+
+            <!-- Print -->
+            <button class="btn btn-dark btn-sm ms-1"
+                    onclick="window.print()">
+
+                <i class="fas fa-print"></i>
+                Print
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- Search -->
+
+    <form method="get"
+          action="@Url.Action("PaymentReport","Report")">
+
+
+        <div class="row mb-3">
+
+
+            <div class="col-md-4">
+
+                <input type="text"
+                       name="searchText"
+                       class="form-control"
+                       placeholder="Search Payment No..." />
+
+            </div>
+
+
+            <div class="col-md-2">
+
+                <button class="btn btn-primary">
+
+                    <i class="fas fa-search"></i>
+                    Search
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+    </form>
+
+
+
+
+
+
+    <div class="card shadow">
+
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+
+                <table class="table table-bordered table-striped">
+
+
+                    <thead class="table-primary">
+
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Payment No</th>
+
+                            <th>Bill No</th>
+
+                            <th>Customer</th>
+
+                            <th>Supplier</th>
+
+                            <th>Date</th>
+
+                            <th>Amount</th>
+
+                            <th>Mode</th>
+
+                            <th>Status</th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        @if (Model != null && Model.Any())
+                        {
+
+                            int sr = 1;
+
+
+                            foreach (var item in Model)
+                            {
+
+                                <tr>
+
+
+                                    <td>
+                                        @sr
+                                    </td>
+
+
+                                    <td>
+                                        @item.PaymentNo
+                                    </td>
+
+
+
+                                    <td>
+                                        @(item.bill_master != null
+                                        ? item.bill_master.BillNo
+                                        : "")
+                                    </td>
+
+
+
+                                    <td>
+                                        @(item.bill_master != null &&
+                                          item.bill_master.customer_master != null
+                                          ? item.bill_master.customer_master.CustomerName
+                                          : "")
+                                    </td>
+
+
+
+
+                                    <td>
+                                        @(item.bill_master != null &&
+                                          item.bill_master.supplier_master != null
+                                          ? item.bill_master.supplier_master.SupplierName
+                                          : "")
+                                    </td>
+
+
+
+                                    <td>
+
+                                        @(item.PaymentDate.HasValue
+                                        ? item.PaymentDate.Value.ToString("dd-MMM-yyyy")
+                                        : "")
+
+                                    </td>
+
+
+
+                                    <td>
+
+                                        @item.PaymentAmount.ToString("N2")
+
+                                    </td>
+
+
+
+                                    <td>
+
+                                        @item.PaymentMode
+
+                                    </td>
+
+
+
+                                    <td>
+
+
+                                        @if (item.Status == "Paid")
+                                        {
+
+                                            <span class="badge bg-success">
+                                                Paid
+                                            </span>
+
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge bg-warning">
+                                                Pending
+                                            </span>
+
+                                        }
+
+
+                                    </td>
+
+
+
+                                </tr>
+
+
+                                sr++;
+
+                            }
+
+
+                        }
+                        else
+                        {
+
+                            <tr>
+
+                                <td colspan="9"
+                                    class="text-center text-muted">
+
+                                    No Payment Record Found
+
+                                </td>
+
+                            </tr>
+
+                        }
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>

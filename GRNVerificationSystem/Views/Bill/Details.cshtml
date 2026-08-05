@@ -3,101 +3,535 @@
 @{
     ViewBag.Title = "Bill Details";
     Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var payment = Model.payment_master.FirstOrDefault();
 }
 
-<div class="card shadow border-0">
+<style>
+    /* ----- GLOBAL & BODY ----- */
+    body {
+        background-color: #F8FAFC;
+        font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+        overflow: hidden;
+        height: 100vh;
+    }
 
-    <div class="card-header bg-info text-white">
-        <h4 class="mb-0">
-            <i class="fas fa-eye"></i> Bill Details
-        </h4>
-    </div>
+    /* ----- BREADCRUMB / HEADER (COMPACT) ----- */
+    .erp-header {
+        padding: 0.4rem 0 0.3rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        margin-bottom: 0.5rem;
+    }
 
-    <div class="card-body">
+    .erp-breadcrumb {
+        font-size: 0.7rem;
+        color: #64748B;
+        letter-spacing: 0.01em;
+        margin-bottom: 0.1rem;
+    }
 
-        <table class="table table-bordered table-striped">
+        .erp-breadcrumb i {
+            margin-right: 4px;
+            font-size: 0.6rem;
+            color: #94A3B8;
+        }
 
-            <tr>
-                <th width="30%">Bill No</th>
-                <td>@Model.BillNo</td>
-            </tr>
+        .erp-breadcrumb a {
+            color: #1E3A8A;
+            text-decoration: none;
+            font-weight: 500;
+        }
 
-            <tr>
-                <th>Customer</th>
-                <td>
-                    @(Model.customer_master != null
-                        ? Model.customer_master.CustomerName
-                        : "-")
-                </td>
-            </tr>
+            .erp-breadcrumb a:hover {
+                text-decoration: underline;
+            }
 
-            <tr>
-                <th>Supplier</th>
-                <td>
-                    @(Model.supplier_master != null
-                        ? Model.supplier_master.SupplierName
-                        : "-")
-                </td>
-            </tr>
+    .page-title-block {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
 
-            <tr>
-                <th>Bill Date</th>
-                <td>
-                    @(Model.BillDate.HasValue
-                        ? Model.BillDate.Value.ToString("dd-MMM-yyyy")
-                        : "-")
-                </td>
-            </tr>
+        .page-title-block h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-            <tr>
-                <th>Total Packages</th>
-                <td>@(Model.TotalPackages ?? 0)</td>
-            </tr>
+            .page-title-block h1 small {
+                font-size: 13px;
+                font-weight: 400;
+                color: #475569;
+                margin-left: 2px;
+            }
 
-            <tr>
-                <th>Total Items</th>
-                <td>@(Model.TotalItems ?? 0)</td>
-            </tr>
+        .page-title-block .badge-status {
+            font-size: 0.65rem;
+            padding: 0.25rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            background-color: #E2E8F0;
+            color: #1E293B;
+        }
 
-            <tr>
-                <th>Total Meters</th>
-                <td>@(Model.TotalMeters ?? 0)</td>
-            </tr>
+    .badge-paid {
+        background-color: #16A34A !important;
+        color: white !important;
+    }
 
-            <tr>
-                <th>Status</th>
-                <td>
-                    <span class="badge bg-success">
-                        @Model.Status
-                    </span>
-                </td>
-            </tr>
+    .badge-pending {
+        background-color: #F59E0B !important;
+        color: #1E293B !important;
+    }
 
-            <tr>
-                <th>Created At</th>
-                <td>
-                    @(Model.CreatedAt.HasValue
-                        ? Model.CreatedAt.Value.ToString("dd-MMM-yyyy hh:mm tt")
-                        : "-")
-                </td>
-            </tr>
+    /* ----- DASHBOARD CARDS (COMPACT) ----- */
+    .dash-card {
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        padding: 0.65rem 0.9rem;
+        height: 100%;
+        transition: box-shadow 0.2s ease;
+        border: 1px solid rgba(226, 232, 240, 0.3);
+    }
 
-        </table>
+        .dash-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
 
-        <div class="mt-3">
+    /* compact info cards (row1 - reduced height) */
+    .info-card {
+        padding: 0.5rem 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
 
-            <a href="@Url.Action("Edit", new { id = Model.BillId })"
-               class="btn btn-warning">
-                <i class="fas fa-edit"></i> Edit
-            </a>
+        .info-card .icon-box {
+            width: 34px;
+            height: 34px;
+            background: #F1F5F9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0F766E;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
 
-            <a href="@Url.Action("Index")"
-               class="btn btn-secondary">
-                <i class="fas fa-arrow-left"></i> Back
-            </a>
+        .info-card .info-content {
+            flex: 1;
+            min-width: 0;
+        }
 
+        .info-card .info-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748B;
+            margin-bottom: 1px;
+        }
+
+        .info-card .info-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0F172A;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+            .info-card .info-value .badge {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.7rem;
+            }
+
+    /* section card (compact) */
+    .section-card {
+        padding: 0.7rem 0.9rem 0.8rem 0.9rem;
+    }
+
+        .section-card .section-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.4rem;
+            border-bottom: 1px solid #F1F5F9;
+            padding-bottom: 0.3rem;
+        }
+
+            .section-card .section-head i {
+                font-size: 1rem;
+                color: #0F766E;
+                width: 1.4rem;
+                text-align: center;
+            }
+
+            .section-card .section-head h6 {
+                font-size: 14px;
+                font-weight: 600;
+                color: #1E3A8A;
+                margin: 0;
+                letter-spacing: -0.01em;
+            }
+
+    .info-row {
+        display: flex;
+        align-items: baseline;
+        padding: 0.1rem 0;
+        font-size: 0.85rem;
+    }
+
+        .info-row .label {
+            font-weight: 500;
+            color: #475569;
+            min-width: 100px;
+            font-size: 0.75rem;
+        }
+
+        .info-row .value {
+            font-weight: 600;
+            color: #0F172A;
+            font-size: 0.85rem;
+        }
+
+            .info-row .value .badge {
+                font-size: 0.65rem;
+                padding: 0.2rem 0.7rem;
+            }
+
+    /* compact spacing */
+    .compact-gap {
+        gap: 0.6rem;
+    }
+
+    .mb-2 {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .mb-3 {
+        margin-bottom: 0.6rem !important;
+    }
+
+    /* action bar (compact) */
+    .action-bar {
+        background: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        padding: 0.5rem 0.9rem;
+        border: 1px solid rgba(226, 232, 240, 0.3);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.6rem;
+        margin-top: 0.5rem;
+    }
+
+        .action-bar .btn {
+            border-radius: 30px;
+            padding: 0.3rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+            .action-bar .btn i {
+                font-size: 0.85rem;
+            }
+
+    /* responsive adjustments */
+    @@media (max-width: 767.98px) {
+        .page-title-block h1 {
+            font-size: 18px;
+            flex-wrap: wrap;
+        }
+
+            .page-title-block h1 small {
+                font-size: 12px;
+                display: block;
+                width: 100%;
+            }
+
+        .info-card .info-value {
+            font-size: 13px;
+        }
+
+        .info-row .label {
+            min-width: 80px;
+        }
+
+        .section-card {
+            padding: 0.6rem;
+        }
+
+        body {
+            overflow: auto;
+            height: auto;
+        }
+    }
+
+    @@media (min-width: 768px) and (max-width: 991.98px) {
+        .info-card .info-value {
+            font-size: 14px;
+        }
+
+        body {
+            overflow: auto;
+            height: auto;
+        }
+    }
+
+    @@media (min-width: 992px) {
+        .container-fluid {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        /* ensure full height fit on desktop */
+        .container-fluid {
+            max-height: 100vh;
+            overflow: hidden;
+        }
+    }
+
+    /* utilities */
+    .text-primary-dark {
+        color: #1E3A8A;
+    }
+
+    .bg-soft-primary {
+        background-color: #F1F5F9;
+    }
+
+    .border-soft {
+        border-color: #E2E8F0;
+    }
+
+    .no-wrap {
+        white-space: nowrap;
+    }
+</style>
+
+<div class="container-fluid py-1">
+
+    <!-- ===== HEADER with breadcrumb & back ===== -->
+    <div class="erp-header">
+        <div class="erp-breadcrumb">
+            <i class="fas fa-home"></i>
+            <a href="@Url.Action("Index","Home")">Home</a>
+            <span class="mx-1">/</span>
+            <a href="@Url.Action("Index","Bill")">Bills</a>
+            <span class="mx-1">/</span>
+            <span class="text-secondary">Details</span>
         </div>
 
+        <div class="page-title-block">
+            <div>
+                <h1>
+                    <i class="fas fa-file-invoice text-primary" style="color:#0F766E !important;"></i>
+                    Bill Details
+                    <small>#@Model.BillNo</small>
+                    <span class="badge-status ms-2 @(Model.Status == "Paid" ? "badge-paid" : "badge-pending")">
+                        <i class="fas @(Model.Status == "Paid" ? "fa-check-circle" : "fa-clock") me-1"></i>
+                        @Model.Status
+                    </span>
+                </h1>
+            </div>
+            <div>
+                <a href="@Url.Action("Index","Bill")" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                    <i class="fas fa-arrow-left me-1"></i> Back
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 1 : Four compact info cards (REDUCED HEIGHT) ===== -->
+    <div class="row g-2 compact-gap mb-2">
+        <div class="col-6 col-md-3">
+            <div class="dash-card info-card">
+                <div class="icon-box"><i class="fas fa-hashtag"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Bill Number</div>
+                    <div class="info-value">@Model.BillNo</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="dash-card info-card">
+                <div class="icon-box"><i class="fas fa-calendar-alt"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Bill Date</div>
+                    <div class="info-value">
+                        @(Model.BillDate.HasValue ? Model.BillDate.Value.ToString("dd-MMM-yyyy") : "")
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="dash-card info-card">
+                <div class="icon-box"><i class="fas fa-circle-check"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Bill Status</div>
+                    <div class="info-value">
+                        @if (Model.Status == "Paid")
+                        {
+                            <span class="badge bg-success rounded-pill px-2 py-1 fs-6 fw-semibold" style="font-size:0.7rem !important;">Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark rounded-pill px-2 py-1 fs-6 fw-semibold" style="font-size:0.7rem !important;">Pending</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="dash-card info-card">
+                <div class="icon-box"><i class="fas fa-credit-card"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Payment Status</div>
+                    <div class="info-value">
+                        @if (payment != null)
+                        {
+                            <span class="badge bg-success rounded-pill px-2 py-1 fs-6 fw-semibold" style="font-size:0.7rem !important;">
+                                <i class="fas fa-check me-1"></i> Paid
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary rounded-pill px-2 py-1 fs-6 fw-semibold" style="font-size:0.7rem !important;">
+                                <i class="fas fa-hourglass-half me-1"></i> Unpaid
+                            </span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 2 : 2x2 Grid (Customer, Supplier, Bill Summary, Payment) ===== -->
+    <div class="row g-2 compact-gap mb-2">
+        <!-- Customer Information -->
+        <div class="col-md-3 col-sm-6">
+            <div class="dash-card section-card">
+                <div class="section-head">
+                    <i class="fas fa-user-circle"></i>
+                    <h6>Customer</h6>
+                </div>
+                <div class="info-row">
+                    <span class="label"><i class="far fa-user me-1 text-secondary"></i> Name</span>
+                    <span class="value">@Model.customer_master.CustomerName</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supplier Information -->
+        <div class="col-md-3 col-sm-6">
+            <div class="dash-card section-card">
+                <div class="section-head">
+                    <i class="fas fa-truck"></i>
+                    <h6>Supplier</h6>
+                </div>
+                <div class="info-row">
+                    <span class="label"><i class="far fa-user me-1 text-secondary"></i> Name</span>
+                    <span class="value">@Model.supplier_master.SupplierName</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="col-md-3 col-sm-6">
+            <div class="dash-card section-card">
+                <div class="section-head">
+                    <i class="fas fa-chart-pie"></i>
+                    <h6>Bill Summary</h6>
+                </div>
+                <div class="info-row">
+                    <span class="label"><i class="fas fa-boxes me-1 text-secondary"></i> Packages</span>
+                    <span class="value">@Model.TotalPackages</span>
+                </div>
+                <div class="info-row">
+                    <span class="label"><i class="fas fa-ruler me-1 text-secondary"></i> Meters</span>
+                    <span class="value">@(Model.TotalMeters ?? 0)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Information -->
+        <div class="col-md-3 col-sm-6">
+            <div class="dash-card section-card">
+                <div class="section-head">
+                    <i class="fas fa-coins"></i>
+                    <h6>Payment</h6>
+                </div>
+                @if (payment != null)
+                {
+                    <div class="info-row">
+                        <span class="label"><i class="fas fa-receipt me-1 text-secondary"></i> No</span>
+                        <span class="value">@payment.PaymentNo</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label"><i class="fas fa-calendar me-1 text-secondary"></i> Date</span>
+                        <span class="value">
+                            @(payment.PaymentDate.HasValue ? payment.PaymentDate.Value.ToString("dd-MMM-yyyy") : "")
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label"><i class="fas fa-dollar-sign me-1 text-secondary"></i> Amount</span>
+                        <span class="value">@payment.PaymentAmount.ToString("N2")</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label"><i class="fas fa-wallet me-1 text-secondary"></i> Mode</span>
+                        <span class="value">@payment.PaymentMode</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label"><i class="fas fa-circle-check me-1 text-secondary"></i> Status</span>
+                        <span class="value">
+                            <span class="badge bg-success rounded-pill px-2 py-1" style="font-size:0.65rem;">@payment.Status</span>
+                        </span>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning py-1 px-2 mb-0 d-flex align-items-center gap-1" style="border-radius:8px;font-size:0.75rem;">
+                        <i class="fas fa-exclamation-triangle text-warning"></i>
+                        <span>Payment not created</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BOTTOM ACTION BAR (UPDATED LOGIC) ===== -->
+    <div class="action-bar">
+        @if (payment != null && Model.Status == "Paid")
+        {
+            <!-- Only View Payment button when payment exists and bill is Paid -->
+            <a href="@Url.Action("Details","Payment", new { id = payment.PaymentId })"
+               class="btn btn-success">
+                <i class="fas fa-money-check-alt"></i> View Payment
+            </a>
+        }
+        else
+        {
+            <!-- Only Create Payment button when no payment or bill not Paid -->
+            <a href="@Url.Action("Create","Payment", new { billId = Model.BillId })"
+               class="btn btn-primary" style="background-color:#0F766E;border-color:#0F766E;">
+                <i class="fas fa-plus-circle"></i> Create Payment
+            </a>
+        }
+        
     </div>
 
 </div>

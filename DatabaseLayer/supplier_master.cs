@@ -19,6 +19,7 @@ namespace DatabaseLayer
         {
             this.bill_master = new HashSet<bill_master>();
             this.grn_master = new HashSet<grn_master>();
+            this.gate_entry_master = new HashSet<gate_entry_master>();
         }
     
         public int SupplierId { get; set; }
@@ -31,5 +32,7 @@ namespace DatabaseLayer
         public virtual ICollection<bill_master> bill_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<grn_master> grn_master { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<gate_entry_master> gate_entry_master { get; set; }
     }
 }

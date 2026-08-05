@@ -1,0 +1,317 @@
+﻿@model IEnumerable<DatabaseLayer.verification_master>
+
+@{
+    ViewBag.Title = "Verification Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container-fluid mt-4">
+
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+
+        <h2 class="text-primary">
+
+            <i class="fas fa-check-double me-2"></i>
+            Verification Report
+
+        </h2>
+
+        <div>
+
+
+            <!-- Excel -->
+            <a href="@Url.Action("VerificationExcel","Report")"
+               class="btn btn-success btn-sm">
+
+                <i class="fas fa-file-excel"></i>
+                Excel
+
+            </a>
+
+
+
+            <!-- PDF -->
+            <a href="@Url.Action("VerificationPDF","Report")"
+               class="btn btn-danger btn-sm ms-1">
+
+                <i class="fas fa-file-pdf"></i>
+                PDF
+
+            </a>
+
+
+
+            <!-- Print -->
+            <button class="btn btn-dark btn-sm ms-1"
+                    onclick="window.print()">
+
+                <i class="fas fa-print"></i>
+                Print
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <!-- Search -->
+
+    <form method="get"
+          action="@Url.Action("VerificationReport","Report")">
+
+
+        <div class="row mb-3">
+
+
+            <div class="col-md-4">
+
+
+                <input type="text"
+                       name="searchText"
+                       class="form-control"
+                       placeholder="Search GRN No..." />
+
+
+            </div>
+
+
+            <div class="col-md-2">
+
+
+                <button class="btn btn-primary">
+
+                    <i class="fas fa-search"></i>
+                    Search
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </form>
+
+
+
+
+
+
+
+    <div class="card shadow">
+
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+
+                <table class="table table-bordered table-striped">
+
+
+                    <thead class="table-primary">
+
+
+                        <tr>
+
+
+                            <th>#</th>
+
+                            <th>GRN No</th>
+
+                            <th>Bill No</th>
+
+                            <th>Customer</th>
+
+                            <th>Verification Mode</th>
+
+                            <th>Date</th>
+
+                            <th>Total Meters</th>
+
+                            <th>Status</th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+
+
+                    <tbody>
+
+
+                        @if (Model != null && Model.Any())
+                        {
+
+
+                            int sr = 1;
+
+
+                            foreach (var item in Model)
+                            {
+
+
+                                <tr>
+
+
+                                    <td>
+                                        @sr
+                                    </td>
+
+
+
+                                    <td>
+
+                                        @(item.grn_master != null
+                                        ? item.grn_master.GrnNo
+                                        : "")
+
+                                    </td>
+
+
+
+
+                                    <td>
+
+                                        @(item.grn_master != null
+                                        ? item.grn_master.BillNo
+                                        : "")
+
+                                    </td>
+
+
+
+
+                                    <td>
+
+                                        @(item.grn_master != null &&
+                                          item.grn_master.customer_master != null
+                                          ? item.grn_master.customer_master.CustomerName
+                                          : "")
+
+                                    </td>
+
+
+
+
+                                    <td>
+
+                                        @item.VerificationMode
+
+                                    </td>
+
+
+
+
+                                    <td>
+
+                                        @(item.VerifiedDate.HasValue
+                                        ? item.VerifiedDate.Value.ToString("dd-MMM-yyyy")
+                                        : "")
+
+                                    </td>
+
+
+
+
+                                    <td>
+                                        @(item.grn_master != null
+        ? item.grn_master.TotalMeters
+        : 0)
+                                    </td>
+
+
+
+                                    <td>
+
+
+                                        @if (item.Status == "Completed")
+                                        {
+
+                                            <span class="badge bg-success">
+                                                Completed
+                                            </span>
+
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+
+                                        }
+
+
+                                    </td>
+
+
+
+                                </tr>
+
+
+                                sr++;
+
+
+                            }
+
+
+                        }
+                        else
+                        {
+
+                            <tr>
+
+                                <td colspan="8"
+                                    class="text-center text-muted py-4">
+
+
+                                    <i class="fas fa-inbox fa-2x"></i>
+                                    <br />
+
+                                    No Verification Record Found
+
+
+                                </td>
+
+
+                            </tr>
+
+                        }
+
+
+
+                    </tbody>
+
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>

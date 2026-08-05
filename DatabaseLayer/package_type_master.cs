@@ -19,6 +19,7 @@ namespace DatabaseLayer
         {
             this.bill_package = new HashSet<bill_package>();
             this.grn_package = new HashSet<grn_package>();
+            this.gate_entry_package = new HashSet<gate_entry_package>();
         }
     
         public int PackageTypeId { get; set; }
@@ -29,5 +30,7 @@ namespace DatabaseLayer
         public virtual ICollection<bill_package> bill_package { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<grn_package> grn_package { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<gate_entry_package> gate_entry_package { get; set; }
     }
 }

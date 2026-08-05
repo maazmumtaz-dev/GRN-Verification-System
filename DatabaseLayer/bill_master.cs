@@ -18,6 +18,7 @@ namespace DatabaseLayer
         public bill_master()
         {
             this.bill_package = new HashSet<bill_package>();
+            this.payment_master = new HashSet<payment_master>();
         }
     
         public int BillId { get; set; }
@@ -35,5 +36,7 @@ namespace DatabaseLayer
         public virtual supplier_master supplier_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<bill_package> bill_package { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<payment_master> payment_master { get; set; }
     }
 }

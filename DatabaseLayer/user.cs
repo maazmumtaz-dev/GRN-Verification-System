@@ -22,6 +22,7 @@ namespace DatabaseLayer
             this.grn_master = new HashSet<grn_master>();
             this.verification_master = new HashSet<verification_master>();
             this.verification_history = new HashSet<verification_history>();
+            this.gate_entry_master = new HashSet<gate_entry_master>();
         }
     
         public int UserId { get; set; }
@@ -43,5 +44,7 @@ namespace DatabaseLayer
         public virtual ICollection<verification_master> verification_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<verification_history> verification_history { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<gate_entry_master> gate_entry_master { get; set; }
     }
 }

@@ -32,44 +32,33 @@ namespace GRNVerificationSystem.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Index(LoginMV model)
         {
-
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
+                var errors = string.Join("<br/>",
+                    ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage));
 
-                var user = db.users.FirstOrDefault(x =>
-                    x.UserName == model.UserName &&
-                    x.Email == model.Email &&
-                    x.PasswordHash == model.Password
-                );
-
-
-                if (user != null)
-                {
-
-                    Session["UserId"] = user.UserId;
-                    Session["UserName"] = user.UserName;
-                    Session["RoleId"] = user.RoleId;
-                    Session["RoleName"] = user.role.RoleName;
-
-
-                    return RedirectToAction(
-                        "Index",
-                        "Dashboard"
-                    );
-
-                }
-
-
-                ViewBag.Error = "Invalid Username, Email or Password";
-
+                
             }
 
+            var user = db.users.FirstOrDefault(x =>
+                x.UserName == model.UserName &&
+                x.PasswordHash == model.Password);
 
+            if (user != null)
+            {
+                Session["UserId"] = user.UserId;
+                Session["UserName"] = user.UserName;
+                Session["RoleId"] = user.RoleId;
+                Session["RoleName"] = user.role.RoleName;
+
+                return RedirectToAction("Index", "Dashboard");
+            }
+
+            ViewBag.Error = "Invalid Username or Password";
             return View(model);
-
         }
-
-
 
 
         //==========================

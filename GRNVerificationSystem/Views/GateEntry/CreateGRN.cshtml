@@ -1,0 +1,1290 @@
+﻿@model GRNVerificationSystem.Models.GateEntryMV
+
+@{
+    ViewBag.Title = "Gate Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- ============================================================ -->
+<!-- EXTERNAL CSS & FONTS -->
+<!-- ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+
+<style>
+    /* ============================================================ */
+    /* ROOT VARIABLES - Enterprise Colors */
+    /* ============================================================ */
+    :root {
+        --primary: #0F766E;
+        --primary-light: #F0FDF9;
+        --primary-dark: #0D6D66;
+        --secondary: #1E3A8A;
+        --secondary-light: #EFF6FF;
+        --background: #F8FAFC;
+        --accent: #F59E0B;
+        --accent-light: #FFFBEB;
+        --white: #FFFFFF;
+        --text-dark: #1E293B;
+        --text-grey: #64748B;
+        --border: #E2E8F0;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.10);
+        --radius: 16px;
+        --radius-sm: 8px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--background);
+        color: var(--text-dark);
+    }
+
+    /* ===== MAIN CARD ===== */
+    .gate-entry-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+        .gate-entry-card .card-header {
+            background: var(--primary);
+            padding: 18px 28px;
+            border-bottom: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .gate-entry-card .card-header h4 {
+                color: var(--white);
+                font-weight: 600;
+                font-size: 1.1rem;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+                .gate-entry-card .card-header h4 i {
+                    font-size: 1.2rem;
+                }
+
+            .gate-entry-card .card-header .gate-no {
+                background: rgba(255,255,255,0.15);
+                padding: 6px 16px;
+                border-radius: 999px;
+                color: var(--white);
+                font-weight: 600;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+            }
+
+        .gate-entry-card .card-body {
+            padding: 28px;
+        }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid var(--primary-light);
+        padding-bottom: 10px;
+    }
+
+        .section-title i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .section-title .badge-count {
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.65rem;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+    /* ===== FORM ELEMENTS ===== */
+    .form-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+    }
+
+        .form-label .required {
+            color: #EF4444;
+            margin-left: 2px;
+        }
+
+    .form-control, .form-select {
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border);
+        padding: 10px 14px;
+        font-size: 0.875rem;
+        font-family: 'Inter', sans-serif;
+        transition: var(--transition);
+        background: var(--white);
+        color: var(--text-dark);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #94A3B8;
+            font-weight: 300;
+        }
+
+    .input-group .btn {
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* ===== SELECT2 OVERRIDE ===== */
+    .select2-container--bootstrap-5 .select2-selection {
+        border-radius: var(--radius-sm) !important;
+        border: 1.5px solid var(--border) !important;
+        min-height: 44px !important;
+        padding: 4px 8px !important;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+        padding: 6px 12px !important;
+        font-size: 0.875rem !important;
+        color: var(--text-dark) !important;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection--single .select2-selection__arrow {
+        top: 10px !important;
+    }
+
+    .select2-container--bootstrap-5 .select2-dropdown {
+        border-color: var(--border) !important;
+        border-radius: var(--radius-sm) !important;
+        box-shadow: var(--shadow) !important;
+    }
+
+    .select2-container--bootstrap-5 .select2-results__option--highlighted {
+        background: var(--primary-light) !important;
+        color: var(--primary) !important;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 10px 20px;
+        border-radius: var(--radius-sm);
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: var(--white);
+    }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+        }
+
+    .btn-secondary {
+        background: var(--secondary);
+        color: var(--white);
+    }
+
+        .btn-secondary:hover {
+            background: #162E6E;
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+    .btn-accent {
+        background: var(--accent);
+        color: var(--white);
+    }
+
+        .btn-accent:hover {
+            background: #D48A0A;
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+    .btn-outline-primary {
+        background: transparent;
+        color: var(--primary);
+        border: 1.5px solid var(--primary);
+    }
+
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+
+    .btn-outline-danger {
+        background: transparent;
+        color: #EF4444;
+        border: 1.5px solid #EF4444;
+    }
+
+        .btn-outline-danger:hover {
+            background: #EF4444;
+            color: var(--white);
+        }
+
+    .btn-sm {
+        padding: 4px 12px;
+        font-size: 0.75rem;
+    }
+
+    .btn-xs {
+        padding: 2px 8px;
+        font-size: 0.65rem;
+        border-radius: 4px;
+    }
+
+    /* ===== ADD ITEM BUTTON ===== */
+    .btn-add-item {
+        background: var(--primary);
+        color: var(--white);
+        padding: 8px 18px;
+        border-radius: var(--radius-sm);
+        border: none;
+        font-weight: 600;
+        font-size: 0.8rem;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 38px;
+    }
+
+        .btn-add-item:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+        }
+
+        .btn-add-item i {
+            font-size: 0.9rem;
+        }
+
+    /* ===== SESSION PANEL ===== */
+    .session-panel {
+        background: var(--background);
+        border-radius: var(--radius-sm);
+        padding: 16px;
+        min-height: 300px;
+        border: 1.5px dashed var(--border);
+        transition: var(--transition);
+    }
+
+        .session-panel .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-grey);
+        }
+
+            .session-panel .empty-state i {
+                font-size: 2.5rem;
+                color: #CBD5E1;
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            .session-panel .empty-state p {
+                font-size: 0.85rem;
+                margin: 0;
+            }
+
+    .session-item {
+        background: var(--white);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+        transition: var(--transition);
+        animation: slideIn 0.3s ease;
+    }
+
+        .session-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .session-item .item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+            .session-item .item-info .item-name {
+                font-weight: 600;
+                font-size: 0.85rem;
+                color: var(--text-dark);
+            }
+
+            .session-item .item-info .item-detail {
+                font-size: 0.75rem;
+                color: var(--text-grey);
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+                .session-item .item-info .item-detail span {
+                    background: var(--background);
+                    padding: 2px 8px;
+                    border-radius: 4px;
+                }
+
+        .session-item .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .session-item .item-qty {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .session-item .item-qty-edit {
+            width: 60px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+    /* ===== SESSION SUMMARY ===== */
+    .session-summary {
+        background: var(--primary-light);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid rgba(15, 118, 110, 0.15);
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .session-summary .summary-item {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+            .session-summary .summary-item strong {
+                color: var(--primary);
+                font-size: 1rem;
+            }
+
+    /* ===== ACTION BUTTONS ===== */
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        margin-top: 20px;
+    }
+
+        .action-buttons .btn {
+            min-width: 120px;
+            justify-content: center;
+        }
+
+    /* ===== TOAST / ALERT ===== */
+    .toast-container {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 9999;
+    }
+
+    .toast-custom {
+        background: var(--white);
+        border-radius: var(--radius-sm);
+        padding: 14px 20px;
+        box-shadow: var(--shadow-hover);
+        border-left: 4px solid var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 300px;
+        margin-bottom: 10px;
+        animation: slideInRight 0.4s ease;
+    }
+
+        .toast-custom.success {
+            border-left-color: var(--primary);
+        }
+
+        .toast-custom.error {
+            border-left-color: #EF4444;
+        }
+
+        .toast-custom .toast-icon {
+            font-size: 1.2rem;
+        }
+
+        .toast-custom .toast-msg {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+    /* ===== ANIMATIONS ===== */
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 991.98px) {
+        .gate-entry-card .card-body {
+            padding: 20px;
+        }
+
+        .session-panel {
+            margin-top: 20px;
+            min-height: 200px;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .gate-entry-card .card-body {
+            padding: 16px;
+        }
+
+        .gate-entry-card .card-header {
+            padding: 14px 18px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+            .gate-entry-card .card-header h4 {
+                font-size: 0.95rem;
+            }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+
+        .session-item {
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+            .session-item .item-info {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+        .session-summary {
+            flex-direction: column;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .toast-custom {
+            min-width: auto;
+            width: 90%;
+        }
+    }
+</style>
+
+<!-- ============================================================ -->
+<!-- HTML CONTENT -->
+<!-- ============================================================ -->
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+
+            <!-- ===== MAIN CARD ===== -->
+            <div class="gate-entry-card">
+
+                <!-- HEADER -->
+                <div class="card-header">
+                    <h4>
+                        <i class="fas fa-truck-loading"></i>
+                        Gate Entry
+                    </h4>
+                    <div class="gate-no">
+                        <i class="fas fa-hashtag me-1"></i>
+                        @Model.GateEntryNo
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body">
+
+                    @using (Html.BeginForm("Create", "GateEntry", FormMethod.Post, new { id = "gateEntryForm", autocomplete = "off" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.GateEntryNo)
+
+                        <!-- ============================================================ -->
+                        <!-- SECTION 1: BASIC INFORMATION -->
+                        <!-- ============================================================ -->
+                        <div class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Basic Information
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Gate Entry No (Readonly) -->
+                            <div class="col-md-3">
+                                <label class="form-label">Gate Entry No</label>
+                                <input type="text" class="form-control" value="@Model.GateEntryNo" readonly disabled />
+                            </div>
+
+                            <!-- Entry Date & Time -->
+                            <div class="col-md-3">
+                                <label class="form-label">Entry Date &amp; Time <span class="required">*</span></label>
+                                @Html.TextBoxFor(m => m.EntryDateTime, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+                                @Html.ValidationMessageFor(m => m.EntryDateTime, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Customer (Required) -->
+                            <div class="col-md-6">
+                                <label class="form-label">Customer <span class="required">*</span></label>
+                                <div class="input-group">
+                                    @Html.DropDownListFor(m => m.CustomerId, Model.CustomerList, "Select Customer", new { @class = "form-select select2-customer", required = "required" })
+                                    <button type="button" class="btn btn-outline-primary" onclick="openCustomerModal()" title="Add New Customer">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                @Html.ValidationMessageFor(m => m.CustomerId, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <!-- Gate Pass / Challan No -->
+                            <div class="col-md-3">
+                                <label class="form-label">Gate Pass / Challan No</label>
+                                @Html.TextBoxFor(m => m.GatePassNo, new { @class = "form-control", placeholder = "Enter Gate Pass No" })
+                            </div>
+
+                            <!-- Bill Number -->
+                            <div class="col-md-3">
+                                <label class="form-label">Bill Number</label>
+                                @Html.TextBoxFor(m => m.BillNumber, new { @class = "form-control", placeholder = "Enter Bill No" })
+                            </div>
+
+                            <!-- Total Quantity -->
+                            <div class="col-md-3">
+                                <label class="form-label">Total Quantity</label>
+                                @Html.TextBoxFor(m => m.TotalQuantity, new { @class = "form-control", type = "number", step = "0.01", placeholder = "0.00", @readonly = "readonly", id = "totalQuantityDisplay" })
+                            </div>
+
+                            <!-- Vehicle Number -->
+                            <div class="col-md-3">
+                                <label class="form-label">Vehicle Number</label>
+                                @Html.TextBoxFor(m => m.VehicleNumber, new { @class = "form-control", placeholder = "e.g. ABC-123" })
+                            </div>
+
+                            <!-- Driver Name -->
+                            <div class="col-md-3">
+                                <label class="form-label">Driver Name</label>
+                                @Html.TextBoxFor(m => m.DriverName, new { @class = "form-control", placeholder = "Driver Name" })
+                            </div>
+
+                            <!-- Supplier (Optional) -->
+                            <div class="col-md-3">
+                                <label class="form-label">Supplier (Optional)</label>
+                                @Html.DropDownListFor(m => m.SupplierId, Model.SupplierList, "Select Supplier", new { @class = "form-select select2-supplier" })
+                            </div>
+
+                            <!-- Remarks -->
+                            <div class="col-md-6">
+                                <label class="form-label">Remarks</label>
+                                @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control", rows = 2, placeholder = "Any additional remarks" })
+                            </div>
+
+                        </div>
+
+                        <!-- ============================================================ -->
+                        <!-- SECTION 2: ITEM ENTRY -->
+                        <!-- ============================================================ -->
+                        <div class="section-title mt-4">
+                            <i class="fas fa-boxes"></i>
+                            Item Entry
+                        </div>
+
+                        <div class="row g-3 align-items-end" id="itemEntryRow">
+
+                            <!-- Product -->
+                            <div class="col-md-3">
+                                <label class="form-label">Product / Fabric <span class="required">*</span></label>
+                                <select id="productSelect" class="form-select select2-product">
+                                    <option value="">Select Product</option>
+                                    @foreach (var p in Model.ProductList)
+                                    {
+                                        <option value="@p.Value">@p.Text</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Colour -->
+                            <div class="col-md-2">
+                                <label class="form-label">Colour</label>
+                                <select id="colorSelect" class="form-select select2-color">
+                                    <option value="">Select Colour</option>
+                                    @foreach (var c in Model.ColorList)
+                                    {
+                                        <option value="@c.Value">@c.Text</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Unit -->
+                            <div class="col-md-2">
+                                <label class="form-label">Unit</label>
+                                <select id="unitSelect" class="form-select select2-unit">
+                                    <option value="">Select Unit</option>
+                                    @foreach (var u in Model.UnitList)
+                                    {
+                                        <option value="@u.Value">@u.Text</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Quantity -->
+                            <div class="col-md-2">
+                                <label class="form-label">Quantity <span class="required">*</span></label>
+                                <input type="number" id="itemQuantity" class="form-control" step="0.01" placeholder="0.00" min="0.01" />
+                            </div>
+
+                            <!-- Add Button -->
+                            <div class="col-md-3">
+                                <button type="button" class="btn-add-item w-100" onclick="addItem()">
+                                    <i class="fas fa-plus-circle"></i> Add Item
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- ============================================================ -->
+                        <!-- SECTION 3: CURRENT SESSION (Live Panel) -->
+                        <!-- ============================================================ -->
+                        <div class="section-title mt-4">
+                            <i class="fas fa-list-ul"></i>
+                            Current Session
+                            <span class="badge-count" id="itemCountBadge">0</span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="session-panel" id="sessionPanel">
+                                    <!-- Items will be rendered here via JavaScript -->
+                                    <div class="empty-state" id="emptyState">
+                                        <i class="fas fa-box-open"></i>
+                                        <p>No items added yet. Add items from the section above.</p>
+                                    </div>
+                                    <div id="sessionItemsContainer"></div>
+                                    <div class="session-summary" id="sessionSummary" style="display:none;">
+                                        <div class="summary-item">
+                                            <i class="fas fa-boxes me-1"></i> Total Items: <strong id="totalItemsDisplay">0</strong>
+                                        </div>
+                                        <div class="summary-item">
+                                            <i class="fas fa-weight-hanging me-1"></i> Total Quantity: <strong id="totalQuantityDisplay">0.00</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ============================================================ -->
+                        <!-- ACTION BUTTONS -->
+                        <!-- ============================================================ -->
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-outline-danger" onclick="clearAllItems()">
+                                <i class="fas fa-eraser"></i> Clear
+                            </button>
+                            <button type="submit" class="btn btn-secondary" name="status" value="Draft">
+                                <i class="fas fa-save"></i> Save Draft
+                            </button>
+                            <button type="submit" class="btn btn-accent" name="status" value="Submitted" id="saveContinueBtn">
+                                <i class="fas fa-check-circle"></i> Save &amp; Continue
+                            </button>
+                        </div>
+
+                    }
+
+                </div><!-- .card-body -->
+            </div><!-- .gate-entry-card -->
+
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODAL: ADD NEW CUSTOMER -->
+<!-- ============================================================ -->
+
+<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--primary); color: white;">
+                <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Add New Customer</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Customer Code <span class="required">*</span></label>
+                        <input type="text" id="newCustomerCode" class="form-control" placeholder="e.g. CUST-001" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Customer Name <span class="required">*</span></label>
+                        <input type="text" id="newCustomerName" class="form-control" placeholder="Enter customer name" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Phone</label>
+                        <input type="text" id="newCustomerPhone" class="form-control" placeholder="Phone number" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Address</label>
+                        <input type="text" id="newCustomerAddress" class="form-control" placeholder="Address" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveNewCustomer()">
+                    <i class="fas fa-save me-1"></i> Save Customer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TOAST CONTAINER -->
+<!-- ============================================================ -->
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================================ -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    // ============================================================
+    // GLOBAL VARIABLES
+    // ============================================================
+    let sessionItems = @Html.Raw(Json.Encode(Model.SessionItems ?? new List<GRNVerificationSystem.Models.SessionItemMV>()));
+    let rowCounter = sessionItems.length > 0 ? Math.max(...sessionItems.map(i => i.RowId)) : 0;
+
+    // ============================================================
+    // DOCUMENT READY
+    // ============================================================
+    $(document).ready(function() {
+        // Init Select2
+        $('.select2-customer').select2({
+            theme: 'bootstrap-5',
+            placeholder: 'Search Customer...',
+            allowClear: true,
+            ajax: {
+                url: '@Url.Action("GetCustomers", "GateEntry")',
+                dataType: 'json',
+                delay: 300,
+                data: function(params) {
+                    return { term: params.term };
+                },
+                processResults: function(data) {
+                    return { results: data };
+                }
+            }
+        });
+
+        $('.select2-supplier').select2({
+            theme: 'bootstrap-5',
+            placeholder: 'Search Supplier...',
+            allowClear: true,
+            ajax: {
+                url: '@Url.Action("GetSuppliers", "GateEntry")',
+                dataType: 'json',
+                delay: 300,
+                data: function(params) {
+                    return { term: params.term };
+                },
+                processResults: function(data) {
+                    return { results: data };
+                }
+            }
+        });
+
+        $('.select2-product').select2({
+            theme: 'bootstrap-5',
+            placeholder: 'Search Product...',
+            allowClear: true,
+            ajax: {
+                url: '@Url.Action("GetProducts", "GateEntry")',
+                dataType: 'json',
+                delay: 300,
+                data: function(params) {
+                    return { term: params.term };
+                },
+                processResults: function(data) {
+                    return { results: data };
+                }
+            }
+        });
+
+        $('.select2-color').select2({
+            theme: 'bootstrap-5',
+            placeholder: 'Select Colour',
+            allowClear: true
+        });
+
+        $('.select2-unit').select2({
+            theme: 'bootstrap-5',
+            placeholder: 'Select Unit',
+            allowClear: true
+        });
+
+        // When product changes, load colours
+        $('#productSelect').on('change', function() {
+            var productId = $(this).val();
+            if (productId) {
+                $.ajax({
+                    url: '@Url.Action("GetColors", "GateEntry")',
+                    data: { productId: productId },
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        var $color = $('#colorSelect');
+                        $color.empty().append('<option value="">Select Colour</option>');
+                        $.each(data, function(i, item) {
+                            $color.append('<option value="' + item.id + '">' + item.text + '</option>');
+                        });
+                        $color.trigger('change');
+                    }
+                });
+            } else {
+                $('#colorSelect').empty().append('<option value="">Select Colour</option>').trigger('change');
+            }
+        });
+
+        // Render existing session items
+        renderSessionItems();
+
+        // Auto-calculate total quantity from session items
+        updateTotalQuantity();
+
+        // Form submit: add hidden field for items
+        $('#gateEntryForm').on('submit', function(e) {
+            // Ensure total quantity is set
+            $('#totalQuantityDisplay').val(calculateTotalQuantity());
+            // Serialize session items into hidden field (optional)
+            // You can add a hidden input to send items as JSON if needed.
+            // For now, we save via session on the server.
+        });
+    });
+
+    // ============================================================
+    // FUNCTIONS
+    // ============================================================
+
+    // Add Item
+    function addItem() {
+        var productId = $('#productSelect').val();
+        var colorId = $('#colorSelect').val();
+        var unitId = $('#unitSelect').val();
+        var quantity = parseFloat($('#itemQuantity').val());
+
+        if (!productId) {
+            showToast('Please select a product.', 'error');
+            return;
+        }
+        if (!quantity || quantity <= 0) {
+            showToast('Please enter a valid quantity > 0.', 'error');
+            return;
+        }
+
+        var itemData = {
+            ProductId: parseInt(productId),
+            ColorId: colorId ? parseInt(colorId) : null,
+            UnitId: unitId ? parseInt(unitId) : null,
+            Quantity: quantity
+        };
+
+        $.ajax({
+            url: '@Url.Action("AddItem", "GateEntry")',
+            type: 'POST',
+            data: JSON.stringify(itemData),
+            contentType: 'application/json',
+            success: function(response) {
+                if (response.success) {
+                    // Add to sessionItems array
+                    sessionItems.push(response.item);
+                    renderSessionItems();
+                    updateTotalQuantity();
+                    // Clear inputs
+                    $('#itemQuantity').val('');
+                    $('#productSelect').val(null).trigger('change');
+                    $('#colorSelect').val(null).trigger('change');
+                    $('#unitSelect').val(null).trigger('change');
+                    showToast('Item added successfully!', 'success');
+                } else {
+                    showToast('Error: ' + response.error, 'error');
+                }
+            },
+            error: function() {
+                showToast('Server error while adding item.', 'error');
+            }
+        });
+    }
+
+    // Remove Item
+    function removeItem(rowId) {
+        if (!confirm('Are you sure you want to remove this item?')) return;
+
+        $.ajax({
+            url: '@Url.Action("RemoveItem", "GateEntry")',
+            type: 'POST',
+            data: { rowId: rowId },
+            success: function(response) {
+                if (response.success) {
+                    sessionItems = sessionItems.filter(i => i.RowId !== rowId);
+                    renderSessionItems();
+                    updateTotalQuantity();
+                    showToast('Item removed.', 'success');
+                } else {
+                    showToast('Error: ' + response.error, 'error');
+                }
+            },
+            error: function() {
+                showToast('Server error while removing item.', 'error');
+            }
+        });
+    }
+
+    // Update Item Quantity
+    function updateItemQuantity(rowId, newQty) {
+        if (newQty <= 0) {
+            showToast('Quantity must be greater than 0.', 'error');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("UpdateItem", "GateEntry")',
+            type: 'POST',
+            data: { rowId: rowId, quantity: newQty },
+            success: function(response) {
+                if (response.success) {
+                    var item = sessionItems.find(i => i.RowId === rowId);
+                    if (item) {
+                        item.Quantity = newQty;
+                        renderSessionItems();
+                        updateTotalQuantity();
+                        showToast('Quantity updated.', 'success');
+                    }
+                } else {
+                    showToast('Error: ' + response.error, 'error');
+                }
+            },
+            error: function() {
+                showToast('Server error while updating quantity.', 'error');
+            }
+        });
+    }
+
+    // Clear All Items
+    function clearAllItems() {
+        if (sessionItems.length === 0) {
+            showToast('No items to clear.', 'error');
+            return;
+        }
+        if (!confirm('Are you sure you want to clear all items?')) return;
+
+        $.ajax({
+            url: '@Url.Action("ClearSession", "GateEntry")',
+            type: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    sessionItems = [];
+                    renderSessionItems();
+                    updateTotalQuantity();
+                    showToast('All items cleared.', 'success');
+                } else {
+                    showToast('Error: ' + response.error, 'error');
+                }
+            },
+            error: function() {
+                showToast('Server error while clearing session.', 'error');
+            }
+        });
+    }
+
+    // Render Session Items
+    function renderSessionItems() {
+        var container = $('#sessionItemsContainer');
+        var emptyState = $('#emptyState');
+        var summary = $('#sessionSummary');
+        var badge = $('#itemCountBadge');
+
+        if (sessionItems.length === 0) {
+            container.html('');
+            emptyState.show();
+            summary.hide();
+            badge.text('0');
+            $('#totalItemsDisplay').text('0');
+            $('#totalQuantityDisplay').text('0.00');
+            return;
+        }
+
+        emptyState.hide();
+        summary.show();
+        badge.text(sessionItems.length);
+
+        var html = '';
+        sessionItems.forEach(function(item) {
+            html += `
+                <div class="session-item" data-rowid="${item.RowId}">
+                    <div class="item-info">
+                        <span class="item-name">${item.ProductName}</span>
+                        <div class="item-detail">
+                            <span><i class="fas fa-palette"></i> ${item.ColorName || 'N/A'}</span>
+                            <span><i class="fas fa-ruler"></i> ${item.UnitName || 'N/A'}</span>
+                            <span><i class="fas fa-weight-hanging"></i> <input type="number" class="item-qty-edit" value="${item.Quantity}" step="0.01" min="0.01" onchange="updateItemQuantity(${item.RowId}, parseFloat(this.value))" /></span>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <span class="item-qty">${item.Quantity}</span>
+                        <button class="btn btn-outline-danger btn-xs" onclick="removeItem(${item.RowId})" title="Remove">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        container.html(html);
+        $('#totalItemsDisplay').text(sessionItems.length);
+        $('#totalQuantityDisplay').text(calculateTotalQuantity().toFixed(2));
+    }
+
+    // Calculate Total Quantity
+    function calculateTotalQuantity() {
+        return sessionItems.reduce((sum, item) => sum + item.Quantity, 0);
+    }
+
+    function updateTotalQuantity() {
+        var total = calculateTotalQuantity();
+        $('#totalQuantityDisplay').val(total.toFixed(2));
+        $('#totalQuantityDisplay').text(total.toFixed(2));
+    }
+
+    // ============================================================
+    // CUSTOMER MODAL
+    // ============================================================
+    var customerModal;
+
+    function openCustomerModal() {
+        if (!customerModal) {
+            customerModal = new bootstrap.Modal(document.getElementById('addCustomerModal'));
+        }
+        // Clear fields
+        $('#newCustomerCode').val('');
+        $('#newCustomerName').val('');
+        $('#newCustomerPhone').val('');
+        $('#newCustomerAddress').val('');
+        customerModal.show();
+    }
+
+    function saveNewCustomer() {
+        var code = $('#newCustomerCode').val().trim();
+        var name = $('#newCustomerName').val().trim();
+        var phone = $('#newCustomerPhone').val().trim();
+        var address = $('#newCustomerAddress').val().trim();
+
+        if (!code || !name) {
+            showToast('Customer Code and Name are required.', 'error');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("AddCustomer", "GateEntry")',
+            type: 'POST',
+            data: {
+                CustomerCode: code,
+                CustomerName: name,
+                Phone: phone,
+                Address: address
+            },
+            success: function(response) {
+                if (response.success) {
+                    customerModal.hide();
+                    showToast('Customer added successfully!', 'success');
+                    // Refresh customer dropdown
+                    $('.select2-customer').select2('destroy');
+                    $('.select2-customer').html('<option value="">Select Customer</option>');
+                    $.each(response.customers, function(i, c) {
+                        $('.select2-customer').append('<option value="' + c.id + '">' + c.text + '</option>');
+                    });
+                    $('.select2-customer').select2({
+                        theme: 'bootstrap-5',
+                        placeholder: 'Search Customer...',
+                        allowClear: true,
+                        ajax: {
+                            url: '@Url.Action("GetCustomers", "GateEntry")',
+                            dataType: 'json',
+                            delay: 300,
+                            data: function(params) {
+                                return { term: params.term };
+                            },
+                            processResults: function(data) {
+                                return { results: data };
+                            }
+                        }
+                    });
+                    // Select the newly added customer
+                    $('.select2-customer').val(response.newCustomerId).trigger('change');
+                } else {
+                    showToast('Error: ' + response.error, 'error');
+                }
+            },
+            error: function() {
+                showToast('Server error while saving customer.', 'error');
+            }
+        });
+    }
+
+    // ============================================================
+    // TOAST NOTIFICATIONS
+    // ============================================================
+    function showToast(message, type) {
+        var container = $('#toastContainer');
+        var icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+        var colorClass = type === 'success' ? 'success' : 'error';
+        var toast = `
+            <div class="toast-custom ${colorClass}">
+                <i class="fas ${icon} toast-icon"></i>
+                <span class="toast-msg">${message}</span>
+                <button type="button" class="btn-close ms-auto" onclick="$(this).closest('.toast-custom').remove()"></button>
+            </div>
+        `;
+        container.append(toast);
+        // Auto remove after 4 seconds
+        setTimeout(function() {
+            container.find('.toast-custom:first').fadeOut(300, function() { $(this).remove(); });
+        }, 4000);
+    }
+
+    // ============================================================
+    // ADD CUSTOMER CONTROLLER ACTION (Must be added to Controller)
+    // ============================================================
+    /*
+    // Add this method to GateEntryController:
+    [HttpPost]
+    public JsonResult AddCustomer(string CustomerCode, string CustomerName, string Phone, string Address)
+    {
+        try
+        {
+            var customer = new customer_master
+            {
+                CustomerCode = CustomerCode,
+                CustomerName = CustomerName,
+                Phone = Phone,
+                Address = Address,
+                Status = true
+            };
+            db.customer_master.Add(customer);
+            db.SaveChanges();
+
+            var customers = db.customer_master
+                .Select(x => new { id = x.CustomerId, text = x.CustomerName + " (" + x.CustomerCode + ")" })
+                .ToList();
+
+            return Json(new
+            {
+                success = true,
+                newCustomerId = customer.CustomerId,
+                customers = customers
+            });
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, error = ex.Message });
+        }
+    }
+    */
+</script>

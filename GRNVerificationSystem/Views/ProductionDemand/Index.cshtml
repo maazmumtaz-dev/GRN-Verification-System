@@ -1,0 +1,648 @@
+﻿@model IEnumerable<GRNVerificationSystem.Models.ProductionDemandListVM>
+
+@{
+    ViewBag.Title = "Production Demand List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+    /* ============================================================
+       CSS VARIABLES (Enterprise ERP Palette)
+       ============================================================ */
+    :root {
+        --primary: #0F766E;
+        --primary-dark: #0D5E57;
+        --secondary: #1E3A8A;
+        --success: #16A34A;
+        --warning: #F59E0B;
+        --danger: #DC2626;
+        --bg-page: #F8FAFC;
+        --border-light: #E2E8F0;
+        --border-dark: #CBD5E1;
+        --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+        --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        --transition: 0.25s ease;
+    }
+
+    /* ============================================================
+       PAGE BACKGROUND & BASE
+       ============================================================ */
+    body {
+        background-color: var(--bg-page);
+        font-family: var(--font-family);
+        color: #1E293B;
+        padding: 0;
+    }
+
+    .container-fluid {
+        padding: 1.5rem 2rem;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    /* ============================================================
+       PAGE HEADER (SAP/Oracle style)
+       ============================================================ */
+    .page-header {
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 24px 30px;
+        border: 1px solid var(--border-light);
+        box-shadow: var(--card-shadow);
+        margin-bottom: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        transition: box-shadow var(--transition);
+    }
+
+        .page-header h4 {
+            font-size: 1.625rem; /* 26px */
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.01em;
+        }
+
+            .page-header h4 i {
+                color: var(--primary);
+                font-size: 1.5rem;
+            }
+
+            /* Subtitle inserted via pseudo-element (no HTML change) */
+            .page-header h4::after {
+                content: "Verified GRNs Ready for Purchase Order";
+                display: block;
+                font-size: 0.85rem;
+                font-weight: 400;
+                color: #64748B;
+                margin-left: 0;
+                letter-spacing: normal;
+                line-height: 1.3;
+                margin-top: 2px;
+            }
+
+    /* ============================================================
+       BACK BUTTON (Premium secondary)
+       ============================================================ */
+    .btn-primary {
+        background: var(--primary);
+        color: #ffffff !important;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 500;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.30);
+            text-decoration: none;
+        }
+
+        .btn-primary i {
+            font-size: 0.9rem;
+        }
+
+    /* ============================================================
+       TOAST MESSAGES (Success / Error)
+       ============================================================ */
+    .toast-success,
+    .toast-error {
+        border-radius: var(--radius-md);
+        padding: 16px 20px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        border-left: 5px solid transparent;
+        background: #ffffff;
+        transition: all var(--transition);
+    }
+
+    .toast-success {
+        border-left-color: var(--success);
+        background: #ECFDF5;
+        color: #166534;
+    }
+
+        .toast-success i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+    .toast-error {
+        border-left-color: var(--danger);
+        background: #FEF2F2;
+        color: #991B1B;
+    }
+
+        .toast-error i {
+            color: var(--danger);
+            font-size: 1.2rem;
+        }
+
+    /* ============================================================
+       TABLE CONTAINER (Microsoft Dynamics style)
+       ============================================================ */
+    .table-container {
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-light);
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+        transition: box-shadow var(--transition);
+    }
+
+        .table-container:hover {
+            box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        /* ============================================================
+       TABLE
+       ============================================================ */
+        .table-container .table {
+            margin: 0;
+            font-size: 0.875rem; /* 14px */
+            font-family: var(--font-family);
+            border-collapse: collapse;
+            width: 100%;
+            background: #ffffff;
+        }
+
+            /* --- Table Header (Sticky, Professional) --- */
+            .table-container .table thead {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background: #F1F5F9;
+                border-bottom: 2px solid var(--border-dark);
+            }
+
+                .table-container .table thead th {
+                    font-weight: 700;
+                    font-size: 0.8125rem; /* 13px */
+                    color: #334155;
+                    text-transform: uppercase;
+                    letter-spacing: 0.8px;
+                    padding: 14px 16px;
+                    height: 52px;
+                    vertical-align: middle;
+                    border-bottom: none;
+                    background: #F1F5F9;
+                    white-space: nowrap;
+                }
+
+            /* --- Table Body --- */
+            .table-container .table tbody td {
+                padding: 16px 16px;
+                vertical-align: middle;
+                border-bottom: 1px solid var(--border-light);
+                background-color: #ffffff;
+                color: #1E293B;
+                font-size: 0.875rem;
+                transition: background var(--transition);
+            }
+
+            /* Zebra striping: even white, odd #F8FAFC */
+            .table-container .table tbody tr:nth-child(even) td {
+                background-color: #ffffff;
+            }
+
+            .table-container .table tbody tr:nth-child(odd) td {
+                background-color: #F8FAFC;
+            }
+
+            /* Hover: soft green highlight */
+            .table-container .table tbody tr:hover td {
+                background-color: #ECFDF5 !important;
+                transition: background var(--transition);
+            }
+
+    /* ============================================================
+       STATUS BADGE (Premium pills)
+       ============================================================ */
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.75rem; /* 12px */
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #F1F5F9;
+        color: #64748B;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+    }
+
+        /* Default (Not Created) */
+        .status-badge:not(.pending):not(.completed):not(.approved):not(.rejected) {
+            background: #F1F5F9;
+            color: #64748B;
+        }
+
+        .status-badge.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-badge.completed {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        /* additional states for future use */
+        .status-badge.approved {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .status-badge.rejected {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+    /* ============================================================
+       ACTION BUTTONS (Create PO / View PO)
+       ============================================================ */
+    .action-btns .btn {
+        padding: 6px 16px;
+        font-size: 0.8125rem; /* 13px */
+        font-weight: 500;
+        border-radius: var(--radius-sm);
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all var(--transition);
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        white-space: nowrap;
+    }
+
+    /* Create PO */
+    .btn-create-po {
+        background: var(--warning);
+        color: #ffffff !important;
+        box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+    }
+
+        .btn-create-po i {
+            color: #ffffff;
+        }
+
+        .btn-create-po:hover {
+            background: #D97706;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(245, 158, 11, 0.30);
+            text-decoration: none;
+        }
+
+    /* View PO */
+    .btn-view-po {
+        background: #2563EB;
+        color: #ffffff !important;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+        .btn-view-po i {
+            color: #ffffff;
+        }
+
+        .btn-view-po:hover {
+            background: #1D4ED8;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.30);
+            text-decoration: none;
+        }
+
+    /* ============================================================
+       EMPTY STATE
+       ============================================================ */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: #F8FAFC;
+        border-radius: var(--radius-md);
+        color: #64748B;
+    }
+
+        .empty-state i {
+            font-size: 3rem; /* 48px */
+            color: #CBD5E1;
+            display: block;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .empty-state p {
+            font-size: 0.875rem; /* 14px */
+            margin: 0;
+            color: #64748B;
+        }
+
+            .empty-state p:first-of-type {
+                font-size: 1rem; /* 16px */
+                font-weight: 600;
+                color: #1E293B;
+                margin-bottom: 4px;
+            }
+
+        .empty-state .text-muted {
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+
+    /* ============================================================
+       RESPONSIVE DESIGN
+       ============================================================ */
+    @@media (max-width: 992px) {
+        .container-fluid {
+            padding: 1.2rem 1.2rem;
+        }
+
+        .page-header {
+            padding: 18px 20px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .page-header h4 {
+                font-size: 1.4rem;
+            }
+
+                .page-header h4::after {
+                    font-size: 0.75rem;
+                }
+
+        .table-container .table thead th,
+        .table-container .table tbody td {
+            padding: 12px 12px;
+            font-size: 0.8rem;
+        }
+
+        .status-badge {
+            font-size: 0.65rem;
+            padding: 4px 10px;
+        }
+
+        .action-btns .btn {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding: 1rem 0.8rem;
+        }
+
+        .page-header {
+            padding: 14px 16px;
+            gap: 0.8rem;
+        }
+
+            .page-header h4 {
+                font-size: 1.15rem;
+                flex-wrap: wrap;
+            }
+
+                .page-header h4::after {
+                    font-size: 0.7rem;
+                    margin-top: 0;
+                }
+
+        .btn-primary {
+            padding: 8px 16px;
+            font-size: 0.75rem;
+        }
+
+        .table-container .table thead th,
+        .table-container .table tbody td {
+            padding: 10px 8px;
+            font-size: 0.7rem;
+        }
+
+        .table-container .table thead th {
+            font-size: 0.6rem;
+            letter-spacing: 0.6px;
+            height: 44px;
+            padding: 8px 6px;
+        }
+
+        .status-badge {
+            font-size: 0.6rem;
+            padding: 3px 8px;
+        }
+
+        .action-btns .btn {
+            font-size: 0.6rem;
+            padding: 3px 10px;
+            gap: 4px;
+        }
+
+        .empty-state {
+            padding: 40px 16px;
+        }
+
+            .empty-state i {
+                font-size: 2.2rem;
+            }
+    }
+
+    @@media (max-width: 576px) {
+        .container-fluid {
+            padding: 0.8rem 0.4rem;
+        }
+
+        .page-header {
+            padding: 12px 12px;
+        }
+
+            .page-header h4 {
+                font-size: 1rem;
+            }
+
+        .table-container {
+            border-radius: var(--radius-md);
+        }
+
+            .table-container .table thead th,
+            .table-container .table tbody td {
+                padding: 8px 4px;
+                font-size: 0.6rem;
+            }
+
+            .table-container .table thead th {
+                font-size: 0.55rem;
+                letter-spacing: 0.4px;
+                height: 38px;
+                padding: 4px 4px;
+            }
+
+        .action-btns .btn {
+            font-size: 0.55rem;
+            padding: 2px 6px;
+            gap: 2px;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            font-size: 0.55rem;
+            padding: 2px 6px;
+        }
+
+        .empty-state {
+            padding: 30px 10px;
+        }
+    }
+
+    /* ============================================================
+       TABLE RESPONSIVE WRAPPER (no horizontal overflow)
+       ============================================================ */
+    /* The table is naturally responsive due to container overflow hidden,
+       but for small screens we allow horizontal scroll if needed */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        /* Ensure table doesn't break out */
+        .table-container .table {
+            min-width: 700px; /* ensures columns stay readable on small screens */
+        }
+
+    @@media (max-width: 768px) {
+        .table-container .table {
+            min-width: 600px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .table-container .table {
+            min-width: 500px;
+        }
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="page-header">
+        <h4><i class="fas fa-clipboard-list"></i> Production Demand List</h4>
+        <a href="@Url.Action("Dashboard", "Home")" class="btn btn-primary btn-sm"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="toast-success">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="toast-error">
+            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+        </div>
+    }
+
+    <div class="table-container">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Demand Status</th>
+                    <th>GRN No</th>
+                    <th>Bill No</th>
+                    <th>Customer</th>
+                    <th>Supplier</th>
+                    <th>Gate No</th>
+                    <th>Packages</th>
+                    <th>Total Length</th>
+                    <th>Verification Date</th>
+                    <th>Verified By</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (item.HasDemand)
+                                {
+                                    <span class="status-badge pending">@item.DemandStatus</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge">Not Created</span>
+                                }
+                            </td>
+                            <td>@item.GrnNo</td>
+                            <td>@item.BillNo</td>
+                            <td>@item.CustomerName</td>
+                            <td>@item.SupplierName</td>
+                            <td>@item.GateNo</td>
+                            <td>@item.TotalPackages</td>
+                            <td>@item.TotalLength.ToString("0.00")</td>
+                            <td>@item.VerificationDate.ToString("dd-MMM-yyyy")</td>
+                            <td>@item.VerifiedBy</td>
+                            <td>
+                                @if (!item.HasPurchaseOrder)
+                                {
+                                    <a href="@Url.Action("Create", "PurchaseOrder", new { demandId = item.DemandId })"
+                                       class="btn btn-create-po"
+                                       title="Create Purchase Order">
+                                        <i class="fas fa-shopping-cart"></i> Create PO
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("Details", "PurchaseOrder", new { id = item.PurchaseOrderId })"
+                                       class="btn btn-view-po"
+                                       title="View Purchase Order">
+                                        <i class="fas fa-eye"></i> View PO
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="11" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No verified GRNs available for production demand.</p>
+                            <p class="text-muted" style="font-size:0.85rem;">All verified GRNs already have a production demand or none exist.</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

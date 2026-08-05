@@ -19,6 +19,7 @@ namespace DatabaseLayer
         {
             this.grn_master = new HashSet<grn_master>();
             this.grn_item = new HashSet<grn_item>();
+            this.gate_entry_items = new HashSet<gate_entry_items>();
         }
     
         public int UnitId { get; set; }
@@ -28,5 +29,7 @@ namespace DatabaseLayer
         public virtual ICollection<grn_master> grn_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<grn_item> grn_item { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<gate_entry_items> gate_entry_items { get; set; }
     }
 }
